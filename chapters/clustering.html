@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Assessing and comparing partitions – Signal and Noise in Phylogenetics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/selection.html" rel="next">
+<link href="../chapters/distribution-shift.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-35faf6d4db4b1c5ccd589ef66abd70dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/clustering.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Signal and Noise in Phylogenetics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/leomrtns/signal-phylo-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../signal-and-noise.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../signal-and-noise.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Signals on trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is the signal in a tree?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/characters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelling discrete characters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/likelihood.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Likelihood and ancestral reconstruction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous traits and comparative methods</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Estimating and sampling trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Comparing trees and fitting branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/branch-lengths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Learning from observations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/outliers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/distribution-shift.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/clustering.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Diversity and uncertainty</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/taxa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Gene families and computation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/species.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#reading-a-silhouette-plot" id="toc-reading-a-silhouette-plot" class="nav-link active" data-scroll-target="#reading-a-silhouette-plot">Reading a silhouette plot</a></li>
+  <li><a href="#representatives-diameter-and-variance" id="toc-representatives-diameter-and-variance" class="nav-link" data-scroll-target="#representatives-diameter-and-variance">Representatives, diameter and variance</a></li>
+  <li><a href="#density-and-connectivity-as-alternative-criteria" id="toc-density-and-connectivity-as-alternative-criteria" class="nav-link" data-scroll-target="#density-and-connectivity-as-alternative-criteria">Density and connectivity as alternative criteria</a></li>
+  <li><a href="#one-contingency-table-several-measures-of-agreement" id="toc-one-contingency-table-several-measures-of-agreement" class="nav-link" data-scroll-target="#one-contingency-table-several-measures-of-agreement">One contingency table, several measures of agreement</a></li>
+  <li><a href="#information-lost-by-merging-or-splitting" id="toc-information-lost-by-merging-or-splitting" class="nav-link" data-scroll-target="#information-lost-by-merging-or-splitting">Information lost by merging or splitting</a></li>
+  <li><a href="#matching-repeated-partitions-and-hierarchical-comparisons" id="toc-matching-repeated-partitions-and-hierarchical-comparisons" class="nav-link" data-scroll-target="#matching-repeated-partitions-and-hierarchical-comparisons">Matching, repeated partitions and hierarchical comparisons</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/clustering.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/clustering.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Suppose we have assigned each observation to one of several clusters. What can we learn from the assignments?</p>
+<ol type="1">
+<li>Which observations are closer on average to another group?</li>
+<li>Would a different number of clusters describe the geometry more accurately?</li>
+<li>How much information about an external classification survives in these groups?</li>
+<li>Would repeating the analysis preserve the same associations?</li>
+</ol>
+<p>The first two questions concern internal validity and depend on the observations or the distances between them. The third concerns external agreement and can be answered with just two vectors of labels. The fourth concerns stability and needs a definition of a repeat. Repeating an initialisation, drawing another sample and changing the features quantify different sources of variation.</p>
+<p>Curupixá implements the main pointwise, geometric and label comparisons below in its Core library, through <code>partition.h</code>. This chapter also develops several extensions. Statistical inference about any score requires a separate argument about the sampling process.</p>
+<section id="reading-a-silhouette-plot" class="level2">
+<h2 class="anchored" data-anchor-id="reading-a-silhouette-plot">Reading a silhouette plot</h2>
+<p>Suppose that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> is a symmetric matrix of non-negative dissimilarities with zero diagonal. An observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> belongs to group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. Calculate the mean distance to the other members of its own group and the smallest mean distance to a competing group, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><munder><mo>min</mo><mrow><mi>B</mi><mo>≠</mo><mi>A</mi></mrow></munder><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>B</mi></mrow></munder><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_i=\frac{\sum_{j\in A,\ j\ne i}D_{ij}}{|A|-1},
+\qquad
+b_i=\min_{B\ne A}\frac{\sum_{j\in B}D_{ij}}{|B|}.
+</annotation></semantics></math> The silhouette width is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_i=(b_i-a_i)/\max(a_i,b_i)</annotation></semantics></math> <span class="citation" data-cites="Rousseeuw1987">(<a href="../references.html#ref-Rousseeuw1987" role="doc-biblioref">Rousseeuw 1987</a>)</span>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&lt;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i&lt;b_i</annotation></semantics></math> this is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1-a_i/b_i</annotation></semantics></math>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i&gt;b_i</annotation></semantics></math> it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mi>/</mi><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_i/a_i-1</annotation></semantics></math>. The range is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-1,1]</annotation></semantics></math>. A positive value indicates smaller mean distance to the assigned group. The denominator makes the result invariant to a common positive rescaling of all distances. A nonlinear transformation such as squaring can change the mean ordering and even the preferred group.</p>
+<p>For a singleton, the within-group mean has no observations. Curupixá records <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_i=s_i=0</annotation></semantics></math> by convention. When both distances vanish the width is also zero. These conventions affect comparisons across different numbers of clusters. In particular, separating every observation into its own group gives zero mean width.</p>
+<p>Consider four measurements at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0,2,8,10</annotation></semantics></math> with the first two in group A and the last two in B, using absolute differences.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Position</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math></th>
+<th>Closest competing group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">7/9</annotation></semantics></math></td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">5/7</annotation></semantics></math></td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">5/7</annotation></semantics></math></td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">7/9</annotation></semantics></math></td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>The mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47</mn><mi>/</mi><mn>63</mn><mo>≃</mo><mn>0.746</mn></mrow><annotation encoding="application/x-tex">47/63\simeq0.746</annotation></semantics></math>. Now assign the point at 2 to B. Its distances to the other members of B are 6 and 8, while its distance to A is 2. Its new width is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">-5/7</annotation></semantics></math>. The former pair at 0 and 2 now contributes a singleton and a negative width. One reassignment also changes the widths at 8 and 10 through their within-group and competing means.</p>
+<p><code>crpx_partition_silhouette</code> returns the competing label as well as both distances and the width per observation. A useful plot orders observations within each group by width, retains their identifiers and colours negative bars by the competing label. Many negative widths favouring the same competitor suggest checking whether the boundary between those two groups is reproducible. An isolated observation can have a positive width if all other groups are still farther away. Conversely, an observation deep in a dense region can have a negative width because of a labelling error. A silhouette measures the adequacy of an assignment for a specified geometry.</p>
+<div id="fig-silhouette" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Changes in four individual silhouette widths after reassigning one observation">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-silhouette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/silhouette.png" class="img-fluid figure-img" alt="Changes in four individual silhouette widths after reassigning one observation">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-silhouette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Changes in four individual silhouette widths after reassigning one observation
+</figcaption>
+</figure>
+</div>
+<p>Each row gives position and assigned group. Distances between observations stay fixed. Moving the observation at position 2 into B changes the silhouette of every observation. The singleton at 0 receives zero by convention.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>g</mi></msub><annotation encoding="application/x-tex">\bar s_g</annotation></semantics></math> denote the mean width in group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>g</mi></msub><annotation encoding="application/x-tex">n_g</annotation></semantics></math>. The mean over observations is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mi>g</mi></msub><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\sum_g(n_g/n)\bar s_g</annotation></semantics></math>. The mean over groups is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>g</mi></msub><msub><mover><mi>s</mi><mo accent="true">‾</mo></mover><mi>g</mi></msub><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">\sum_g\bar s_g/k</annotation></semantics></math>. They answer different questions when abundances vary. Report both when a small group matters independently of its prevalence. Include the fraction of negative widths by group and a few lower quantiles, since a high mean can coexist with a poorly assigned minority.</p>
+<p>For an arbitrary dissimilarity matrix one can scan each row, retaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> accumulators and a vector of group sizes. This yields all widths in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math> extra memory beyond the input and output. On a tree the additive structure of paths supports an alternative based on group totals.</p>
+</section>
+<section id="representatives-diameter-and-variance" class="level2">
+<h2 class="anchored" data-anchor-id="representatives-diameter-and-variance">Representatives, diameter and variance</h2>
+<p>If the partition arose by choosing representative observations, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>d</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_1(i)\le d_2(i)</annotation></semantics></math> be the two smallest distances to the chosen medoids. The medoid silhouette is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>d</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-d_1(i)/d_2(i)</annotation></semantics></math> when the latter is positive. Curupixá gives tied zero distances a width of zero. A point near a medoid can receive a high score even when very far from most of that medoid’s group. Because assignment to the nearest representative is implicit, this score lies in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> and cannot diagnose a negative ordinary silhouette directly. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> medoids it costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> distance evaluations. Using 0 and 10 as medoids in the example gives widths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0.75</mn><mo>,</mo><mn>0.75</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,0.75,0.75,1</annotation></semantics></math>. Even a singleton medoid can score one. This matters when choosing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> by maximising the score <span class="citation" data-cites="Lenssen2024">(<a href="../references.html#ref-Lenssen2024" role="doc-biblioref">Lenssen and Schubert 2024</a>)</span>.</p>
+<p>Dunn’s index compares the smallest between-group distance with the largest within-group diameter <span class="citation" data-cites="Dunn1974">(<a href="../references.html#ref-Dunn1974" role="doc-biblioref">Dunn 1974</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><munder><mo>min</mo><mrow><mi>g</mi><mo>≠</mo><mi>h</mi></mrow></munder><munder><mo>min</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>∈</mo><mi>h</mi></mrow></munder><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><munder><mo>max</mo><mi>g</mi></munder><munder><mo>max</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>g</mi></mrow></munder><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D=\frac{\min_{g\ne h}\min_{i\in g,\ j\in h}D_{ij}}
+        {\max_g\max_{i,j\in g}D_{ij}}.
+</annotation></semantics></math> Here the minimum separation is 6 and maximum diameter 2, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">D=3</annotation></semantics></math>. A single observation on a boundary or one distant member of a group can change the result substantially. Generalised Dunn indices replace the extreme distances by other definitions of separation and spread <span class="citation" data-cites="Bezdek1998">(<a href="../references.html#ref-Bezdek1998" role="doc-biblioref">Bezdek and Pal 1998</a>)</span>. For example, using average intergroup distances reduces dependence on a single touching pair. A centroid distance may perform poorly on concentric clusters. The API provides the original index in <code>crpx_partition_dunn</code>.</p>
+<p>For Euclidean coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>g</mi></msub><annotation encoding="application/x-tex">\mu_g</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> be the group and grand centroids. Squared dispersion separates exactly into within-group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> and between-group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> components, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><munder><munder><mrow><munder><mo>∑</mo><mi>g</mi></munder><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>g</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mo accent="true">⏟</mo></munder><mi>W</mi></munder><mo>+</mo><munder><munder><mrow><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>n</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>μ</mi><mi>g</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mo accent="true">⏟</mo></munder><mi>B</mi></munder><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_i \|x_i-\mu\|^2
+=\underbrace{\sum_g\sum_{i\in g}\|x_i-\mu_g\|^2}_{W}
++\underbrace{\sum_g n_g\|\mu_g-\mu\|^2}_{B}.
+</annotation></semantics></math> To verify the identity write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>μ</mi><mi>g</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x_i-\mu=(x_i-\mu_g)+(\mu_g-\mu)</annotation></semantics></math>. The cross term sums to zero within each group. For fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> and data, minimising <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> maximises <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. This explains why a partition selected by ordinary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-means often scores favourably by the Caliński–Harabasz criterion <span class="citation" data-cites="Calinski1974">(<a href="../references.html#ref-Calinski1974" role="doc-biblioref">Caliński and Harabasz 1974</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">H</mi></mrow><mo>=</mo><mfrac><mrow><mi>B</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>W</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{CH}=\frac{B/(k-1)}{W/(n-k)}.
+</annotation></semantics></math> The denominator of each mean square adjusts for the number of groups. Selecting a partition on the same data invalidates a naive interpretation of this score as the usual F statistic for predetermined groups. Correlations among observations create a second concern. In the four-point example the centroids are 1 and 9, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">W=4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">B=64</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">H</mi></mrow><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">\mathrm{CH}=32</annotation></semantics></math>.</p>
+<p>The Davies–Bouldin index compares the mean radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>g</mi></msub><mo>=</mo><msubsup><mi>n</mi><mi>g</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">r_g=n_g^{-1}\sum_{i\in g}\|x_i-\mu_g\|</annotation></semantics></math> of each group with its separation from a competitor <span class="citation" data-cites="Davies1979">(<a href="../references.html#ref-Davies1979" role="doc-biblioref">Davies and Bouldin 1979</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">B</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mi>g</mi></munder><munder><mo>max</mo><mrow><mi>h</mi><mo>≠</mo><mi>g</mi></mrow></munder><mfrac><mrow><msub><mi>r</mi><mi>g</mi></msub><mo>+</mo><msub><mi>r</mi><mi>h</mi></msub></mrow><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>μ</mi><mi>g</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>h</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{DB}=\frac1k\sum_g\max_{h\ne g}
+\frac{r_g+r_h}{\|\mu_g-\mu_h\|}.
+</annotation></semantics></math> Each group contributes its worst ratio with equal weight. Smaller values favour separation. In the example both radii are one and the distance between centroids is eight, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>. <code>crpx_partition_centroid_scores</code> computes both indices and both sums of squares from a row-major observation matrix. The divisions in these indices need attention when the data contain repeated coordinates or coincident centroids. A positive numerator over zero gives infinity and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math> gives an undefined score.</p>
+</section>
+<section id="density-and-connectivity-as-alternative-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="density-and-connectivity-as-alternative-criteria">Density and connectivity as alternative criteria</h2>
+<p>Long crescent-shaped clusters can have remote members in the same group while another group lies locally close. A distance to the centroid can then be particularly uninformative. A neighbourhood connectivity penalty uses the ordered neighbours <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">j_r(i)</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mfrac><mn>1</mn><mi>r</mi></mfrac><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>j</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L=\sum_{i=1}^n\sum_{r=1}^m\frac{1}{r}
+\mathbf{1}\{g(i)\ne g(j_r(i))\}.
+</annotation></semantics></math> The penalty is small if nearby neighbours usually stay together. One group achieves zero, so interpreting this criterion requires a constraint on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> or an additional separation criterion. Changing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> changes the geographical scale of the comparison. This score can be computed from a nearest-neighbour graph in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nm)</annotation></semantics></math> once the graph exists.</p>
+<p>Density-based clustering validation (DBCV) uses the cost of connecting points through dense regions <span class="citation" data-cites="Moulavi2014">(<a href="../references.html#ref-Moulavi2014" role="doc-biblioref">Moulavi et al. 2014</a>)</span>. A common formulation takes a dimension parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and defines an all-points core distance for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in cluster <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mn>1</mn><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn></mrow></mfrac><munder><mo>∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>C</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>D</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mi>d</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_C(x)=\left[\frac{1}{|C|-1}\sum_{y\in C\setminus\{x\}}D(x,y)^{-d}\right]^{-1/d}.
+</annotation></semantics></math> This expression assumes positive distances between distinct points. Many implementations need explicit conventions for duplicate measurements, tiny clusters and noise. The mutual reachability distance between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is the maximum of their two core distances and their direct distance. Form a minimum spanning tree within each cluster. The largest reachability edge in the internal part of that tree describes the sparsest link needed for connectivity. The minimum reachability between internal vertices of different clusters describes their separation. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>g</mi></msub><annotation encoding="application/x-tex">u_g</annotation></semantics></math> for the former and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>g</mi></msub><annotation encoding="application/x-tex">v_g</annotation></semantics></math> for the smallest such separation from group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> to another group. The cluster score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>g</mi></msub><mo>−</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>g</mi></msub><mo>,</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(v_g-u_g)/\max(v_g,u_g)</annotation></semantics></math> is positive when the internal bottleneck is easier to cross than the nearest external gap. A common overall score weights by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>g</mi></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">n_g/n</annotation></semantics></math>, retaining noise observations in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> with zero contribution. The definition of internal vertices must be fixed when the tree has very few of them.</p>
+<p>A spanning tree from an HDBSCAN calculation may use a different core distance, typically a specified nearest-neighbour radius. Replacing the all-points distances or the within-group trees by those quantities changes the statistic. Reporting the resulting approximation separately is especially important for non-Euclidean data, where an appropriate ambient dimension may be unclear.</p>
+</section>
+<section id="one-contingency-table-several-measures-of-agreement" class="level2">
+<h2 class="anchored" data-anchor-id="one-contingency-table-several-measures-of-agreement">One contingency table, several measures of agreement</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be a predicted partition and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> a reference classification on the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> observations. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>A</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">n_{ij}=|A_i\cap B_j|</annotation></semantics></math>, row sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">a_i=\sum_j n_{ij}</annotation></semantics></math> and column sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b_j=\sum_i n_{ij}</annotation></semantics></math>. The identifiers used for the groups have no inherent meaning. Renumbering them cannot change a score that depends only on the occupied counts and their margins.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prediction</th>
+<th style="text-align: right;">Reference X</th>
+<th style="text-align: right;">Reference Y</th>
+<th style="text-align: right;">Row total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Column total</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Imagine all unordered pairs. The total number is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T=\binom n2</annotation></semantics></math>. The numbers together under the prediction, the reference and both are <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>a</mi><mi>i</mi></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>b</mi><mi>j</mi></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P=\sum_i\binom{a_i}{2},\qquad
+R=\sum_j\binom{b_j}{2},\qquad
+C=\sum_{ij}\binom{n_{ij}}{2}.
+</annotation></semantics></math> A pair together in both belongs to precisely one intersection, which proves the last identity. The disagreement count is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(P-C)+(R-C)</annotation></semantics></math>. Pairs apart in both number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>P</mi><mo>−</mo><mi>R</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">T-P-R+C</annotation></semantics></math>. In the example <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>6</mn><mo>,</mo><mi>P</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>R</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=6,P=2,R=3,C=1</annotation></semantics></math>. There is one false join and two missed joins.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Statistic</th>
+<th>Formula</th>
+<th style="text-align: right;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rand</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo>−</mo><mn>2</mn><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">1-(P+R-2C)/T</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Wallace, prediction to reference</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">C/P</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Wallace, reference to prediction</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">C/R</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Jaccard</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C/(P+R-C)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Dice or pairwise F1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>C</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2C/(P+R)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">2/5</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Fowlkes–Mallows</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><msqrt><mrow><mi>P</mi><mi>R</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">C/\sqrt{PR}</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>6</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{6}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>A prediction that subdivides every reference group perfectly can give prediction-to-reference Wallace one while the reverse is low. That observation has a practical interpretation. A pair placed together by the prediction reliably belongs together under the reference, yet many reference pairs have been separated. When the source has no co-clustered pairs, conditioning on such a pair is undefined.</p>
+<p>Under random permutation of reference labels preserving all margins, each predicted pair has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">R/T</annotation></semantics></math> of being together in the reference. Linearity gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mi>R</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">E(C)=PR/T</annotation></semantics></math>. Subtracting this expectation and using the arithmetic mean of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> for normalisation gives the adjusted Rand index <span class="citation" data-cites="Hubert1985">(<a href="../references.html#ref-Hubert1985" role="doc-biblioref">Hubert and Arabie 1985</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">I</mi></mrow><mo>=</mo><mfrac><mrow><mi>C</mi><mo>−</mo><mi>P</mi><mi>R</mi><mi>/</mi><mi>T</mi></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>−</mo><mi>P</mi><mi>R</mi><mi>/</mi><mi>T</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{ARI}=\frac{C-PR/T}{(P+R)/2-PR/T}.
+</annotation></semantics></math> It equals zero here. Negative values are possible. The directional adjusted Wallace coefficient uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mi>/</mi><mi>P</mi><mo>−</mo><mi>R</mi><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>R</mi><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(C/P-R/T)/(1-R/T)</annotation></semantics></math> and the other direction exchanges <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> <span class="citation" data-cites="Severiano2011">(<a href="../references.html#ref-Severiano2011" role="doc-biblioref">Severiano et al. 2011</a>)</span>. These chance corrections are analytical properties of the fixed-margin permutation model. A test of association may require a different set of permissible permutations, for instance within collections or sampling strata.</p>
+<p>Pairs weight large groups heavily. Doubling the size of a large cluster approximately quadruples its pair count. B-cubed instead assigns precision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_{ij}/a_i</annotation></semantics></math> and recall <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">n_{ij}/b_j</annotation></semantics></math> to each observation in cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math> <span class="citation" data-cites="Amigo2009">(<a href="../references.html#ref-Amigo2009" role="doc-biblioref">Amigó et al. 2009</a>)</span>. Average the two quantities separately over observations and then take the harmonic mean. Here precision is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>, recall <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> and F1 is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">12/17</annotation></semantics></math>. The calculation includes the observation itself in both denominators, which gives meaningful values even for singletons.</p>
+<p><code>crpx_partition_compare</code> computes all these measures from a sorted sparse contingency table. At most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> cells can be occupied even when both partitions have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> labels. Sorting costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math> time with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> storage. The optional caller-owned array of <code>crpx_partition_cell</code> records exposes the original row and column labels, counts and both margins for subsequent analyses. A grouping of noise observations under a common sentinel value becomes a real group under these rules. Decide explicitly whether to exclude noise, treat each noise observation as a singleton, or keep a common class. Report the fraction excluded when comparing results on a reduced set.</p>
+</section>
+<section id="information-lost-by-merging-or-splitting" class="level2">
+<h2 class="anchored" data-anchor-id="information-lost-by-merging-or-splitting">Information lost by merging or splitting</h2>
+<p>Choose an observation uniformly. Its labels are random variables with joint probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">p_{ij}=n_{ij}/n</annotation></semantics></math> and margins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">p_i=a_i/n</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>=</mo><msub><mi>b</mi><mi>j</mi></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">q_j=b_j/n</annotation></semantics></math>. With natural logarithms, entropy measures uncertainty in nats. With logarithms to base two, the unit is bits. The key identities are <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mo>log</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi><mo>:</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>log</mo><mfrac><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>j</mi></msub></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+H(A)=-\sum_i p_i\log p_i,\qquad
+I(A,B)=\sum_{ij:p_{ij}&gt;0}p_{ij}\log\frac{p_{ij}}{p_iq_j},
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(B\mid A)=H(B)-I(A,B),\qquad
+\mathrm{VI}(A,B)=H(A\mid B)+H(B\mid A).
+</annotation></semantics></math> Variation of information (VI) is a metric on partitions of a fixed sample, up to renaming the groups <span class="citation" data-cites="Meila2007">(<a href="../references.html#ref-Meila2007" role="doc-biblioref">Meilă 2007</a>)</span>. The two conditional entropies describe distinct losses. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is a subdivision of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H(B\mid A)=0</annotation></semantics></math> because the predicted label determines the reference label. The reverse conditional entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(A\mid B)</annotation></semantics></math> is positive whenever a reference group splits into two or more predicted groups. Splitting one group of relative size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> into proportions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">1-u</annotation></semantics></math> while preserving every other group increases VI from the original partition by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>u</mi><mo>log</mo><mi>u</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">p[-u\log u-(1-u)\log(1-u)]</annotation></semantics></math>. Splitting a rare group has a proportionately smaller effect.</p>
+<p>In the table above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H(A)=\log 2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><mn>0.5623</mn></mrow><annotation encoding="application/x-tex">H(B)\simeq0.5623</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>log</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H(B\mid A)=\frac12\log2</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>≃</mo><mn>0.2158</mn></mrow><annotation encoding="application/x-tex">I\simeq0.2158</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi></mrow><mo>≃</mo><mn>0.82396</mn></mrow><annotation encoding="application/x-tex">\mathrm{VI}\simeq0.82396</annotation></semantics></math>. Homogeneity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>/</mi><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I/H(B)</annotation></semantics></math> measures the fraction of reference uncertainty resolved by the prediction. Completeness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>/</mi><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I/H(A)</annotation></semantics></math> measures the reverse. Their equally weighted harmonic mean, the V-measure, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>I</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">2I/[H(A)+H(B)]</annotation></semantics></math> <span class="citation" data-cites="Rosenberg2007">(<a href="../references.html#ref-Rosenberg2007" role="doc-biblioref">Rosenberg and Hirschberg 2007</a>)</span>. This is one convention for normalised mutual information. Other normalisations, including a geometric denominator, give different values. All of these quantities except alternative normalisations are returned by <code>crpx_partition_compare</code>.</p>
+<p>Adjusted mutual information (AMI) corrects for the agreement expected by chance <span class="citation" data-cites="Vinh2010">(<a href="../references.html#ref-Vinh2010" role="doc-biblioref">Vinh, Epps, and Bailey 2010</a>)</span>. Even unrelated partitions can have substantial empirical mutual information when many cells have small expected counts. Under fixed margins, intersection size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">X_{ij}</annotation></semantics></math> has a hypergeometric distribution, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>a</mi><mi>i</mi></msub><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><msub><mi>b</mi><mi>j</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr(X_{ij}=t)=\frac{\binom{a_i}t\binom{n-a_i}{b_j-t}}{\binom n{b_j}}.
+</annotation></semantics></math> The expected information is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub><mo>−</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munderover><mfrac><mi>t</mi><mi>n</mi></mfrac><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>t</mi></mrow><mrow><msub><mi>a</mi><mi>i</mi></msub><msub><mi>b</mi><mi>j</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(I)=\sum_{ij}\sum_{t=\max(1,a_i+b_j-n)}^{\min(a_i,b_j)}
+\frac{t}{n}\log\left(\frac{nt}{a_i b_j}\right)\Pr(X_{ij}=t).
+</annotation></semantics></math> The arithmetic version of AMI is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">(I-E(I))/[(H(A)+H(B))/2-E(I)]</annotation></semantics></math>. Computing this expectation may require many terms for pairs of groups whose observed intersection is empty. A useful optimisation groups rows and columns with identical sizes and multiplies the contribution of each size pair by its frequency. Adjacent hypergeometric probabilities obey a recurrence. Starting near the mode and moving outward can improve numerical stability. In Curupixá the sparse comparison remains separate from this more costly extension.</p>
+</section>
+<section id="matching-repeated-partitions-and-hierarchical-comparisons" class="level2">
+<h2 class="anchored" data-anchor-id="matching-repeated-partitions-and-hierarchical-comparisons">Matching, repeated partitions and hierarchical comparisons</h2>
+<p>One-to-one matching addresses a different question. Find a pairing of group labels that maximises the number of observations with corresponding labels. The table above matches A to X and B to Y, retaining three of four observations. For unequal numbers of groups, assign each label on the smaller side to a distinct label on the larger side. The remaining groups are unmatched. <code>crpx_partition_match</code> converts the rewards to costs by subtracting each count from a common maximum, then uses rectangular assignment. If the smaller and larger numbers of groups are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, this dense step costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>r</mi><mn>2</mn></msup><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(r^2c)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(rc)</annotation></semantics></math> storage. It can be much more expensive than a sparse comparison.</p>
+<p>For repeated partitions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>t</mi></msub><annotation encoding="application/x-tex">g_t</annotation></semantics></math> on identical observations, the co-association matrix records how often each pair belongs to the same group <span class="citation" data-cites="Fred2005">(<a href="../references.html#ref-Fred2005" role="doc-biblioref">Fred and Jain 2005</a>)</span>. With weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>t</mi></msub><annotation encoding="application/x-tex">w_t</annotation></semantics></math> the entries are <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>w</mi><mi>t</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K_{ij}=\frac{\sum_t w_t\mathbf{1}\{g_t(i)=g_t(j)\}}{\sum_t w_t},\qquad w_t\ge0,\quad\sum_t w_t&gt;0.
+</annotation></semantics></math> <code>crpx_partition_coassociation_distances</code> returns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">1-K_{ij}</annotation></semantics></math> in packed form. Labels can be independently permuted in each run. A cluster indicator matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>t</mi></msub><annotation encoding="application/x-tex">Z_t</annotation></semantics></math> with one unit entry per observation satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>t</mi></msub><msubsup><mi>Z</mi><mi>t</mi><mi>⊤</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>g</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">(Z_tZ_t^\top)_{ij}=\mathbf{1}\{g_t(i)=g_t(j)\}</annotation></semantics></math>. The weighted sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is therefore positive semidefinite. Its squared Euclidean feature distance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>K</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub><mo>−</mo><mn>2</mn><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K_{ii}+K_{jj}-2K_{ij}=2(1-K_{ij})</annotation></semantics></math>. This gives a direct route from an ensemble of partitions to a kernel method. Terminal leaf memberships of decision trees yield the same identity for forest proximities. If each pair uses only the runs in which both members were observed, the pair-specific denominators can break this guarantee.</p>
+<p>One possible consensus clusters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">1-K</annotation></semantics></math> by average linkage. The chosen linkage and the rule for selecting a cut are additional modelling choices. Another approach chooses an observed partition minimising mean VI to the ensemble. Such a medoid preserves one observed grouping. Pairwise frequencies alone may hide which disagreements occurred together in individual runs.</p>
+<p>For a hierarchical clustering, compare its cophenetic distances, the merge heights at which pairs first share a group. A correlation between those heights and the original distances measures how faithfully the hierarchy represents that geometry. A correlation between two sets of heights compares the hierarchies themselves <span class="citation" data-cites="Sokal1962">(<a href="../references.html#ref-Sokal1962" role="doc-biblioref">Sokal and Rohlf 1962</a>)</span>. A positive affine change in all heights leaves Pearson correlation unchanged, so a separate absolute error criterion is useful when scale matters. In Core linkage dendrograms the stored height is half the linkage dissimilarity. Centroid or median linkage can produce height inversions. Neighbour joining produces a tree with branch lengths and requires an explicit decision about rootedness before using a hierarchical interpretation.</p>
+<p>An alternative ignores height and compares which pair among each triple joins first. A rooted binary tree resolves every triple. Multifurcations and tied merge heights require a rule for unresolved triples. Agreement over jointly resolved triples and the fraction jointly resolved answer complementary questions. Repeatedly cutting both hierarchies at specified values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> and plotting VI is another useful diagnostic. These are analyses one can construct from hierarchy and partition operations. Report the tie convention, the set of cuts, and whether selection of the best cut used the same reference as the reported score.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-Amigo2009" class="csl-entry" role="listitem">
+Amigó, Enrique, Julio Gonzalo, Javier Artiles, and Felisa Verdejo. 2009. <span>‘A Comparison of Extrinsic Clustering Evaluation Metrics Based on Formal Constraints’</span>. <em>Information Retrieval</em> 12 (4): 461–86. <a href="https://doi.org/10.1007/s10791-008-9066-8">https://doi.org/10.1007/s10791-008-9066-8</a>.
+</div>
+<div id="ref-Bezdek1998" class="csl-entry" role="listitem">
+Bezdek, J. C., and N. R. Pal. 1998. <span>‘Some New Indexes of Cluster Validity’</span>. <em>IEEE Transactions on Systems, Man, and Cybernetics, Part B (Cybernetics)</em> 28 (3): 301–15. <a href="https://doi.org/10.1109/3477.678624">https://doi.org/10.1109/3477.678624</a>.
+</div>
+<div id="ref-Calinski1974" class="csl-entry" role="listitem">
+Caliński, T., and J. Harabasz. 1974. <span>‘A Dendrite Method for Cluster Analysis’</span>. <em>Communications in Statistics</em> 3 (1): 1–27. <a href="https://doi.org/10.1080/03610927408827101">https://doi.org/10.1080/03610927408827101</a>.
+</div>
+<div id="ref-Davies1979" class="csl-entry" role="listitem">
+Davies, David L., and Donald W. Bouldin. 1979. <span>‘A Cluster Separation Measure’</span>. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> PAMI-1 (2): 224–27. <a href="https://doi.org/10.1109/TPAMI.1979.4766909">https://doi.org/10.1109/TPAMI.1979.4766909</a>.
+</div>
+<div id="ref-Dunn1974" class="csl-entry" role="listitem">
+Dunn, J. C. 1974. <span>‘Well-Separated Clusters and Optimal Fuzzy Partitions’</span>. <em>Journal of Cybernetics</em> 4 (1): 95–104. <a href="https://doi.org/10.1080/01969727408546059">https://doi.org/10.1080/01969727408546059</a>.
+</div>
+<div id="ref-Fred2005" class="csl-entry" role="listitem">
+Fred, Ana L. N., and Anil K. Jain. 2005. <span>‘Combining Multiple Clusterings Using Evidence Accumulation’</span>. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 27 (6): 835–50. <a href="https://doi.org/10.1109/TPAMI.2005.113">https://doi.org/10.1109/TPAMI.2005.113</a>.
+</div>
+<div id="ref-Hubert1985" class="csl-entry" role="listitem">
+Hubert, Lawrence, and Phipps Arabie. 1985. <span>‘Comparing Partitions’</span>. <em>Journal of Classification</em> 2 (1): 193–218. <a href="https://doi.org/10.1007/BF01908075">https://doi.org/10.1007/BF01908075</a>.
+</div>
+<div id="ref-Lenssen2024" class="csl-entry" role="listitem">
+Lenssen, Lars, and Erich Schubert. 2024. <span>‘Medoid <span>Silhouette</span> Clustering with Automatic Cluster Number Selection’</span>. <em>Information Systems</em> 120: 102290. <a href="https://doi.org/10.1016/j.is.2023.102290">https://doi.org/10.1016/j.is.2023.102290</a>.
+</div>
+<div id="ref-Meila2007" class="csl-entry" role="listitem">
+Meilă, Marina. 2007. <span>‘Comparing Clusterings—an Information Based Distance’</span>. <em>Journal of Multivariate Analysis</em> 98 (5): 873–95. <a href="https://doi.org/10.1016/j.jmva.2006.11.013">https://doi.org/10.1016/j.jmva.2006.11.013</a>.
+</div>
+<div id="ref-Moulavi2014" class="csl-entry" role="listitem">
+Moulavi, Davoud, Pablo A. Jaskowiak, Ricardo J. G. B. Campello, Arthur Zimek, and Jörg Sander. 2014. <span>‘Density-Based Clustering Validation’</span>. In <em>Proceedings of the 2014 SIAM International Conference on Data Mining</em>, 839–47. <a href="https://doi.org/10.1137/1.9781611973440.96">https://doi.org/10.1137/1.9781611973440.96</a>.
+</div>
+<div id="ref-Rosenberg2007" class="csl-entry" role="listitem">
+Rosenberg, Andrew, and Julia Hirschberg. 2007. <span>‘V-Measure: A Conditional Entropy-Based External Cluster Evaluation Measure’</span>. In <em>Proceedings of the 2007 Joint Conference on Empirical Methods in Natural Language Processing and Computational Natural Language Learning</em>, 410–20. <a href="https://aclanthology.org/D07-1043/">https://aclanthology.org/D07-1043/</a>.
+</div>
+<div id="ref-Rousseeuw1987" class="csl-entry" role="listitem">
+Rousseeuw, Peter. 1987. <span>‘<span>Silhouette</span>s: A Graphical Aid to the Interpretation and Validation of Cluster Analysis’</span>. <em>Journal of Computational and Applied Mathematics</em> 20 (1): 53–65. <a href="https://doi.org/10.1016/0377-0427(87)90125-7">https://doi.org/10.1016/0377-0427(87)90125-7</a>.
+</div>
+<div id="ref-Severiano2011" class="csl-entry" role="listitem">
+Severiano, Ana, Francisco R. Pinto, Mário Ramirez, and João A. Carriço. 2011. <span>‘Adjusted <span>Wallace</span> Coefficient as a Measure of Congruence Between Typing Methods’</span>. <em>Journal of Clinical Microbiology</em> 49 (11): 3997–4000. <a href="https://doi.org/10.1128/JCM.00624-11">https://doi.org/10.1128/JCM.00624-11</a>.
+</div>
+<div id="ref-Sokal1962" class="csl-entry" role="listitem">
+Sokal, Robert R., and F. James Rohlf. 1962. <span>‘The Comparison of Dendrograms by Objective Methods’</span>. <em>Taxon</em> 11 (2): 33–40. <a href="https://doi.org/10.2307/1217208">https://doi.org/10.2307/1217208</a>.
+</div>
+<div id="ref-Vinh2010" class="csl-entry" role="listitem">
+Vinh, Nguyen Xuan, Julien Epps, and James Bailey. 2010. <span>‘Information Theoretic Measures for Clusterings Comparison: Variants, Properties, Normalization and Correction for Chance’</span>. <em>Journal of Machine Learning Research</em> 11 (Oct): 2837–54. <a href="https://www.jmlr.org/papers/v11/vinh10a.html">https://www.jmlr.org/papers/v11/vinh10a.html</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/leomrtns\.github\.io\/signal-phylo-book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/distribution-shift.html" class="pagination-link" aria-label="Calibration and distribution changes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/selection.html" class="pagination-link" aria-label="Representing a sample with fewer observations">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/clustering.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

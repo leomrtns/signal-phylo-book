@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; The cost of repeated calculations – Signal and Noise in Phylogenetics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../chapters/species.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-35faf6d4db4b1c5ccd589ef66abd70dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/reconciliation.html">Gene families and computation</a></li><li class="breadcrumb-item"><a href="../chapters/computation.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Signal and Noise in Phylogenetics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/leomrtns/signal-phylo-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../signal-and-noise.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="../signal-and-noise.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Signals on trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is the signal in a tree?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/characters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelling discrete characters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/likelihood.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Likelihood and ancestral reconstruction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous traits and comparative methods</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Estimating and sampling trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Comparing trees and fitting branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/branch-lengths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Learning from observations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/outliers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/distribution-shift.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Diversity and uncertainty</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/taxa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tree-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gene families and computation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/species.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/computation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#decide-which-work-belongs-to-the-calculation" id="toc-decide-which-work-belongs-to-the-calculation" class="nav-link active" data-scroll-target="#decide-which-work-belongs-to-the-calculation">Decide which work belongs to the calculation</a></li>
+  <li><a href="#compact-trees-and-directional-calculations" id="toc-compact-trees-and-directional-calculations" class="nav-link" data-scroll-target="#compact-trees-and-directional-calculations">Compact trees and directional calculations</a></li>
+  <li><a href="#measuring-useful-work" id="toc-measuring-useful-work" class="nav-link" data-scroll-target="#measuring-useful-work">Measuring useful work</a></li>
+  <li><a href="#batching-and-parallelism" id="toc-batching-and-parallelism" class="nav-link" data-scroll-target="#batching-and-parallelism">Batching and parallelism</a></li>
+  <li><a href="#reproducibility-under-scheduling-changes" id="toc-reproducibility-under-scheduling-changes" class="nav-link" data-scroll-target="#reproducibility-under-scheduling-changes">Reproducibility under scheduling changes</a></li>
+  <li><a href="#vectorisation-and-processors" id="toc-vectorisation-and-processors" class="nav-link" data-scroll-target="#vectorisation-and-processors">Vectorisation and processors</a></li>
+  <li><a href="#sketches-and-landmarks" id="toc-sketches-and-landmarks" class="nav-link" data-scroll-target="#sketches-and-landmarks">Sketches and landmarks</a></li>
+  <li><a href="#reproducibility-records" id="toc-reproducibility-records" class="nav-link" data-scroll-target="#reproducibility-records">Reproducibility records</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/computation.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/reconciliation.html">Gene families and computation</a></li><li class="breadcrumb-item"><a href="../chapters/computation.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="decide-which-work-belongs-to-the-calculation" class="level2">
+<h2 class="anchored" data-anchor-id="decide-which-work-belongs-to-the-calculation">Decide which work belongs to the calculation</h2>
+<p>A single comparison includes several costs. For example, comparing two unrooted trees requires aligning taxon labels, extracting compatible bit representations, identifying the shared splits and scoring the remaining differences. In a search that evaluates thousands of trees against a fixed reference, repeating the first tree’s preparation can cost more than improving the final arithmetic. An application may run the same scoring function inside optimisation, resampling, simulation or interactive exploration. Separating the score from the statistical procedure allows the caller to choose the repetition scheme.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be one-off preparation time, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>0</mn></msub><annotation encoding="application/x-tex">c_0</annotation></semantics></math> the time per ordinary call and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math> the time per prepared call. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> calls the saving is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>0</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">m(c_0-c_1)-A</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>c</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c_1&lt;c_0</annotation></semantics></math>, preparation pays for itself once <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mi>A</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mn>0</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m&gt;A/(c_0-c_1)</annotation></semantics></math>. Include the cost of reconstructing the preparation whenever its inputs change. A costly reusable object tied to one topology may have a long life in ancestral reconstruction and a very short life in tree search.</p>
+<p>Workspaces solve a related problem. An immutable preparation stores information about a particular reference. A mutable workspace owns temporary arrays that can be reused even for a different reference after resetting the relevant entries. Allocate one workspace per simultaneous worker. Its capacity may retain the largest calculation it has seen. Estimate the peak memory requirement as <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>≈</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>p</mi><msub><mi>M</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{\mathrm{peak}}\approx M_{\mathrm{input}}+M_{\mathrm{shared}}+p M_{\mathrm{worker}}+M_{\mathrm{output}}+M_{\mathrm{overhead}}.
+</annotation></semantics></math> This expression gives a reason to cap the number of workers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> on memory-limited machines. If the output is a dense matrix of pair distances, the output alone may dominate.</p>
+<p>A header brings declarations into a compilation unit. Dynamic linking usually maps code and read-only data into the process, with pages brought into physical memory on demand. Code pages can be shared across processes. Heap allocations for trees, matrices, workspaces and stored results depend on calls and ownership. Repository size includes sources, tests, documentation and measurements. Measure the installed program, the pages it actually touches and its working arrays when assessing deployment.</p>
+</section>
+<section id="compact-trees-and-directional-calculations" class="level2">
+<h2 class="anchored" data-anchor-id="compact-trees-and-directional-calculations">Compact trees and directional calculations</h2>
+<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> vertices, a tree can store parent, first child and next sibling as three 32-bit indices per vertex. Five hundred tips in a rooted binary tree give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>999</mn></mrow><annotation encoding="application/x-tex">V=999</annotation></semantics></math> and 11,988 bytes of raw connectivity. Two traversal orders add 7,992 bytes. Labels, lengths, likelihood vectors, alignment padding and allocator costs are separate. Storing the orders only for active trees can save substantial memory in a posterior sample. Multifurcations use the same structure. A separate two-child representation may help a particular binary calculation, but converting back and forth after rearrangements has its own cost.</p>
+<p>The stored top node supplies an orientation for traversals. Biological rootedness determines which answers are meaningful. For a quantity depending on the component beyond a directed edge, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow></msub><annotation encoding="application/x-tex">m_{u\to v}</annotation></semantics></math> summarise the side containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> after cutting edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>. A common recurrence is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>m</mi><mrow><mi>w</mi><mo>→</mo><mi>u</mi></mrow></msub><mo>:</mo><mi>w</mi><mo>∈</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.167em"></mspace><mi>w</mi><mo>≠</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+m_{u\to v}=F_u\left(\{m_{w\to u}:w\in N(u),\,w\ne v\}\right).
+</annotation></semantics></math> A postorder traversal obtains all messages toward the storage root. A preorder traversal supplies the remaining ones. At a binary internal junction only two other sides enter each calculation. At a multifurcation, an associative combination allows prefix and suffix products to exclude each neighbour in constant additional time per edge after a linear scan. The total cost still depends on the size of a message and the cost of combining it. An array indexed by species lineages or by character states can be much larger than a scalar.</p>
+<p>For all-pairs patristic distances, generate pairs exactly once at their lowest common ancestor, using the two descendant paths. Subtracting twice the common depth from the sum of tip depths is algebraically correct but can lose the entire signal when both depths include a shared length of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>20</mn></msup><annotation encoding="application/x-tex">10^{20}</annotation></semantics></math> and the terminal difference is one. For the archived 500-tip experiment, constructing the full matrix on a random tree fell from 3,504 to 439 microseconds after reorganising the pair calculation. A caterpillar tree took 794 microseconds after the change. If only sums by group are needed, directional summaries may avoid writing this quadratic matrix entirely.</p>
+<p>Bit sets accelerate comparisons involving groups of tips. A common taxon order packs each split into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>64</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil n/64\rceil</annotation></semantics></math> machine words. Complement a split only over the observed taxa when missing taxa have a separate mask. In a pruning algorithm, moving surviving taxa to a compact prefix shortens later operations. Removing tips can turn a side into the larger of the two sides, produce a trivial split or make two splits identical. Restoring a canonical orientation and removing duplicates after every shared cherry can become costly. With compatible splits from a tree, several collapses can be combined. Arbitrary conflicting rows need their own validity argument. In the archived approximate subtree prune and regraft comparison, preserving assignment tie order was essential for reproducing the sequence of pruning decisions.</p>
+</section>
+<section id="measuring-useful-work" class="level2">
+<h2 class="anchored" data-anchor-id="measuring-useful-work">Measuring useful work</h2>
+<p>The original Curupixá and biomcmc-lib comparison used 1,000 random binary trees with matching histories. The table gives microseconds per operation, with the median over five pinned runs. Construction excludes the generation of the histories. The experiment measured calls through each library, including validation and accessors.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th style="text-align: right;">Curupixá 50 tips</th>
+<th style="text-align: right;">biomcmc 50</th>
+<th style="text-align: right;">Curupixá 500</th>
+<th style="text-align: right;">biomcmc 500</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Construct</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">19.14</td>
+<td style="text-align: right;">93.02</td>
+<td style="text-align: right;">271.23</td>
+</tr>
+<tr class="even">
+<td>Follow postorder links</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">10.50</td>
+<td style="text-align: right;">37.10</td>
+</tr>
+<tr class="odd">
+<td>Read cached postorder</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">9.49</td>
+<td style="text-align: right;">18.96</td>
+</tr>
+<tr class="even">
+<td>Rearrange, refresh and traverse</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">11.13</td>
+<td style="text-align: right;">14.21</td>
+</tr>
+</tbody>
+</table>
+<p>The ranking changes with tree size and operation. Repeated traversal of a single tree already resident in cache can differ from scanning a large collection. In later trials on 500-tip trees separated by five moves, grouping shared-cherry reductions shortened approximate rearrangement distance from 9,699 to 3,197 microseconds. For twenty moves it shortened 21,510 to 13,886 microseconds. Both implementations exceeded the 20-second process limit on independent 500-tip pairs. A timeout is a censored observation. Neither a relative speed nor a distance can be inferred for those pairs.</p>
+<p>Three memory measurements answer different questions. Allocation count often exposes repeated setup. Cumulative bytes requested can be large even when every block is released immediately. Peak resident set size (RSS) includes physical pages resident at the high-water mark of the process, including shared libraries and inputs. A worker pool can reduce cumulative allocation and increase peak memory at the same time. For repeated calls, compare cold setup, a warmed workspace and the complete application separately.</p>
+</section>
+<section id="batching-and-parallelism" class="level2">
+<h2 class="anchored" data-anchor-id="batching-and-parallelism">Batching and parallelism</h2>
+<p>For independent tasks, a rough model of elapsed time is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><mo>≈</mo><mi>A</mi><mo>+</mo><msub><mi>H</mi><mi>p</mi></msub><mo>+</mo><mfrac><mrow><mi>m</mi><mi>c</mi></mrow><mi>p</mi></mfrac><mo>+</mo><msub><mi>I</mi><mi>p</mi></msub><mo>+</mo><msub><mi>B</mi><mi>p</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_p\approx A+H_p+\frac{mc}{p}+I_p+B_p.
+</annotation></semantics></math> Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>p</mi></msub><annotation encoding="application/x-tex">H_p</annotation></semantics></math> covers dispatch and synchronisation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>p</mi></msub><annotation encoding="application/x-tex">I_p</annotation></semantics></math> the excess time from uneven assignment and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>p</mi></msub><annotation encoding="application/x-tex">B_p</annotation></semantics></math> additional costs such as contention for memory bandwidth. The potential saving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">mc(1-1/p)</annotation></semantics></math> must exceed these overheads. Amdahl’s law gives the ideal speedup bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(s+(1-s)/p)</annotation></semantics></math> for serial fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> <span class="citation" data-cites="amdahl1967">(<a href="../references.html#ref-amdahl1967" role="doc-biblioref">Amdahl 1967</a>)</span>. Both models explain why increasing thread count can slow a small job.</p>
+<p>Curupixá offers serial calls and explicit batches. A caller can group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> consecutive items into a block. Larger blocks reduce scheduling overhead while smaller ones accommodate uneven workloads. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> items and a requested thread limit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, the batch scheduler uses at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mi>g</mi><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(p,\max(1,\lfloor m/g\rfloor))</annotation></semantics></math> workers for a positive budget, subject to runtime availability. A final partial block is still processed. The library can run in a serial build. An optional <a href="https://www.openmp.org/specifications/">OpenMP</a> build may reuse runtime workers across parallel regions.</p>
+<p>Archived median elapsed microseconds per batch show how reuse and scheduling interact.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Workload</th>
+<th style="text-align: right;">Individual calls</th>
+<th style="text-align: right;">Serial batch</th>
+<th style="text-align: right;">Four-thread budget</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>32 approximate rearrangement distances, 100 tips</td>
+<td style="text-align: right;">5,391</td>
+<td style="text-align: right;">3,690</td>
+<td style="text-align: right;">1,228</td>
+</tr>
+<tr class="even">
+<td>128 unrooted gene family reconciliations, 500 tips</td>
+<td style="text-align: right;">10,328</td>
+<td style="text-align: right;">9,360</td>
+<td style="text-align: right;">2,702</td>
+</tr>
+<tr class="odd">
+<td>16 likelihoods, 500 tips</td>
+<td style="text-align: right;">18,085</td>
+<td style="text-align: right;">18,312</td>
+<td style="text-align: right;">6,048</td>
+</tr>
+<tr class="even">
+<td>128 determinantal subset draws, 512 rows</td>
+<td style="text-align: right;">3,644</td>
+<td style="text-align: right;">3,872</td>
+<td style="text-align: right;">1,212</td>
+</tr>
+</tbody>
+</table>
+<p>The first row gives a speedup of about 4.39 relative to individual calls, and 3.00 relative to the serial batch. Only the latter comparison holds the batching strategy fixed. For eight Robinson–Foulds comparisons on 50 tips, automatically grouping short jobs took 8.8 microseconds against 40.3 with one item per block at the same four-thread budget. The shared Linux host had five visible logical processors and a four-CPU quota. Small timing differences on another machine may reverse.</p>
+<p>In an application, let one layer decide how many threads to use. MPI ranks, Python executors, a numerical library, compression and OpenMP can all claim the same cores. Curupixá leaves MPI to the application. A nested Curupixá batch runs serially in an active parallel region of the same OpenMP runtime. Other thread pools may be invisible. Set the inner thread budget to one if an outer executor already distributes the work. Keep language callbacks within the host runtime’s threading rules and catch exceptions before they cross a C interface.</p>
+<p>For a batch callback, index scratch by worker and scientific results by item. Supply an array of per-item statuses if partial failures matter. Curupixá reports the first failed input by input index after completion. Thread-local diagnostic state supports independent callers. Correct lifetimes, synchronisation of mutation and thread safety of user-supplied callbacks still belong to the application.</p>
+</section>
+<section id="reproducibility-under-scheduling-changes" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-under-scheduling-changes">Reproducibility under scheduling changes</h2>
+<p>A globally locked pseudorandom generator can produce a perfectly reproducible sequence of words while giving a different sequence to each replicate on every run. Associate random state with the scientific task. For example, seed the stream for bootstrap replicate 937 by the experiment seed and global index 937, regardless of its worker or MPI rank. Preserve the same mapping if tasks migrate between processes.</p>
+<p>Core’s <code>crpx_rng_stream</code> stores four 64-bit words for the xoshiro256++ generator <span class="citation" data-cites="blackman2021">(<a href="../references.html#ref-blackman2021" role="doc-biblioref">Blackman and Vigna 2021</a>)</span>. It uses SplitMix64 for initialisation. Its seed zero is reproducible. The historical Runtime context interprets a zero seed as a request for operating-system entropy. Record the generator implementation and seeding convention as well as the seed. Distinct stream IDs give distinct starting states for a fixed seed. For an explicit partition of a generator sequence, <code>crpx_rng_stream_jump()</code> advances by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>128</mn></msup><annotation encoding="application/x-tex">2^{128}</annotation></semantics></math> transitions and <code>crpx_rng_stream_long_jump()</code> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>192</mn></msup><annotation encoding="application/x-tex">2^{192}</annotation></semantics></math>. Allocate blocks before dispatch and bound consumption in raw draws, since rejection sampling can consume several words per variate.</p>
+<p>To draw uniformly among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> indices, a direct remainder is biased unless <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>64</mn></msup><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math>. Multiply a uniform word <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, obtaining high and low 64-bit halves. Reject when the low half is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>b</mi></mrow></mrow><annotation encoding="application/x-tex">2^{64}\bmod b</annotation></semantics></math> and otherwise use the high half <span class="citation" data-cites="lemire2019">(<a href="../references.html#ref-lemire2019" role="doc-biblioref">Lemire 2019</a>)</span>. The accepted count is a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and the accepted preimages are equally numerous for each result. Buffering many draws at one bound amortises threshold calculation.</p>
+<p>Run reproducibility checks at several levels. Compare raw output words, sampled indices, complete partitions or topologies and final numerical summaries. Identical random draws can still give different floating-point results if reductions occur in a different order. A fixed reduction tree and deterministic tie rules help. Statistical test batteries such as TestU01 examine properties of generated sequences <span class="citation" data-cites="lecuyer2007">(<a href="../references.html#ref-lecuyer2007" role="doc-biblioref">L’Ecuyer and Simard 2007</a>)</span>. They do not establish independence for an arbitrary assignment of parallel streams.</p>
+</section>
+<section id="vectorisation-and-processors" class="level2">
+<h2 class="anchored" data-anchor-id="vectorisation-and-processors">Vectorisation and processors</h2>
+<p>Single instruction, multiple data (SIMD) operations are most useful when many adjacent elements undergo the same calculation. Examples include bitwise comparisons, feature distances and matrix products. Tree traversals often contain unpredictable branches and indirect memory accesses. Grouping repeated site patterns and arranging state vectors contiguously can make the inner arithmetic easier to vectorise even if the traversal itself remains scalar.</p>
+<p>In one DNA comparison experiment, representing ambiguity codes with a lookup table and accumulating integer counts reduced the time for 4,096 mixed sites from 23.8 to 10.5 microseconds with portable GCC and 32.4 to 12.5 with portable Clang. Compiling for AVX2 and fused multiply-add gave 10.4 and 3.6 microseconds respectively after the change. These results depend on compiler, processor and data. A function that stops after an error threshold must still identify the first excess difference even if a machine instruction compares many sites simultaneously.</p>
+<p>Inspect compiler vectorisation reports, then time the installed public call. Verify numerical equivalence including ties, extreme values and missing observations. Specialised instructions require a compatible machine or a runtime dispatch path. A GPU implementation also incurs data transfer, kernel launch and software maintenance. Repeated large dense calculations that keep inputs resident are stronger candidates than short irregular traversals. OpenMP target offload requires compiler and device support and a suitable data mapping.</p>
+</section>
+<section id="sketches-and-landmarks" class="level2">
+<h2 class="anchored" data-anchor-id="sketches-and-landmarks">Sketches and landmarks</h2>
+<p>For very large sets, a sketch can reduce the cost of finding candidate pairs. For MinHash, take two non-empty sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math> and assign independent, identically distributed continuous random priorities to the items. Use the same priority for an item in both sets <span class="citation" data-cites="broder1997">(<a href="../references.html#ref-broder1997" role="doc-biblioref">Broder 1997</a>)</span>. The lowest-priority item in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cup B</annotation></semantics></math> is equally likely to be any item. The minima agree precisely when this item belongs to the intersection. Hence the match probability is the Jaccard similarity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">J=|A\cap B|/|A\cup B|</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> independent trials the standard error is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>J</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>m</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{J(1-J)/m}</annotation></semantics></math>. Bottom-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> sampling retains the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> smallest distinct hashes of the union under one ordering. This is sampling without replacement and has a different variance.</p>
+<p>For weighted keys, ProbMinHash estimates probability Jaccard similarity by comparing winners of shared exponential races <span class="citation" data-cites="ertl2022">(<a href="../references.html#ref-ertl2022" role="doc-biblioref">Ertl 2022</a>)</span>. Weighted Jaccard, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>x</mi></msub><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>x</mi></msub><mo>,</mo><msub><mi>b</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mo>∑</mo><mi>x</mi></msub><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>x</mi></msub><mo>,</mo><msub><mi>b</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_x\min(a_x,b_x)/\sum_x\max(a_x,b_x)</annotation></semantics></math>, is a separate quantity. For a distinct-key count, HyperLogLog uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> registers with typical relative error approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.04</mn><mi>/</mi><msqrt><mi>m</mi></msqrt></mrow><annotation encoding="application/x-tex">1.04/\sqrt m</annotation></semantics></math> <span class="citation" data-cites="flajolet2007">(<a href="../references.html#ref-flajolet2007" role="doc-biblioref">Flajolet et al. 2007</a>)</span>. For individual frequencies under non-negative updates, Count-Min gives upper bounds by taking the smallest counter across independent hash rows <span class="citation" data-cites="cormode2005">(<a href="../references.html#ref-cormode2005" role="doc-biblioref">Cormode and Muthukrishnan 2005</a>)</span>. Each method discards different information. Canonicalise tree splits in a common taxon order before hashing. For sequence words, decide whether reverse complements, gaps and ambiguous states represent the same observation.</p>
+<p>A landmark representation stores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mo>ℓ</mo><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><msub><mo>ℓ</mo><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(x)=(d(x,\ell_1),\ldots,d(x,\ell_m))</annotation></semantics></math> for fixed reference objects. This costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">nm</annotation></semantics></math> distances for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> observations. The landmarks may be external to the sample. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is a metric, the triangle inequality gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><munder><mo>min</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">{</mo><msub><mi>z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>z</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max_j |z_j(x)-z_j(y)|\le d(x,y)\le\min_j\{z_j(x)+z_j(y)\}.
+</annotation></semantics></math> The lower bound can exclude candidates from a radius search before calculating the full distance <span class="citation" data-cites="chavez2001">(<a href="../references.html#ref-chavez2001" role="doc-biblioref">Chávez et al. 2001</a>)</span>. The upper bound gives an early feasible radius. The Euclidean distance between landmark rows is another useful representation, with its own scale and geometry. Validate the approximation on held-out pairs, particularly unusual observations. An approximate rearrangement distance needs a separate proof of the triangle inequality before these bounds can be used for exact pruning.</p>
+</section>
+<section id="reproducibility-records" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility-records">Reproducibility records</h2>
+<p>The <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/benchmarks/tree-pairs-2026-12-21/REPORT.md">native tree comparison</a>, <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/benchmarks/tree-pairs-2026-12-21/improvements/summary.csv">later improvements</a>, <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/benchmarks/batches.tsv">batch results</a> and <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/benchmarks/vectorisation.tsv">compiler experiments</a> give the historical measurements quoted here.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-amdahl1967" class="csl-entry" role="listitem">
+Amdahl, Gene M. 1967. <span>‘Validity of the Single Processor Approach to Achieving Large-Scale Computing Capabilities’</span>. In <em><span>AFIPS</span> Conference Proceedings</em>, 30:483–85. <a href="https://doi.org/10.1145/1465482.1465560">https://doi.org/10.1145/1465482.1465560</a>.
+</div>
+<div id="ref-blackman2021" class="csl-entry" role="listitem">
+Blackman, D., and S. Vigna. 2021. <span>‘Scrambled Linear Pseudorandom Number Generators’</span>. <em>ACM Transactions on Mathematical Software</em> 47 (4): Article 36. <a href="https://doi.org/10.1145/3460772">https://doi.org/10.1145/3460772</a>.
+</div>
+<div id="ref-broder1997" class="csl-entry" role="listitem">
+Broder, Andrei Z. 1997. <span>‘On the Resemblance and Containment of Documents’</span>. In <em>Proceedings of Compression and Complexity of <span>SEQUENCES</span> 1997</em>, 21–29. IEEE. <a href="https://doi.org/10.1109/SEQUEN.1997.666900">https://doi.org/10.1109/SEQUEN.1997.666900</a>.
+</div>
+<div id="ref-chavez2001" class="csl-entry" role="listitem">
+Chávez, Edgar, Gonzalo Navarro, Ricardo Baeza-Yates, and José Luis Marroquín. 2001. <span>‘Searching in Metric Spaces’</span>. <em>ACM Computing Surveys</em> 33 (3): 273–321. <a href="https://doi.org/10.1145/502807.502808">https://doi.org/10.1145/502807.502808</a>.
+</div>
+<div id="ref-cormode2005" class="csl-entry" role="listitem">
+Cormode, Graham, and S. Muthukrishnan. 2005. <span>‘An Improved Data Stream Summary: The Count-Min Sketch and Its Applications’</span>. <em>Journal of Algorithms</em> 55 (1): 58–75. <a href="https://doi.org/10.1016/j.jalgor.2003.12.001">https://doi.org/10.1016/j.jalgor.2003.12.001</a>.
+</div>
+<div id="ref-ertl2022" class="csl-entry" role="listitem">
+Ertl, Otmar. 2022. <span>‘<span>ProbMinHash</span> – a Class of Locality-Sensitive Hash Algorithms for the (Probability) <span>Jaccard</span> Similarity’</span>. <em>IEEE Transactions on Knowledge and Data Engineering</em> 34 (7): 3491–3506. <a href="https://doi.org/10.1109/TKDE.2020.3021176">https://doi.org/10.1109/TKDE.2020.3021176</a>.
+</div>
+<div id="ref-flajolet2007" class="csl-entry" role="listitem">
+Flajolet, Philippe, Éric Fusy, Olivier Gandouet, and Frédéric Meunier. 2007. <span>‘<span>HyperLogLog</span>: The Analysis of a Near-Optimal Cardinality Estimation Algorithm’</span>. <em>Discrete Mathematics &amp; Theoretical Computer Science Proceedings</em> AH: 137–56. <a href="https://doi.org/10.46298/dmtcs.3545">https://doi.org/10.46298/dmtcs.3545</a>.
+</div>
+<div id="ref-lecuyer2007" class="csl-entry" role="listitem">
+L’Ecuyer, P., and R. Simard. 2007. <span>‘<span>TestU01</span>: A <span>C</span> Library for Empirical Testing of Random Number Generators’</span>. <em>ACM Transactions on Mathematical Software</em> 33 (4): Article 22. <a href="https://doi.org/10.1145/1268776.1268777">https://doi.org/10.1145/1268776.1268777</a>.
+</div>
+<div id="ref-lemire2019" class="csl-entry" role="listitem">
+Lemire, Daniel. 2019. <span>‘Fast Random Integer Generation in an Interval’</span>. <em>ACM Transactions on Modeling and Computer Simulation</em> 29 (1): 1–12. <a href="https://doi.org/10.1145/3230636">https://doi.org/10.1145/3230636</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/leomrtns\.github\.io\/signal-phylo-book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/species.html" class="pagination-link" aria-label="Species relationships from gene families">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/computation.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

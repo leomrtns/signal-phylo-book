@@ -1,0 +1,35 @@
+/* Keep long formulae and identifiers local to the text column on small screens. */
+:root {
+  --bs-link-color: #00695f;
+  --bs-link-hover-color: #a43b1d;
+}
+body {
+  color: #1b3240;
+  font-family: Georgia, "Noto Serif", serif;
+  line-height: 1.63;
+}
+h1, h2, h3, nav, aside, header, table, .quarto-title-meta, .quarto-category, figcaption, .sidebar {
+  font-family: system-ui, sans-serif;
+}
+h1, h2, h3 { color: #123c4b; letter-spacing: -0.018em; }
+h1.title { line-height: 1.15; }
+.quarto-title .subtitle { color: #356573; line-height: 1.4; }
+.sidebar-item-text.sidebar-link.active, .nav-link.active { color: #00695f !important; }
+main a { color: #00695f; text-underline-offset: 0.18em; }
+main code:not(pre code) { white-space: normal; overflow-wrap: anywhere; }
+main table { font-size: .9em; }
+main { min-width: 0; }
+
+#refs .csl-entry { margin-bottom: .85em; overflow-wrap: anywhere; }
+
+main math[display="block"] {
+  width: max-content;
+  max-width: 100%;
+  margin: .55em auto;
+  padding: .15em 0;
+  overflow-x: auto;
+}
+@media (max-width: 48rem) {
+  main table { display: block; overflow-x: auto; }
+  main math[display="inline"] { max-width: 100%; overflow-x: auto; }
+}

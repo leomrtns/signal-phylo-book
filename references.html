@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>References – Signal and Noise in Phylogenetics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/computation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-35faf6d4db4b1c5ccd589ef66abd70dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Signal and Noise in Phylogenetics</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/leomrtns/signal-phylo-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./signal-and-noise.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item sidebar-tools-main-item" href="./signal-and-noise.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Signals on trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/signals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is the signal in a tree?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/characters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelling discrete characters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/likelihood.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Likelihood and ancestral reconstruction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous traits and comparative methods</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Estimating and sampling trees</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Comparing trees and fitting branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/branch-lengths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/tree-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/proposals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Learning from observations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/neighbours.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/outliers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/distribution-shift.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Diversity and uncertainty</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/taxa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/tree-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Gene families and computation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/species.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/computation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Aberer2013" class="csl-entry" role="listitem">
+Aberer, Andre J., Denis Krompass, and Alexandros Stamatakis. 2013.
+<span>“Pruning Rogue Taxa Improves Phylogenetic Accuracy: An Efficient
+Algorithm and Webservice.”</span> <em>Systematic Biology</em> 62 (1):
+162–66. <a href="https://doi.org/10.1093/sysbio/sys078">https://doi.org/10.1093/sysbio/sys078</a>.
+</div>
+<div id="ref-amdahl1967" class="csl-entry" role="listitem">
+Amdahl, Gene M. 1967. <span>“Validity of the Single Processor Approach
+to Achieving Large-Scale Computing Capabilities.”</span> In
+<em><span>AFIPS</span> Conference Proceedings</em>, 30:483–85. <a href="https://doi.org/10.1145/1465482.1465560">https://doi.org/10.1145/1465482.1465560</a>.
+</div>
+<div id="ref-Amigo2009" class="csl-entry" role="listitem">
+Amigó, Enrique, Julio Gonzalo, Javier Artiles, and Felisa Verdejo. 2009.
+<span>“A Comparison of Extrinsic Clustering Evaluation Metrics Based on
+Formal Constraints.”</span> <em>Information Retrieval</em> 12 (4):
+461–86. <a href="https://doi.org/10.1007/s10791-008-9066-8">https://doi.org/10.1007/s10791-008-9066-8</a>.
+</div>
+<div id="ref-baele2025" class="csl-entry" role="listitem">
+Baele, Guy, Luiz M. Carvalho, Marius Brusselmans, Gytis Dudas, Xiang Ji,
+John T. McCrone, Philippe Lemey, Marc A. Suchard, and Andrew Rambaut.
+2025. <span>“<span>HIPSTR</span>: Highest Independent Posterior Subtree
+Reconstruction in <span>TreeAnnotator X</span>.”</span>
+<em>Bioinformatics</em> 41 (10): btaf488. <a href="https://doi.org/10.1093/bioinformatics/btaf488">https://doi.org/10.1093/bioinformatics/btaf488</a>.
+</div>
+<div id="ref-Bates2023" class="csl-entry" role="listitem">
+Bates, Stephen, Emmanuel Candès, Lihua Lei, Yaniv Romano, and Matteo
+Sesia. 2023. <span>“Testing for Outliers with Conformal
+p-Values.”</span> <em>The Annals of Statistics</em> 51 (1): 149–78. <a href="https://doi.org/10.1214/22-AOS2244">https://doi.org/10.1214/22-AOS2244</a>.
+</div>
+<div id="ref-bender2000" class="csl-entry" role="listitem">
+Bender, Michael A., and Martin Farach-Colton. 2000. <span>“The
+<span>LCA</span> Problem Revisited.”</span> In <em><span>LATIN
+2000</span>: Theoretical Informatics</em>, edited by Gaston H. Gonnet,
+Daniel Panario, and Alfredo Viola, 1776:88–94. Lecture Notes in Computer
+Science. Springer. <a href="https://doi.org/10.1007/10719839_9">https://doi.org/10.1007/10719839_9</a>.
+</div>
+<div id="ref-berling2025" class="csl-entry" role="listitem">
+Berling, Lars, Jonathan Klawitter, Remco Bouckaert, Dong Xie, Alex
+Gavryushkin, and Alexei J. Drummond. 2025. <span>“Accurate
+<span>Bayesian</span> Phylogenetic Point Estimation Using a Tree
+Distribution Parameterized by Clade Probabilities.”</span> <em>PLOS
+Computational Biology</em> 21 (2): e1012789. <a href="https://doi.org/10.1371/journal.pcbi.1012789">https://doi.org/10.1371/journal.pcbi.1012789</a>.
+</div>
+<div id="ref-Bezdek1998" class="csl-entry" role="listitem">
+Bezdek, J. C., and N. R. Pal. 1998. <span>“Some New Indexes of Cluster
+Validity.”</span> <em>IEEE Transactions on Systems, Man, and
+Cybernetics, Part B (Cybernetics)</em> 28 (3): 301–15. <a href="https://doi.org/10.1109/3477.678624">https://doi.org/10.1109/3477.678624</a>.
+</div>
+<div id="ref-blackman2021" class="csl-entry" role="listitem">
+Blackman, D., and S. Vigna. 2021. <span>“Scrambled Linear Pseudorandom
+Number Generators.”</span> <em>ACM Transactions on Mathematical
+Software</em> 47 (4): Article 36. <a href="https://doi.org/10.1145/3460772">https://doi.org/10.1145/3460772</a>.
+</div>
+<div id="ref-Boardman1995" class="csl-entry" role="listitem">
+Boardman, Joseph W., Fred A. Kruse, and Robert O. Green. 1995.
+<span>“Mapping Target Signatures via Partial Unmixing of
+<span>AVIRIS</span> Data.”</span> In <em>Summaries of the Fifth Annual
+JPL Airborne Earth Science Workshop</em>, 95:23–26. JPL Publication 1.
+</div>
+<div id="ref-bouchardcote2013" class="csl-entry" role="listitem">
+Bouchard-Côté, Alexandre, and Michael I. Jordan. 2013.
+<span>“Evolutionary Inference via the <span>Poisson</span> Indel
+Process.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 110 (4): 1160–66. <a href="https://doi.org/10.1073/pnas.1220450110">https://doi.org/10.1073/pnas.1220450110</a>.
+</div>
+<div id="ref-Breiman2001" class="csl-entry" role="listitem">
+Breiman, Leo. 2001. <span>“Random Forests.”</span> <em>Machine
+Learning</em> 45 (1): 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a>.
+</div>
+<div id="ref-breslow1993" class="csl-entry" role="listitem">
+Breslow, N. E., and D. G. Clayton. 1993. <span>“Approximate Inference in
+Generalized Linear Mixed Models.”</span> <em>Journal of the American
+Statistical Association</em> 88 (421): 9–25. <a href="https://doi.org/10.2307/2290687">https://doi.org/10.2307/2290687</a>.
+</div>
+<div id="ref-Breunig2000" class="csl-entry" role="listitem">
+Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander.
+2000. <span>“<span>LOF</span>: Identifying Density-Based Local
+Outliers.”</span> In <em>Proceedings of the 2000 ACM SIGMOD
+International Conference on Management of Data</em>, 93–104. <a href="https://doi.org/10.1145/342009.335388">https://doi.org/10.1145/342009.335388</a>.
+</div>
+<div id="ref-Brier1950" class="csl-entry" role="listitem">
+Brier, Glenn W. 1950. <span>“Verification of Forecasts Expressed in
+Terms of Probability.”</span> <em>Monthly Weather Review</em> 78 (1):
+1–3. <a href="https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2">https://doi.org/10.1175/1520-0493(1950)078&lt;0001:VOFEIT&gt;2.0.CO;2</a>.
+</div>
+<div id="ref-broder1997" class="csl-entry" role="listitem">
+Broder, Andrei Z. 1997. <span>“On the Resemblance and Containment of
+Documents.”</span> In <em>Proceedings of Compression and Complexity of
+<span>SEQUENCES</span> 1997</em>, 21–29. IEEE. <a href="https://doi.org/10.1109/SEQUEN.1997.666900">https://doi.org/10.1109/SEQUEN.1997.666900</a>.
+</div>
+<div id="ref-brynildsrud2016" class="csl-entry" role="listitem">
+Brynildsrud, Ola, Jon Bohlin, Lonneke Scheffer, and Vegard Eldholm.
+2016. <span>“Rapid Scoring of Genes in Microbial Pan-Genome-Wide
+Association Studies with <span>Scoary</span>.”</span> <em>Genome
+Biology</em> 17: 238. <a href="https://doi.org/10.1186/s13059-016-1108-8">https://doi.org/10.1186/s13059-016-1108-8</a>.
+</div>
+<div id="ref-Buchin2012" class="csl-entry" role="listitem">
+Buchin, Kevin, Maike Buchin, Jaroslaw Byrka, Martin Nöllenburg, Yoshio
+Okamoto, Rodrigo I. Silveira, and Alexander Wolff. 2012. <span>“Drawing
+(Complete) Binary Tanglegrams - Hardness, Approximation, Fixed-Parameter
+Tractability.”</span> <em>Algorithmica</em> 62 (1–2): 309–32. <a href="https://doi.org/10.1007/s00453-010-9456-3">https://doi.org/10.1007/s00453-010-9456-3</a>.
+</div>
+<div id="ref-buneman1971" class="csl-entry" role="listitem">
+Buneman, P. 1971. <span>“The Recovery of Trees from Measures of
+Dissimilarity.”</span> In <em>Mathematics in the Archaeological and
+Historical Sciences</em>, edited by F. R. Hodson, D. G. Kendall, and P.
+Tautu, 387–95. Edinburgh University Press.
+</div>
+<div id="ref-Calinski1974" class="csl-entry" role="listitem">
+Caliński, T., and J. Harabasz. 1974. <span>“A Dendrite Method for
+Cluster Analysis.”</span> <em>Communications in Statistics</em> 3 (1):
+1–27. <a href="https://doi.org/10.1080/03610927408827101">https://doi.org/10.1080/03610927408827101</a>.
+</div>
+<div id="ref-Campello2015" class="csl-entry" role="listitem">
+Campello, R. J. G. B., D. Moulavi, A. Zimek, and J. Sander. 2015.
+<span>“Hierarchical Density Estimates for Data Clustering,
+Visualization, and Outlier Detection.”</span> <em>ACM Transactions on
+Knowledge Discovery from Data</em> 10 (1): 5:1–51. <a href="https://doi.org/10.1145/2733381">https://doi.org/10.1145/2733381</a>.
+</div>
+<div id="ref-cavallisforza1967" class="csl-entry" role="listitem">
+Cavalli-Sforza, L. L., and A. W. F. Edwards. 1967. <span>“Phylogenetic
+Analysis: Models and Estimation Procedures.”</span> <em>Evolution</em>
+21 (3): 550–70. <a href="https://doi.org/10.1111/j.1558-5646.1967.tb03411.x">https://doi.org/10.1111/j.1558-5646.1967.tb03411.x</a>.
+</div>
+<div id="ref-Charikar2001" class="csl-entry" role="listitem">
+Charikar, Moses, Samir Khuller, David M. Mount, and Giri Narasimhan.
+2001. <span>“Algorithms for Facility Location Problems with
+Outliers.”</span> In <em>Proceedings of the Twelfth Annual ACM-SIAM
+Symposium on Discrete Algorithms</em>, 642–51.
+</div>
+<div id="ref-chavez2001" class="csl-entry" role="listitem">
+Chávez, Edgar, Gonzalo Navarro, Ricardo Baeza-Yates, and José Luis
+Marroquín. 2001. <span>“Searching in Metric Spaces.”</span> <em>ACM
+Computing Surveys</em> 33 (3): 273–321. <a href="https://doi.org/10.1145/502807.502808">https://doi.org/10.1145/502807.502808</a>.
+</div>
+<div id="ref-Coifman2006" class="csl-entry" role="listitem">
+Coifman, Ronald R., and Stéphane Lafon. 2006. <span>“Diffusion
+Maps.”</span> <em>Applied and Computational Harmonic Analysis</em> 21
+(1): 5–30. <a href="https://doi.org/10.1016/j.acha.2006.04.006">https://doi.org/10.1016/j.acha.2006.04.006</a>.
+</div>
+<div id="ref-cormode2005" class="csl-entry" role="listitem">
+Cormode, Graham, and S. Muthukrishnan. 2005. <span>“An Improved Data
+Stream Summary: The Count-Min Sketch and Its Applications.”</span>
+<em>Journal of Algorithms</em> 55 (1): 58–75. <a href="https://doi.org/10.1016/j.jalgor.2003.12.001">https://doi.org/10.1016/j.jalgor.2003.12.001</a>.
+</div>
+<div id="ref-Cover1967" class="csl-entry" role="listitem">
+Cover, Thomas M., and Peter E. Hart. 1967. <span>“Nearest Neighbor
+Pattern Classification.”</span> <em>IEEE Transactions on Information
+Theory</em> 13 (1): 21–27. <a href="https://doi.org/10.1109/TIT.1967.1053964">https://doi.org/10.1109/TIT.1967.1053964</a>.
+</div>
+<div id="ref-cranston2007" class="csl-entry" role="listitem">
+Cranston, Karen A., and Bruce Rannala. 2007. <span>“Summarizing a
+Posterior Distribution of Trees Using Agreement Subtrees.”</span>
+<em>Systematic Biology</em> 56 (4): 578–90. <a href="https://doi.org/10.1080/10635150701485091">https://doi.org/10.1080/10635150701485091</a>.
+</div>
+<div id="ref-criscuolo2008" class="csl-entry" role="listitem">
+Criscuolo, Alexis, and Olivier Gascuel. 2008. <span>“Fast
+<span>NJ</span>-Like Algorithms to Deal with Incomplete Distance
+Matrices.”</span> <em>BMC Bioinformatics</em> 9: 166. <a href="https://doi.org/10.1186/1471-2105-9-166">https://doi.org/10.1186/1471-2105-9-166</a>.
+</div>
+<div id="ref-Davies1979" class="csl-entry" role="listitem">
+Davies, David L., and Donald W. Bouldin. 1979. <span>“A Cluster
+Separation Measure.”</span> <em>IEEE Transactions on Pattern Analysis
+and Machine Intelligence</em> PAMI-1 (2): 224–27. <a href="https://doi.org/10.1109/TPAMI.1979.4766909">https://doi.org/10.1109/TPAMI.1979.4766909</a>.
+</div>
+<div id="ref-demaio2023" class="csl-entry" role="listitem">
+De Maio, Nicola, Prabhav Kalaghatgi, Yatish Turakhia, Russell
+Corbett-Detig, Bui Quang Minh, and Nick Goldman. 2023. <span>“Maximum
+Likelihood Pandemic-Scale Phylogenetics.”</span> <em>Nature
+Genetics</em> 55 (5): 746–52. <a href="https://doi.org/10.1038/s41588-023-01368-0">https://doi.org/10.1038/s41588-023-01368-0</a>.
+</div>
+<div id="ref-desper2002" class="csl-entry" role="listitem">
+Desper, Richard, and Olivier Gascuel. 2002. <span>“Fast and Accurate
+Phylogeny Reconstruction Algorithms Based on the Minimum-Evolution
+Principle.”</span> <em>Journal of Computational Biology</em> 9 (5):
+687–705. <a href="https://doi.org/10.1089/106652702761034136">https://doi.org/10.1089/106652702761034136</a>.
+</div>
+<div id="ref-doyon2010" class="csl-entry" role="listitem">
+Doyon, Jean-Philippe, Celine Scornavacca, K. Yu. Gorbunov, Gergely J.
+Szöllősi, Vincent Ranwez, and Vincent Berry. 2010. <span>“An Efficient
+Algorithm for Gene/Species Trees Parsimonious Reconciliation with
+Losses, Duplications and Transfers.”</span> In <em>Comparative Genomics,
+<span>RECOMB-CG</span> 2010</em>, edited by Eric Tannier, 6398:93–108.
+Lecture Notes in Computer Science. Springer. <a href="https://doi.org/10.1007/978-3-642-16181-0_9">https://doi.org/10.1007/978-3-642-16181-0_9</a>.
+</div>
+<div id="ref-Dunn1974" class="csl-entry" role="listitem">
+Dunn, J. C. 1974. <span>“Well-Separated Clusters and Optimal Fuzzy
+Partitions.”</span> <em>Journal of Cybernetics</em> 4 (1): 95–104. <a href="https://doi.org/10.1080/01969727408546059">https://doi.org/10.1080/01969727408546059</a>.
+</div>
+<div id="ref-ertl2022" class="csl-entry" role="listitem">
+Ertl, Otmar. 2022. <span>“<span>ProbMinHash</span> – a Class of
+Locality-Sensitive Hash Algorithms for the (Probability)
+<span>Jaccard</span> Similarity.”</span> <em>IEEE Transactions on
+Knowledge and Data Engineering</em> 34 (7): 3491–3506. <a href="https://doi.org/10.1109/TKDE.2020.3021176">https://doi.org/10.1109/TKDE.2020.3021176</a>.
+</div>
+<div id="ref-Faith1992" class="csl-entry" role="listitem">
+Faith, Daniel P. 1992. <span>“Conservation Evaluation and Phylogenetic
+Diversity.”</span> <em>Biological Conservation</em> 61 (1): 1–10. <a href="https://doi.org/10.1016/0006-3207(92)91201-3">https://doi.org/10.1016/0006-3207(92)91201-3</a>.
+</div>
+<div id="ref-felsenstein1981" class="csl-entry" role="listitem">
+Felsenstein, Joseph. 1981. <span>“Evolutionary Trees from
+<span>DNA</span> Sequences: A Maximum Likelihood Approach.”</span>
+<em>Journal of Molecular Evolution</em> 17 (6): 368–76. <a href="https://doi.org/10.1007/BF01734359">https://doi.org/10.1007/BF01734359</a>.
+</div>
+<div id="ref-felsenstein1985" class="csl-entry" role="listitem">
+———. 1985. <span>“Phylogenies and the Comparative Method.”</span>
+<em>The American Naturalist</em> 125: 1–15. <a href="https://doi.org/10.1086/284325">https://doi.org/10.1086/284325</a>.
+</div>
+<div id="ref-Fernau2005" class="csl-entry" role="listitem">
+Fernau, Henning, Michael Kaufmann, and Mathias Poths. 2005.
+<span>“Comparing Trees via Crossing Minimization.”</span> In
+<em>Foundations of Software Technology and Theoretical Computer
+Science</em>, 457–69. <a href="https://doi.org/10.1007/11590156_37">https://doi.org/10.1007/11590156_37</a>.
+</div>
+<div id="ref-flajolet2007" class="csl-entry" role="listitem">
+Flajolet, Philippe, Éric Fusy, Olivier Gandouet, and Frédéric Meunier.
+2007. <span>“<span>HyperLogLog</span>: The Analysis of a Near-Optimal
+Cardinality Estimation Algorithm.”</span> <em>Discrete Mathematics &amp;
+Theoretical Computer Science Proceedings</em> AH: 137–56. <a href="https://doi.org/10.46298/dmtcs.3545">https://doi.org/10.46298/dmtcs.3545</a>.
+</div>
+<div id="ref-Fred2005" class="csl-entry" role="listitem">
+Fred, Ana L. N., and Anil K. Jain. 2005. <span>“Combining Multiple
+Clusterings Using Evidence Accumulation.”</span> <em>IEEE Transactions
+on Pattern Analysis and Machine Intelligence</em> 27 (6): 835–50. <a href="https://doi.org/10.1109/TPAMI.2005.113">https://doi.org/10.1109/TPAMI.2005.113</a>.
+</div>
+<div id="ref-fritz2010" class="csl-entry" role="listitem">
+Fritz, Susanne A., and Andy Purvis. 2010. <span>“Selectivity in
+Mammalian Extinction Risk and Threat Types: A New Measure of
+Phylogenetic Signal Strength in Binary Traits.”</span> <em>Conservation
+Biology</em> 24 (4): 1042–51. <a href="https://doi.org/10.1111/j.1523-1739.2010.01455.x">https://doi.org/10.1111/j.1523-1739.2010.01455.x</a>.
+</div>
+<div id="ref-Fuchs2015" class="csl-entry" role="listitem">
+Fuchs, Michael, and Emma Yu Jin. 2015. <span>“Equality of
+<span>Shapley</span> Value and Fair Proportion Index in Phylogenetic
+Trees.”</span> <em>Journal of Mathematical Biology</em> 71 (5): 1133–47.
+<a href="https://doi.org/10.1007/s00285-014-0853-0">https://doi.org/10.1007/s00285-014-0853-0</a>.
+</div>
+<div id="ref-Geurts2006" class="csl-entry" role="listitem">
+Geurts, Pierre, Damien Ernst, and Louis Wehenkel. 2006. <span>“Extremely
+Randomized Trees.”</span> <em>Machine Learning</em> 63 (1): 3–42. <a href="https://doi.org/10.1007/s10994-006-6226-1">https://doi.org/10.1007/s10994-006-6226-1</a>.
+</div>
+<div id="ref-goldman1994" class="csl-entry" role="listitem">
+Goldman, N., and Z. Yang. 1994. <span>“A Codon-Based Model of Nucleotide
+Substitution for Protein-Coding <span>DNA</span> Sequences.”</span>
+<em>Molecular Biology and Evolution</em> 11 (5): 725–36. <a href="https://doi.org/10.1093/oxfordjournals.molbev.a040153">https://doi.org/10.1093/oxfordjournals.molbev.a040153</a>.
+</div>
+<div id="ref-Gonzalez1985" class="csl-entry" role="listitem">
+Gonzalez, Teofilo F. 1985. <span>“Clustering to Minimize the Maximum
+Intercluster Distance.”</span> <em>Theoretical Computer Science</em> 38:
+293–306. <a href="https://doi.org/10.1016/0304-3975(85)90224-5">https://doi.org/10.1016/0304-3975(85)90224-5</a>.
+</div>
+<div id="ref-Gower1966" class="csl-entry" role="listitem">
+Gower, J. C. 1966. <span>“Some Distance Properties of Latent Root and
+Vector Methods Used in Multivariate Analysis.”</span>
+<em>Biometrika</em> 53 (3–4): 325–38. <a href="https://doi.org/10.1093/biomet/53.3-4.325">https://doi.org/10.1093/biomet/53.3-4.325</a>.
+</div>
+<div id="ref-green1995" class="csl-entry" role="listitem">
+Green, Peter J. 1995. <span>“Reversible Jump <span>Markov</span> Chain
+<span>Monte Carlo</span> Computation and <span>Bayesian</span> Model
+Determination.”</span> <em>Biometrika</em> 82 (4): 711–32. <a href="https://doi.org/10.1093/biomet/82.4.711">https://doi.org/10.1093/biomet/82.4.711</a>.
+</div>
+<div id="ref-Gretton2012" class="csl-entry" role="listitem">
+Gretton, Arthur, Karsten M. Borgwardt, Malte J. Rasch, Bernhard
+Schölkopf, and Alexander J. Smola. 2012. <span>“A Kernel Two-Sample
+Test.”</span> <em>Journal of Machine Learning Research</em> 13: 723–73.
+<a href="https://www.jmlr.org/papers/v13/gretton12a.html">https://www.jmlr.org/papers/v13/gretton12a.html</a>.
+</div>
+<div id="ref-guindon2010" class="csl-entry" role="listitem">
+Guindon, Stéphane, Jean-François Dufayard, Vincent Lefort, Maria
+Anisimova, Wim Hordijk, and Olivier Gascuel. 2010. <span>“New Algorithms
+and Methods to Estimate Maximum-Likelihood Phylogenies: Assessing the
+Performance of <span>PhyML</span> 3.0.”</span> <em>Systematic
+Biology</em> 59 (3): 307–21. <a href="https://doi.org/10.1093/sysbio/syq010">https://doi.org/10.1093/sysbio/syq010</a>.
+</div>
+<div id="ref-Haake2008" class="csl-entry" role="listitem">
+Haake, Claus-Jochen, Akemi Kashiwada, and Francis Edward Su. 2008.
+<span>“The <span>Shapley</span> Value of Phylogenetic Trees.”</span>
+<em>Journal of Mathematical Biology</em> 56 (4): 479–97. <a href="https://doi.org/10.1007/s00285-007-0126-2">https://doi.org/10.1007/s00285-007-0126-2</a>.
+</div>
+<div id="ref-hahn2005" class="csl-entry" role="listitem">
+Hahn, Matthew W., Tijl De Bie, Jason E. Stajich, Chi Nguyen, and Nello
+Cristianini. 2005. <span>“Estimating the Tempo and Mode of Gene Family
+Evolution from Comparative Genomic Data.”</span> <em>Genome
+Research</em> 15 (8): 1153–60. <a href="https://doi.org/10.1101/gr.3567505">https://doi.org/10.1101/gr.3567505</a>.
+</div>
+<div id="ref-hansen1996" class="csl-entry" role="listitem">
+Hansen, Thomas F., and Emília P. Martins. 1996. <span>“Translating
+Between Microevolutionary Process and Macroevolutionary Patterns: The
+Correlation Structure of Interspecific Data.”</span> <em>Evolution</em>
+50 (4): 1404–17. <a href="https://doi.org/10.1111/j.1558-5646.1996.tb03914.x">https://doi.org/10.1111/j.1558-5646.1996.tb03914.x</a>.
+</div>
+<div id="ref-Hariri2021" class="csl-entry" role="listitem">
+Hariri, Sahand, Matias Carrasco Kind, and Robert J. Brunner. 2021.
+<span>“Extended Isolation Forest.”</span> <em>IEEE Transactions on
+Knowledge and Data Engineering</em> 33 (4): 1479–89. <a href="https://doi.org/10.1109/TKDE.2019.2947676">https://doi.org/10.1109/TKDE.2019.2947676</a>.
+</div>
+<div id="ref-hastings1970" class="csl-entry" role="listitem">
+Hastings, W. K. 1970. <span>“<span>Monte Carlo</span> Sampling Methods
+Using <span>Markov</span> Chains and Their Applications.”</span>
+<em>Biometrika</em> 57 (1): 97–109. <a href="https://doi.org/10.1093/biomet/57.1.97">https://doi.org/10.1093/biomet/57.1.97</a>.
+</div>
+<div id="ref-Hautamaki2004" class="csl-entry" role="listitem">
+Hautamäki, Ville, Ismo Kärkkäinen, and Pasi Fränti. 2004. <span>“Outlier
+Detection Using k-Nearest Neighbour Graph.”</span> In <em>Proceedings of
+the 17th International Conference on Pattern Recognition</em>, 3:430–33.
+<a href="https://doi.org/10.1109/ICPR.2004.1334558">https://doi.org/10.1109/ICPR.2004.1334558</a>.
+</div>
+<div id="ref-hobolth2009" class="csl-entry" role="listitem">
+Hobolth, Asger, and Eric A. Stone. 2009. <span>“Simulation from
+Endpoint-Conditioned, Continuous-Time <span>Markov</span> Chains on a
+Finite State Space, with Applications to Molecular Evolution.”</span>
+<em>The Annals of Applied Statistics</em> 3 (3): 1204–31. <a href="https://doi.org/10.1214/09-AOAS247">https://doi.org/10.1214/09-AOAS247</a>.
+</div>
+<div id="ref-Hubert1985" class="csl-entry" role="listitem">
+Hubert, Lawrence, and Phipps Arabie. 1985. <span>“Comparing
+Partitions.”</span> <em>Journal of Classification</em> 2 (1): 193–218.
+<a href="https://doi.org/10.1007/BF01908075">https://doi.org/10.1007/BF01908075</a>.
+</div>
+<div id="ref-Jarvis1973" class="csl-entry" role="listitem">
+Jarvis, R. A., and E. A. Patrick. 1973. <span>“Clustering Using a
+Similarity Measure Based on Shared Near Neighbors.”</span> <em>IEEE
+Transactions on Computers</em> C-22 (11): 1025–34. <a href="https://doi.org/10.1109/T-C.1973.223640">https://doi.org/10.1109/T-C.1973.223640</a>.
+</div>
+<div id="ref-jensen1953" class="csl-entry" role="listitem">
+Jensen, Arne. 1953. <span>“Markoff Chains as an Aid in the Study of
+<span>Markoff</span> Processes.”</span> <em>Scandinavian Actuarial
+Journal</em> 1953 (sup1): 87–91. <a href="https://doi.org/10.1080/03461238.1953.10419459">https://doi.org/10.1080/03461238.1953.10419459</a>.
+</div>
+<div id="ref-Jin2006" class="csl-entry" role="listitem">
+Jin, Wen, Anthony K. H. Tung, Jiawei Han, and Wei Wang. 2006.
+<span>“Ranking Outliers Using Symmetric Neighborhood
+Relationship.”</span> In <em>Advances in Knowledge Discovery and Data
+Mining (PAKDD)</em>, 3918:577–93. <a href="https://doi.org/10.1007/11731139_68">https://doi.org/10.1007/11731139_68</a>.
+</div>
+<div id="ref-johnson2005" class="csl-entry" role="listitem">
+Johnson, Norman L., Adrienne W. Kemp, and Samuel Kotz. 2005.
+<em>Univariate Discrete Distributions</em>. 3rd ed. Hoboken, NJ: John
+Wiley &amp; Sons. <a href="https://doi.org/10.1002/0471715816">https://doi.org/10.1002/0471715816</a>.
+</div>
+<div id="ref-Jolliffe2016" class="csl-entry" role="listitem">
+Jolliffe, Ian T., and Jorge Cadima. 2016. <span>“Principal Component
+Analysis: A Review and Recent Developments.”</span> <em>Philosophical
+Transactions of the Royal Society A: Mathematical, Physical and
+Engineering Sciences</em> 374 (2065): 20150202. <a href="https://doi.org/10.1098/rsta.2015.0202">https://doi.org/10.1098/rsta.2015.0202</a>.
+</div>
+<div id="ref-kendall2016" class="csl-entry" role="listitem">
+Kendall, Michelle, and Caroline Colijn. 2016. <span>“Mapping
+Phylogenetic Trees to Reveal Distinct Patterns of Evolution.”</span>
+<em>Molecular Biology and Evolution</em> 33 (10): 2735–43. <a href="https://doi.org/10.1093/molbev/msw124">https://doi.org/10.1093/molbev/msw124</a>.
+</div>
+<div id="ref-Kohonen1982" class="csl-entry" role="listitem">
+Kohonen, Teuvo. 1982. <span>“Self-Organized Formation of Topologically
+Correct Feature Maps.”</span> <em>Biological Cybernetics</em> 43 (1):
+59–69. <a href="https://doi.org/10.1007/BF00337288">https://doi.org/10.1007/BF00337288</a>.
+</div>
+<div id="ref-Kriegel2009" class="csl-entry" role="listitem">
+Kriegel, Hans-Peter, Peer Kröger, Erich Schubert, and Arthur Zimek.
+2009. <span>“<span>LoOP</span>: Local Outlier Probabilities.”</span> In
+<em>Proceedings of the 18th ACM Conference on Information and Knowledge
+Management</em>, 1649–52. <a href="https://doi.org/10.1145/1645953.1646195">https://doi.org/10.1145/1645953.1646195</a>.
+</div>
+<div id="ref-Kulesza2012" class="csl-entry" role="listitem">
+Kulesza, Alex, and Ben Taskar. 2012. <span>“Determinantal Point
+Processes for Machine Learning.”</span> <em>Foundations and Trends in
+Machine Learning</em> 5 (2–3): 123–286. <a href="https://doi.org/10.1561/2200000044">https://doi.org/10.1561/2200000044</a>.
+</div>
+<div id="ref-lecuyer2007" class="csl-entry" role="listitem">
+L’Ecuyer, P., and R. Simard. 2007. <span>“<span>TestU01</span>: A
+<span>C</span> Library for Empirical Testing of Random Number
+Generators.”</span> <em>ACM Transactions on Mathematical Software</em>
+33 (4): Article 22. <a href="https://doi.org/10.1145/1268776.1268777">https://doi.org/10.1145/1268776.1268777</a>.
+</div>
+<div id="ref-larget2013" class="csl-entry" role="listitem">
+Larget, Bret. 2013. <span>“The Estimation of Tree Posterior
+Probabilities Using Conditional Clade Probability Distributions.”</span>
+<em>Systematic Biology</em> 62 (4): 501–11. <a href="https://doi.org/10.1093/sysbio/syt014">https://doi.org/10.1093/sysbio/syt014</a>.
+</div>
+<div id="ref-lawson1974" class="csl-entry" role="listitem">
+Lawson, Charles L., and Richard J. Hanson. 1974. <em>Solving Least
+Squares Problems</em>. Englewood Cliffs, NJ: Prentice-Hall.
+</div>
+<div id="ref-Ledoit2004" class="csl-entry" role="listitem">
+Ledoit, Olivier, and Michael Wolf. 2004. <span>“A Well-Conditioned
+Estimator for Large-Dimensional Covariance Matrices.”</span> <em>Journal
+of Multivariate Analysis</em> 88 (2): 365–411. <a href="https://doi.org/10.1016/S0047-259X(03)00096-4">https://doi.org/10.1016/S0047-259X(03)00096-4</a>.
+</div>
+<div id="ref-lemire2019" class="csl-entry" role="listitem">
+Lemire, Daniel. 2019. <span>“Fast Random Integer Generation in an
+Interval.”</span> <em>ACM Transactions on Modeling and Computer
+Simulation</em> 29 (1): 1–12. <a href="https://doi.org/10.1145/3230636">https://doi.org/10.1145/3230636</a>.
+</div>
+<div id="ref-Lenssen2024" class="csl-entry" role="listitem">
+Lenssen, Lars, and Erich Schubert. 2024. <span>“Medoid
+<span>Silhouette</span> Clustering with Automatic Cluster Number
+Selection.”</span> <em>Information Systems</em> 120: 102290. <a href="https://doi.org/10.1016/j.is.2023.102290">https://doi.org/10.1016/j.is.2023.102290</a>.
+</div>
+<div id="ref-Levina2004" class="csl-entry" role="listitem">
+Levina, Elizaveta, and Peter J. Bickel. 2004. <span>“Maximum Likelihood
+Estimation of Intrinsic Dimension.”</span> In <em>Advances in Neural
+Information Processing Systems</em>, 17:777–84.
+</div>
+<div id="ref-lewis2001" class="csl-entry" role="listitem">
+Lewis, Paul O. 2001. <span>“A Likelihood Approach to Estimating
+Phylogeny from Discrete Morphological Character Data.”</span>
+<em>Systematic Biology</em> 50 (6): 913–25. <a href="https://doi.org/10.1080/106351501753462876">https://doi.org/10.1080/106351501753462876</a>.
+</div>
+<div id="ref-Li2020" class="csl-entry" role="listitem">
+Li, Zheng, Yue Zhao, Nicola Botta, Cezar Ionescu, and Xiyang Hu. 2020.
+<span>“<span>COPOD</span>: Copula-Based Outlier Detection.”</span> In
+<em>2020 IEEE International Conference on Data Mining (ICDM)</em>,
+1118–23. <a href="https://doi.org/10.1109/ICDM50108.2020.00135">https://doi.org/10.1109/ICDM50108.2020.00135</a>.
+</div>
+<div id="ref-Li2023" class="csl-entry" role="listitem">
+Li, Zheng, Yue Zhao, Xiyang Hu, Nicola Botta, Cezar Ionescu, and George
+H. Chen. 2023. <span>“<span>ECOD</span>: Unsupervised Outlier Detection
+Using Empirical Cumulative Distribution Functions.”</span> <em>IEEE
+Transactions on Knowledge and Data Engineering</em> 35 (12): 12181–93.
+<a href="https://doi.org/10.1109/TKDE.2022.3159580">https://doi.org/10.1109/TKDE.2022.3159580</a>.
+</div>
+<div id="ref-Liu2008" class="csl-entry" role="listitem">
+Liu, Fei Tony, Kai Ming Ting, and Zhi-Hua Zhou. 2008. <span>“Isolation
+Forest.”</span> In <em>2008 Eighth IEEE International Conference on Data
+Mining</em>, 413–22. <a href="https://doi.org/10.1109/ICDM.2008.17">https://doi.org/10.1109/ICDM.2008.17</a>.
+</div>
+<div id="ref-liu2000" class="csl-entry" role="listitem">
+Liu, Jun S., Faming Liang, and Wing Hung Wong. 2000. <span>“The
+Multiple-Try Method and Local Optimization in <span>Metropolis</span>
+Sampling.”</span> <em>Journal of the American Statistical
+Association</em> 95 (449): 121–34. <a href="https://doi.org/10.1080/01621459.2000.10473908">https://doi.org/10.1080/01621459.2000.10473908</a>.
+</div>
+<div id="ref-liu2011" class="csl-entry" role="listitem">
+Liu, Liang, and Lili Yu. 2011. <span>“Estimating Species Trees from
+Unrooted Gene Trees.”</span> <em>Systematic Biology</em> 60 (5): 661–67.
+<a href="https://doi.org/10.1093/sysbio/syr027">https://doi.org/10.1093/sysbio/syr027</a>.
+</div>
+<div id="ref-Loftsgaarden1965" class="csl-entry" role="listitem">
+Loftsgaarden, Don O., and Charles P. Quesenberry. 1965. <span>“A
+Nonparametric Estimate of a Multivariate Density Function.”</span>
+<em>Annals of Mathematical Statistics</em> 36 (3): 1049–51. <a href="https://doi.org/10.1214/AOMS/1177700079">https://doi.org/10.1214/AOMS/1177700079</a>.
+</div>
+<div id="ref-LopezPaz2017" class="csl-entry" role="listitem">
+Lopez-Paz, David, and Maxime Oquab. 2017. <span>“Revisiting Classifier
+Two-Sample Tests.”</span> In <em>5th International Conference on
+Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/1610.06545">https://arxiv.org/abs/1610.06545</a>.
+</div>
+<div id="ref-Luxburg2007" class="csl-entry" role="listitem">
+Luxburg, Ulrike von. 2007. <span>“A Tutorial on Spectral
+Clustering.”</span> <em>Statistics and Computing</em> 17 (4): 395–416.
+<a href="https://doi.org/10.1007/s11222-007-9033-z">https://doi.org/10.1007/s11222-007-9033-z</a>.
+</div>
+<div id="ref-maddison1997" class="csl-entry" role="listitem">
+Maddison, Wayne P. 1997. <span>“Gene Trees in Species Trees.”</span>
+<em>Systematic Biology</em> 46 (3): 523–36. <a href="https://doi.org/10.1093/sysbio/46.3.523">https://doi.org/10.1093/sysbio/46.3.523</a>.
+</div>
+<div id="ref-margush1981" class="csl-entry" role="listitem">
+Margush, T., and F. R. McMorris. 1981. <span>“Consensus n-Trees.”</span>
+<em>Bulletin of Mathematical Biology</em> 43 (2): 239–44. <a href="https://doi.org/10.1007/BF02459446">https://doi.org/10.1007/BF02459446</a>.
+</div>
+<div id="ref-McCallum2000" class="csl-entry" role="listitem">
+McCallum, Andrew, Kamal Nigam, and Lyle H. Ungar. 2000. <span>“Efficient
+Clustering of High-Dimensional Data Sets with Application to Reference
+Matching.”</span> In <em>Proceedings of the Sixth ACM SIGKDD
+International Conference on Knowledge Discovery and Data Mining</em>,
+169–78. <a href="https://doi.org/10.1145/347090.347123">https://doi.org/10.1145/347090.347123</a>.
+</div>
+<div id="ref-Meila2007" class="csl-entry" role="listitem">
+Meilă, Marina. 2007. <span>“Comparing Clusterings—an Information Based
+Distance.”</span> <em>Journal of Multivariate Analysis</em> 98 (5):
+873–95. <a href="https://doi.org/10.1016/j.jmva.2006.11.013">https://doi.org/10.1016/j.jmva.2006.11.013</a>.
+</div>
+<div id="ref-Menardo2018" class="csl-entry" role="listitem">
+Menardo, Fabrizio, Chloé Loiseau, Daniela Brites, Mireia Coscolla,
+Sebastian M. Gygli, Liliana K. Rutaihwa, Andrej Trauner, Christian
+Beisel, Sonia Borrell, and Sebastien Gagneux. 2018.
+<span>“<span>Treemmer</span>: A Tool to Reduce Large Phylogenetic
+Datasets with Minimal Loss of Diversity.”</span> <em>BMC
+Bioinformatics</em> 19 (1): 164. <a href="https://doi.org/10.1186/s12859-018-2164-8">https://doi.org/10.1186/s12859-018-2164-8</a>.
+</div>
+<div id="ref-minh2020" class="csl-entry" role="listitem">
+Minh, B. Q., H. A. Schmidt, O. Chernomor, D. Schrempf, M. D. Woodhams,
+A. von Haeseler, and R. Lanfear. 2020. <span>“<span>IQ-TREE</span> 2:
+New Models and Efficient Methods for Phylogenetic Inference in the
+Genomic Era.”</span> <em>Molecular Biology and Evolution</em> 37:
+1530–34. <a href="https://doi.org/10.1093/molbev/msaa015">https://doi.org/10.1093/molbev/msaa015</a>.
+</div>
+<div id="ref-Minh2006" class="csl-entry" role="listitem">
+Minh, Bui Quang, Steffen Klaere, and Arndt von Haeseler. 2006.
+<span>“Phylogenetic Diversity Within Seconds.”</span> <em>Systematic
+Biology</em> 55 (5): 769–73. <a href="https://doi.org/10.1080/10635150600981604">https://doi.org/10.1080/10635150600981604</a>.
+</div>
+<div id="ref-Minoux1978" class="csl-entry" role="listitem">
+Minoux, Michel. 1978. <span>“Accelerated Greedy Algorithms for
+Maximizing Submodular Set Functions.”</span> In <em>Optimization
+Techniques</em>, 7:234–43. Lecture Notes in Control and Information
+Sciences. Springer. <a href="https://doi.org/10.1007/BFb0006528">https://doi.org/10.1007/BFb0006528</a>.
+</div>
+<div id="ref-Mirzasoleiman2015" class="csl-entry" role="listitem">
+Mirzasoleiman, Baharan, Ashwinkumar Badanidiyuru, Amin Karbasi, Jan
+Vondrák, and Andreas Krause. 2015. <span>“Lazier Than Lazy
+Greedy.”</span> In <em>Proceedings of the AAAI Conference on Artificial
+Intelligence</em>, 29:1812–18. 1. <a href="https://doi.org/10.1609/aaai.v29i1.9486">https://doi.org/10.1609/aaai.v29i1.9486</a>.
+</div>
+<div id="ref-Moulavi2014" class="csl-entry" role="listitem">
+Moulavi, Davoud, Pablo A. Jaskowiak, Ricardo J. G. B. Campello, Arthur
+Zimek, and Jörg Sander. 2014. <span>“Density-Based Clustering
+Validation.”</span> In <em>Proceedings of the 2014 SIAM International
+Conference on Data Mining</em>, 839–47. <a href="https://doi.org/10.1137/1.9781611973440.96">https://doi.org/10.1137/1.9781611973440.96</a>.
+</div>
+<div id="ref-Nemhauser1978" class="csl-entry" role="listitem">
+Nemhauser, George L., Laurence A. Wolsey, and Marshall L. Fisher. 1978.
+<span>“An Analysis of Approximations for Maximizing Submodular Set
+Functions—i.”</span> <em>Mathematical Programming</em> 14 (1): 265–94.
+<a href="https://doi.org/10.1007/BF01588971">https://doi.org/10.1007/BF01588971</a>.
+</div>
+<div id="ref-martins2008" class="csl-entry" role="listitem">
+Oliveira Martins, Leonardo de, Élcio Leal, and Hirohisa Kishino. 2008.
+<span>“Phylogenetic Detection of Recombination with a
+<span>Bayesian</span> Prior on the Distance Between Trees.”</span>
+<em>PLoS ONE</em> 3 (7): e2651. <a href="https://doi.org/10.1371/journal.pone.0002651">https://doi.org/10.1371/journal.pone.0002651</a>.
+</div>
+<div id="ref-Martins2020" class="csl-entry" role="listitem">
+Oliveira Martins, Leonardo de, Andrew J. Page, Alison E. Mather, and Ian
+G. Charles. 2020. <span>“Taxonomic Resolution of the Ribosomal
+<span>RNA</span> Operon in Bacteria: Implications for Its Use with
+Long-Read Sequencing.”</span> <em>NAR Genomics and Bioinformatics</em> 2
+(1): lqz016. <a href="https://doi.org/10.1093/nargab/lqz016">https://doi.org/10.1093/nargab/lqz016</a>.
+</div>
+<div id="ref-pagel1994" class="csl-entry" role="listitem">
+Pagel, Mark. 1994. <span>“Detecting Correlated Evolution on Phylogenies:
+A General Method for the Comparative Analysis of Discrete
+Characters.”</span> <em>Proceedings of the Royal Society of London B:
+Biological Sciences</em> 255 (1342): 37–45. <a href="https://doi.org/10.1098/rspb.1994.0006">https://doi.org/10.1098/rspb.1994.0006</a>.
+</div>
+<div id="ref-Pardi2005" class="csl-entry" role="listitem">
+Pardi, Fabio, and Nick Goldman. 2005. <span>“Species Choice for
+Comparative Genomics: Being Greedy Works.”</span> <em>PLoS Genetics</em>
+1 (6): e71. <a href="https://doi.org/10.1371/journal.pgen.0010071">https://doi.org/10.1371/journal.pgen.0010071</a>.
+</div>
+<div id="ref-Pevny2016" class="csl-entry" role="listitem">
+Pevný, Tomáš. 2016. <span>“Loda: Lightweight on-Line Detector of
+Anomalies.”</span> <em>Machine Learning</em> 102 (2): 275–304. <a href="https://doi.org/10.1007/s10994-015-5521-0">https://doi.org/10.1007/s10994-015-5521-0</a>.
+</div>
+<div id="ref-Pukelsheim2006" class="csl-entry" role="listitem">
+Pukelsheim, Friedrich. 2006. <em>Optimal Design of Experiments</em>.
+Society for Industrial; Applied Mathematics. <a href="https://doi.org/10.1137/1.9780898719109">https://doi.org/10.1137/1.9780898719109</a>.
+</div>
+<div id="ref-Radovanovic2010" class="csl-entry" role="listitem">
+Radovanović, Miloš, Alexandros Nanopoulos, and Mirjana Ivanović. 2010.
+<span>“Hubs in Space: Popular Nearest Neighbors in High-Dimensional
+Data.”</span> <em>Journal of Machine Learning Research</em> 11:
+2487–2531. <a href="https://www.jmlr.org/papers/v11/radovanovic10a.html">https://www.jmlr.org/papers/v11/radovanovic10a.html</a>.
+</div>
+<div id="ref-Ren2003" class="csl-entry" role="listitem">
+Ren, Hsuan, and Chein-I Chang. 2003. <span>“Automatic Spectral Target
+Recognition in Hyperspectral Imagery.”</span> <em>IEEE Transactions on
+Aerospace and Electronic Systems</em> 39 (4): 1232–49. <a href="https://doi.org/10.1109/TAES.2003.1261124">https://doi.org/10.1109/TAES.2003.1261124</a>.
+</div>
+<div id="ref-robinson1981" class="csl-entry" role="listitem">
+Robinson, David F., and Leslie R. Foulds. 1981. <span>“Comparison of
+Phylogenetic Trees.”</span> <em>Mathematical Biosciences</em> 53 (1-2):
+131–47. <a href="https://doi.org/10.1016/0025-5564(81)90043-2">https://doi.org/10.1016/0025-5564(81)90043-2</a>.
+</div>
+<div id="ref-Rosenberg2007" class="csl-entry" role="listitem">
+Rosenberg, Andrew, and Julia Hirschberg. 2007. <span>“V-Measure: A
+Conditional Entropy-Based External Cluster Evaluation Measure.”</span>
+In <em>Proceedings of the 2007 Joint Conference on Empirical Methods in
+Natural Language Processing and Computational Natural Language
+Learning</em>, 410–20. <a href="https://aclanthology.org/D07-1043/">https://aclanthology.org/D07-1043/</a>.
+</div>
+<div id="ref-Rousseeuw1987" class="csl-entry" role="listitem">
+Rousseeuw, Peter. 1987. <span>“<span>Silhouette</span>s: A Graphical Aid
+to the Interpretation and Validation of Cluster Analysis.”</span>
+<em>Journal of Computational and Applied Mathematics</em> 20 (1): 53–65.
+<a href="https://doi.org/10.1016/0377-0427(87)90125-7">https://doi.org/10.1016/0377-0427(87)90125-7</a>.
+</div>
+<div id="ref-Rousseeuw1993" class="csl-entry" role="listitem">
+Rousseeuw, Peter J., and Christophe Croux. 1993. <span>“Alternatives to
+the Median Absolute Deviation.”</span> <em>Journal of the American
+Statistical Association</em> 88 (424): 1273–83. <a href="https://doi.org/10.1080/01621459.1993.10476408">https://doi.org/10.1080/01621459.1993.10476408</a>.
+</div>
+<div id="ref-Rousseeuw1999" class="csl-entry" role="listitem">
+Rousseeuw, Peter J., and Katrien Van Driessen. 1999. <span>“A Fast
+Algorithm for the Minimum Covariance Determinant Estimator.”</span>
+<em>Technometrics</em> 41 (3): 212–23. <a href="https://doi.org/10.1080/00401706.1999.10485670">https://doi.org/10.1080/00401706.1999.10485670</a>.
+</div>
+<div id="ref-Saito2015" class="csl-entry" role="listitem">
+Saito, Takaya, and Marc Rehmsmeier. 2015. <span>“The Precision-Recall
+Plot Is More Informative Than the <span>ROC</span> Plot When Evaluating
+Binary Classifiers on Imbalanced Datasets.”</span> <em>PLOS ONE</em> 10
+(3): e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432">https://doi.org/10.1371/journal.pone.0118432</a>.
+</div>
+<div id="ref-sankoff1975" class="csl-entry" role="listitem">
+Sankoff, David. 1975. <span>“Minimal Mutation Trees of
+Sequences.”</span> <em>SIAM Journal on Applied Mathematics</em> 28 (1):
+35–42. <a href="https://doi.org/10.1137/0128004">https://doi.org/10.1137/0128004</a>.
+</div>
+<div id="ref-Scholkopf2001" class="csl-entry" role="listitem">
+Schölkopf, Bernhard, John C. Platt, John Shawe-Taylor, Alexander J.
+Smola, and Robert C. Williamson. 2001. <span>“Estimating the Support of
+a High-Dimensional Distribution.”</span> <em>Neural Computation</em> 13
+(7): 1443–71. <a href="https://doi.org/10.1162/089976601750264965">https://doi.org/10.1162/089976601750264965</a>.
+</div>
+<div id="ref-Schubert2014" class="csl-entry" role="listitem">
+Schubert, Erich, Arthur Zimek, and Hans-Peter Kriegel. 2014.
+<span>“Local Outlier Detection Reconsidered: A Generalized View on
+Locality with Applications to Spatial, Video, and Network Outlier
+Detection.”</span> <em>Data Mining and Knowledge Discovery</em> 28 (1):
+190–237. <a href="https://doi.org/10.1007/s10618-012-0300-z">https://doi.org/10.1007/s10618-012-0300-z</a>.
+</div>
+<div id="ref-Sejdinovic2013" class="csl-entry" role="listitem">
+Sejdinovic, Dino, Bharath Sriperumbudur, Arthur Gretton, and Kenji
+Fukumizu. 2013. <span>“Equivalence of Distance-Based and
+<span>RKHS</span>-Based Statistics in Hypothesis Testing.”</span>
+<em>The Annals of Statistics</em> 41 (5): 2263–91. <a href="https://doi.org/10.1214/13-AOS1140">https://doi.org/10.1214/13-AOS1140</a>.
+</div>
+<div id="ref-Severiano2011" class="csl-entry" role="listitem">
+Severiano, Ana, Francisco R. Pinto, Mário Ramirez, and João A. Carriço.
+2011. <span>“Adjusted <span>Wallace</span> Coefficient as a Measure of
+Congruence Between Typing Methods.”</span> <em>Journal of Clinical
+Microbiology</em> 49 (11): 3997–4000. <a href="https://doi.org/10.1128/JCM.00624-11">https://doi.org/10.1128/JCM.00624-11</a>.
+</div>
+<div id="ref-Shi2006" class="csl-entry" role="listitem">
+Shi, Tao, and Steve Horvath. 2006. <span>“Unsupervised Learning with
+Random Forest Predictors.”</span> <em>Journal of Computational and
+Graphical Statistics</em> 15 (1): 118–38. <a href="https://doi.org/10.1198/106186006X94072">https://doi.org/10.1198/106186006X94072</a>.
+</div>
+<div id="ref-shuman2013" class="csl-entry" role="listitem">
+Shuman, D. I., S. K. Narang, P. Frossard, A. Ortega, and P.
+Vandergheynst. 2013. <span>“The Emerging Field of Signal Processing on
+Graphs: Extending High-Dimensional Data Analysis to Networks and Other
+Irregular Domains.”</span> <em>IEEE Signal Processing Magazine</em> 30
+(3): 83–98. <a href="https://doi.org/10.1109/MSP.2012.2235192">https://doi.org/10.1109/MSP.2012.2235192</a>.
+</div>
+<div id="ref-Silva2004" class="csl-entry" role="listitem">
+Silva, Vin de, and Joshua B. Tenenbaum. 2004. <span>“Sparse
+Multidimensional Scaling Using Landmark Points.”</span> Stanford
+University. <a href="http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf">http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf</a>.
+</div>
+<div id="ref-simmons2000" class="csl-entry" role="listitem">
+Simmons, Mark P., and Helga Ochoterena. 2000. <span>“Gaps as Characters
+in Sequence-Based Phylogenetic Analyses.”</span> <em>Systematic
+Biology</em> 49 (2): 369–81. <a href="https://doi.org/10.1093/sysbio/49.2.369">https://doi.org/10.1093/sysbio/49.2.369</a>.
+</div>
+<div id="ref-Smith2022" class="csl-entry" role="listitem">
+Smith, Martin R. 2022. <span>“Using Information Theory to Detect Rogue
+Taxa and Improve Consensus Trees.”</span> <em>Systematic Biology</em> 71
+(5): 1088–94. <a href="https://doi.org/10.1093/sysbio/syab099">https://doi.org/10.1093/sysbio/syab099</a>.
+</div>
+<div id="ref-Sokal1962" class="csl-entry" role="listitem">
+Sokal, Robert R., and F. James Rohlf. 1962. <span>“The Comparison of
+Dendrograms by Objective Methods.”</span> <em>Taxon</em> 11 (2): 33–40.
+<a href="https://doi.org/10.2307/1217208">https://doi.org/10.2307/1217208</a>.
+</div>
+<div id="ref-Steel2005" class="csl-entry" role="listitem">
+Steel, Mike. 2005. <span>“Phylogenetic Diversity and the Greedy
+Algorithm.”</span> <em>Systematic Biology</em> 54 (4): 527–29. <a href="https://doi.org/10.1080/10635150590947023">https://doi.org/10.1080/10635150590947023</a>.
+</div>
+<div id="ref-Stone1977" class="csl-entry" role="listitem">
+Stone, C. J. 1977. <span>“Consistent Nonparametric Regression.”</span>
+<em>Annals of Statistics</em> 5 (4): 595–620. <a href="https://doi.org/10.1214/aos/1176343886">https://doi.org/10.1214/aos/1176343886</a>.
+</div>
+<div id="ref-swenson2012" class="csl-entry" role="listitem">
+Swenson, Krister M., Eric Chen, Nicholas D. Pattengale, and David
+Sankoff. 2012. <span>“The Kernel of Maximum Agreement Subtrees.”</span>
+<em>IEEE/ACM Transactions on Computational Biology and
+Bioinformatics</em> 9 (4): 1023–31. <a href="https://doi.org/10.1109/TCBB.2012.9">https://doi.org/10.1109/TCBB.2012.9</a>.
+</div>
+<div id="ref-Szekely2013" class="csl-entry" role="listitem">
+Székely, Gábor J., and Maria L. Rizzo. 2013. <span>“Energy Statistics: A
+Class of Statistics Based on Distances.”</span> <em>Journal of
+Statistical Planning and Inference</em> 143 (8): 1249–72. <a href="https://doi.org/10.1016/j.jspi.2013.03.018">https://doi.org/10.1016/j.jspi.2013.03.018</a>.
+</div>
+<div id="ref-szollosi2013" class="csl-entry" role="listitem">
+Szöllősi, Gergely J., Wojciech Rosikiewicz, Bastien Boussau, Eric
+Tannier, and Vincent Daubin. 2013. <span>“Efficient Exploration of the
+Space of Reconciled Gene Trees.”</span> <em>Systematic Biology</em> 62
+(6): 901–12. <a href="https://doi.org/10.1093/sysbio/syt054">https://doi.org/10.1093/sysbio/syt054</a>.
+</div>
+<div id="ref-Tang2002" class="csl-entry" role="listitem">
+Tang, Jian, Zhixiang Chen, Ada Wai-Chee Fu, and David Wai-Lok Cheung.
+2002. <span>“Enhancing Effectiveness of Outlier Detections for Low
+Density Patterns.”</span> In <em>Advances in Knowledge Discovery and
+Data Mining (PAKDD)</em>, 535–48. <a href="https://doi.org/10.1007/3-540-47887-6_53">https://doi.org/10.1007/3-540-47887-6_53</a>.
+</div>
+<div id="ref-Tax2004" class="csl-entry" role="listitem">
+Tax, David M. J., and Robert P. W. Duin. 2004. <span>“Support Vector
+Data Description.”</span> <em>Machine Learning</em> 54 (1): 45–66. <a href="https://doi.org/10.1023/B:MACH.0000008084.60811.49">https://doi.org/10.1023/B:MACH.0000008084.60811.49</a>.
+</div>
+<div id="ref-thorne1991" class="csl-entry" role="listitem">
+Thorne, Jeffrey L., Hirohisa Kishino, and Joseph Felsenstein. 1991.
+<span>“An Evolutionary Model for Maximum Likelihood Alignment of
+<span>DNA</span> Sequences.”</span> <em>Journal of Molecular
+Evolution</em> 33 (2): 114–24. <a href="https://doi.org/10.1007/BF02193625">https://doi.org/10.1007/BF02193625</a>.
+</div>
+<div id="ref-tuffley1998" class="csl-entry" role="listitem">
+Tuffley, C., and M. Steel. 1998. <span>“Modeling the Covarion Hypothesis
+of Nucleotide Substitution.”</span> <em>Mathematical Biosciences</em>
+147: 63–91. <a href="https://doi.org/10.1016/S0025-5564(97)00081-3">https://doi.org/10.1016/S0025-5564(97)00081-3</a>.
+</div>
+<div id="ref-Tukey1975" class="csl-entry" role="listitem">
+Tukey, John W. 1975. <span>“Mathematics and the Picturing of
+Data.”</span> In <em>Proceedings of the International Congress of
+Mathematicians</em>, 2:523–31.
+</div>
+<div id="ref-vachaspati2015" class="csl-entry" role="listitem">
+Vachaspati, Pranjal, and Tandy Warnow. 2015. <span>“<span>ASTRID</span>:
+Accurate Species Trees from Internode Distances.”</span> <em>BMC
+Genomics</em> 16 (Suppl 10): S3. <a href="https://doi.org/10.1186/1471-2164-16-S10-S3">https://doi.org/10.1186/1471-2164-16-S10-S3</a>.
+</div>
+<div id="ref-Vinh2010" class="csl-entry" role="listitem">
+Vinh, Nguyen Xuan, Julien Epps, and James Bailey. 2010.
+<span>“Information Theoretic Measures for Clusterings Comparison:
+Variants, Properties, Normalization and Correction for Chance.”</span>
+<em>Journal of Machine Learning Research</em> 11 (Oct): 2837–54. <a href="https://www.jmlr.org/papers/v11/vinh10a.html">https://www.jmlr.org/papers/v11/vinh10a.html</a>.
+</div>
+<div id="ref-Winter1999" class="csl-entry" role="listitem">
+Winter, Michael E. 1999. <span>“<span>N-FINDR</span>: An Algorithm for
+Fast Autonomous Spectral End-Member Determination in Hyperspectral
+Data.”</span> In <em>Imaging Spectrometry v</em>, 3753:266–75. <a href="https://doi.org/10.1117/12.366289">https://doi.org/10.1117/12.366289</a>.
+</div>
+<div id="ref-yang1994" class="csl-entry" role="listitem">
+Yang, Ziheng. 1994. <span>“Maximum Likelihood Phylogenetic Estimation
+from <span>DNA</span> Sequences with Variable Rates over Sites:
+Approximate Methods.”</span> <em>Journal of Molecular Evolution</em> 39
+(3): 306–14. <a href="https://doi.org/10.1007/BF00160154">https://doi.org/10.1007/BF00160154</a>.
+</div>
+<div id="ref-zhang2020" class="csl-entry" role="listitem">
+Zhang, Chao, Celine Scornavacca, Erin Molloy, and Siavash Mirarab. 2020.
+<span>“<span>ASTRAL-Pro</span>: Quartet-Based Species-Tree Inference
+Despite Paralogy.”</span> <em>Molecular Biology and Evolution</em> 37
+(11): 3292–3307. <a href="https://doi.org/10.1093/molbev/msaa139">https://doi.org/10.1093/molbev/msaa139</a>.
+</div>
+<div id="ref-zhang2018" class="csl-entry" role="listitem">
+Zhang, Cheng, and Frederick A. Matsen IV. 2018. <span>“Generalizing Tree
+Probability Estimation via <span>Bayesian</span> Networks.”</span> In
+<em>Advances in Neural Information Processing Systems</em>, 31:1449–58.
+Curran Associates. <a href="https://papers.nips.cc/paper/7418-generalizing-tree-probability-estimation-via-bayesian-networks.pdf">https://papers.nips.cc/paper/7418-generalizing-tree-probability-estimation-via-bayesian-networks.pdf</a>.
+</div>
+<div id="ref-Zhang2009" class="csl-entry" role="listitem">
+Zhang, Ke, Marcus Hutter, and Huidong Jin. 2009. <span>“A New Local
+Distance-Based Outlier Detection Approach for Scattered Real-World
+Data.”</span> In <em>Advances in Knowledge Discovery and Data Mining
+(PAKDD)</em>, 813–22. <a href="https://doi.org/10.1007/978-3-642-01307-2_84">https://doi.org/10.1007/978-3-642-01307-2_84</a>.
+</div>
+<div id="ref-Zhu2003" class="csl-entry" role="listitem">
+Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003.
+<span>“Semi-Supervised Learning Using <span>Gaussian</span> Fields and
+Harmonic Functions.”</span> In <em>Proceedings of the Twentieth
+International Conference on Machine Learning</em>, 912–19.
+</div>
+<div id="ref-zmasek2001" class="csl-entry" role="listitem">
+Zmasek, C. M., and S. R. Eddy. 2001. <span>“A Simple Algorithm to Infer
+Gene Duplication and Speciation Events on a Gene Tree.”</span>
+<em>Bioinformatics</em> 17 (9): 821–26. <a href="https://doi.org/10.1093/bioinformatics/17.9.821">https://doi.org/10.1093/bioinformatics/17.9.821</a>.
+</div>
+<div id="ref-Zuo2003" class="csl-entry" role="listitem">
+Zuo, Y. 2003. <span>“Projection-Based Depth Functions and Associated
+Medians.”</span> <em>The Annals of Statistics</em> 31 (5): 1460–90. <a href="https://doi.org/10.1214/aos/1065705115">https://doi.org/10.1214/aos/1065705115</a>.
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/leomrtns\.github\.io\/signal-phylo-book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/computation.html" class="pagination-link" aria-label="The cost of repeated calculations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/references.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
