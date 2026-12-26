@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7&nbsp; Discretisation, interpolation and tree search – Signal and Noise in Phylogenetics</title>
+<title>8&nbsp; Discretisation, interpolation and tree search – Signal and Noise in Phylogenetics</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -62,7 +62,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-35faf6d4db4b1c5ccd589ef66abd70dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -104,7 +104,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/tree-search.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/tree-search.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -157,13 +157,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
  <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -207,113 +207,119 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/rooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Where is the root and how old is it?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/branch-lengths.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-search.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/proposals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
  <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/outliers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/distribution-shift.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
  <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/taxa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distributions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/species.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/computation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
   </div>
 </li>
       </ul>
@@ -349,9 +355,9 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/tree-search.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/tree-search.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></h1>
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></h1>
 </div>
 
 
@@ -398,7 +404,7 @@ div.csl-indent {
 </tr>
 <tr class="odd">
 <td>Interpolation</td>
-<td>Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(5/6)P(0.01)+(1/6)P(0.1)</annotation></semantics></math></td>
+<td>Use the weighted average below</td>
 <td>Approximate the transition at the proposed length</td>
 </tr>
 <tr class="even">
@@ -408,6 +414,9 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
+<p>The proposed length lies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.025</mn><mo>−</mo><mn>0.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>−</mo><mn>0.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">(0.025-0.01)/(0.1-0.01)=1/6</annotation></semantics></math> of the way from the lower key to the upper one. For interpolation we therefore use <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(5/6)P(0.01)+(1/6)P(0.1).
+</annotation></semantics></math> The two coefficients sum to one, so each row remains a probability distribution.</p>
 <p>An additional operation is integration. Give the three candidates probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><msub><mi>q</mi><mn>2</mn></msub><mo>,</mo><msub><mi>q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">q_1,q_2,q_3</annotation></semantics></math> independent of the proposed length and take the weighted sum. The <a href="../chapters/branch-lengths.html">order of integration</a> determines which factor can be averaged. In interpolation the weights depend on the desired length and reproduce its first moment. That algebraic equivalence to a two-point mixture explains the approximation. The true transition is curved in time.</p>
 <p>A nearest length can differ from the best allowed length, even when rounding a continuous optimum. The log likelihood can be asymmetric. If the function is unimodal, evaluating the adjacent candidates suffices. More general models may have competing maxima or nearly flat plateaux.</p>
 </section>
@@ -417,7 +426,7 @@ div.csl-indent {
 <li>Use sorted distinct observed values for a cache. Merging exact duplicates preserves the likelihood after applying any declared floor. The table might offer little reuse for continuously estimated lengths.</li>
 <li>A linear grid gives absolute resolution. A geometric grid concentrates keys near zero. On a log grid, distinguish interpolation <strong>in length</strong> from interpolation <strong>in log length</strong>. The latter approximates a different function and fails the same first-moment check.</li>
 <li>Empirical quantiles put keys where the input has many edges. Repetitions can reduce the number of distinct keys. Keep the tails if extrapolation is forbidden.</li>
-<li>For gamma quadrature, use equal-probability intervals and their conditional means, as in the discrete gamma approximation for site rates <span class="citation" data-cites="yang1994">(<a href="../references.html#ref-yang1994" role="doc-biblioref">Yang 1994</a>)</span>. With gamma shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and scale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the conditional mean on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l,u]</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">ab[F_{a+1,b}(u)-F_{a+1,b}(l)]/[F_{a,b}(u)-F_{a,b}(l)]</annotation></semantics></math>. This follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>f</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>b</mi><msub><mi>f</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t f_{a,b}(t)=ab f_{a+1,b}(t)</annotation></semantics></math>. It preserves the mean and removes within-bin variance. For a single decay mode Jensen’s inequality gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>T</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></msup><mo>≤</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>T</mi></mrow></msup><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">e^{-\lambda E[T\mid B]}\le E[e^{-\lambda T}\mid B]</annotation></semantics></math>. Quadrature therefore damps that mode more strongly.</li>
+<li>For gamma quadrature, use equal-probability intervals and their conditional means, as in the discrete gamma approximation for site rates <span class="citation" data-cites="yang1994">(<a href="../references.html#ref-yang1994" role="doc-biblioref">Yang 1994</a>)</span>. With gamma shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and scale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the conditional mean on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l,u]</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mfrac><mrow><msub><mi>F</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">ab\frac{F_{a+1,b}(u)-F_{a+1,b}(l)}{F_{a,b}(u)-F_{a,b}(l)}</annotation></semantics></math>. This follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>f</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>b</mi><msub><mi>f</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t f_{a,b}(t)=ab f_{a+1,b}(t)</annotation></semantics></math>. It preserves the mean and removes within-bin variance. For a single decay mode Jensen’s inequality gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>T</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></msup><mo>≤</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>T</mi></mrow></msup><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">e^{-\lambda E[T\mid B]}\le E[e^{-\lambda T}\mid B]</annotation></semantics></math>. Quadrature therefore damps that mode more strongly.</li>
 <li>An error-controlled grid adapts to the generator. A grid optimised for the distribution of starting lengths instead adapts to the data. These criteria can be combined by requiring a minimum precision and adding keys near important lengths.</li>
 </ul>
 <p>Zero has several meanings. A true zero transition is the identity, forbidding a change on that edge. Curupixá’s grid convention replaces an exact biological zero by a specified small positive value, normally <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math>. Positive values below the replacement are retained. The example application has optimisation bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> and 3. Missing lengths require a separate decision. A numerical floor is a modelling choice when a change would otherwise have zero probability. The identity on the redundant half of a collapsed storage root must remain exact.</p>
@@ -436,7 +445,7 @@ P''(t)=\frac{\nu^2}{x^2} E\!\left[\left((N-x)^2-N\right)B^N\right].
 <img src="../figures/interpolation.png" class="img-fluid figure-img" alt="Approximation and errors for a short binary branch">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interpolation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.1: Approximation and errors for a short binary branch
+Figure&nbsp;8.1: Approximation and errors for a short binary branch
 </figcaption>
 </figure>
 </div>
@@ -445,9 +454,11 @@ Figure&nbsp;7.1: Approximation and errors for a short binary branch
 </section>
 <section id="optimising-one-edge-without-recomputing-the-tree" class="level2">
 <h2 class="anchored" data-anchor-id="optimising-one-edge-without-recomputing-the-tree">Optimising one edge without recomputing the tree</h2>
-<p>Keep the topology and every other edge fixed. After pruning on both sides of the edge <span class="citation" data-cites="felsenstein1981">(<a href="../references.html#ref-felsenstein1981" role="doc-biblioref">Felsenstein 1981</a>)</span>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>h</mi></msub><mo>,</mo><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">a_h,b_h</annotation></semantics></math> include all contributions on the two sides except this edge. A constant common to its trial lengths drops out of comparisons. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>a</mi><mi>h</mi><mi>T</mi></msubsup><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">F_h(t)=a_h^TP(t)b_h</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>m</mi><mi>h</mi></msub><mfrac><mrow><mi>F</mi><msub><mi>′</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mo>ℓ</mo><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>m</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>F</mi><msub><mi>″</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>F</mi><msub><mi>′</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\ell'(t)=\sum_h m_h\frac{F'_h(t)}{F_h(t)},\qquad
+<p>Keep the topology and every other edge fixed. After pruning on both sides of the edge <span class="citation" data-cites="felsenstein1981">(<a href="../references.html#ref-felsenstein1981" role="doc-biblioref">Felsenstein 1981</a>)</span>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>h</mi></msub><mo>,</mo><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">a_h,b_h</annotation></semantics></math> include all contributions on the two sides except this edge. A constant common to its trial lengths drops out of comparisons. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>a</mi><mi>h</mi><mi>T</mi></msubsup><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">F_h(t)=a_h^TP(t)b_h</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>ℓ</mo><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>m</mi><mi>h</mi></msub><mfrac><mrow><mi>F</mi><msub><mi>′</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>ℓ</mo><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>m</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mi>F</mi><msub><mi>″</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>F</mi><msub><mi>′</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{gathered}
+\ell'(t)=\sum_h m_h\frac{F'_h(t)}{F_h(t)},\\
 \ell''(t)=\sum_h m_h\left[\frac{F''_h(t)}{F_h(t)}-\left(\frac{F'_h(t)}{F_h(t)}\right)^2\right].
+\end{gathered}
 </annotation></semantics></math> The derivatives use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>′</mi><mo>=</mo><mi>Q</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P'=QP</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>″</mi><mo>=</mo><msup><mi>Q</mi><mn>2</mn></msup><mi>P</mi></mrow><annotation encoding="application/x-tex">P''=Q^2P</annotation></semantics></math>. With a sparse generator one can apply <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">P b_h</annotation></semantics></math>, then again to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>P</mi><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">QP b_h</annotation></semantics></math>. For a reversible generator diagonalised in the stationary inner product one can precompute edge-specific coefficients <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>h</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">c_{hj}</annotation></semantics></math> such that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>c</mi><mrow><mi>h</mi><mi>j</mi></mrow></msub><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">F_h(t)=\sum_j c_{hj}e^{-\lambda_jt}</annotation></semantics></math>. After preparation the cost per trial is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(K)</annotation></semantics></math> per pattern. Differentiation multiplies each term by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">-\lambda_j</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>λ</mi><mi>j</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\lambda_j^2</annotation></semantics></math>. Several terms may nearly cancel at short lengths. Stability and preprocessing cost should be checked against direct pruning.</p>
 <p>With site classes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, first form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>h</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>w</mi><mi>c</mi></msub><msub><mi>F</mi><mrow><mi>h</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_h=\sum_c w_c F_{hc}</annotation></semantics></math> and the same weighted sums of derivatives. A model using rates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>c</mi></msub><annotation encoding="application/x-tex">r_c</annotation></semantics></math> introduces factors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>c</mi></msub><annotation encoding="application/x-tex">r_c</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>r</mi><mi>c</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">r_c^2</annotation></semantics></math> when differentiating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(r_ct)</annotation></semantics></math>. The first derivative of the log is an average of class log derivatives with their <strong>posterior</strong> probabilities for this pattern. The second adds the posterior variance of the class log derivatives to their mean log curvature. This positive term explains why a mixture can lose concavity. A prior-weighted average of class log likelihoods fails both calculations.</p>
 <p>For equal-input models, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">u=1-e^{-\lambda t}</annotation></semantics></math>. The transition is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>+</mo><mi>u</mi><mn>𝟏</mn><msup><mi>π</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">(1-u)I+u\mathbf1\pi^T</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>h</mi></msub><mo>=</mo><msub><mi>A</mi><mi>h</mi></msub><mo>+</mo><msub><mi>B</mi><mi>h</mi></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">F_h=A_h+B_hu</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>h</mi></msub><mo>=</mo><msubsup><mi>a</mi><mi>h</mi><mi>T</mi></msubsup><msub><mi>b</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">A_h=a_h^Tb_h</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>h</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>a</mi><mi>h</mi><mi>T</mi></msubsup><mn>𝟏</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>π</mi><mi>T</mi></msup><msub><mi>b</mi><mi>h</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">B_h=(a_h^T\mathbf1)(\pi^Tb_h)-A_h</annotation></semantics></math>. The second derivative in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>m</mi><mi>h</mi></msub><mfrac><msubsup><mi>B</mi><mi>h</mi><mn>2</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>h</mi></msub><mo>+</mo><msub><mi>B</mi><mi>h</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -582,7 +593,7 @@ Figure&nbsp;7.1: Approximation and errors for a short binary branch
 <img src="../figures/search.png" class="img-fluid figure-img" alt="Topology search time and disagreement in the 70S experiment">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-search-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.2: Topology search time and disagreement in the 70S experiment
+Figure&nbsp;8.2: Topology search time and disagreement in the 70S experiment
 </figcaption>
 </figure>
 </div>
@@ -596,13 +607,13 @@ Figure&nbsp;7.2: Topology search time and disagreement in the 70S experiment
 <p>The second experiment used JC69, 600 sites, independently drawn log-uniform branch lengths in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.002</mn><mo>,</mo><mn>0.08</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.002,0.08]</annotation></semantics></math> and random pair mergers until three subtrees remained. There were 30 independent 32-tip trees and ten 128-tip trees. Each row reports mean missing internal splits, mean quartet disagreement and the median of per-alignment median times in milliseconds.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -709,6 +720,38 @@ Yang, Ziheng. 1994. <span>‘Maximum Likelihood Phylogenetic Estimation from <sp
 </section>
 
 </main> <!-- /main -->
+<script>
+// Keep native MathML at the reader's font size unless it exceeds the column.
+// Measure at the original size on each width change so a wider view restores it.
+(() => {
+  const main = document.querySelector('main');
+  const equations = Array.from(main.querySelectorAll('math'));
+  if (!equations.length) return;
+
+  function fit() {
+    for (const eq of equations) eq.style.removeProperty('font-size');
+    const sizes = equations.map(eq => {
+      const container = eq.closest('p, li, td, th, blockquote, main');
+      const available = Math.min(main.clientWidth, container.clientWidth) - 4;
+      const width = eq.getBoundingClientRect().width;
+      if (available > 0 && width > available) {
+        return parseFloat(getComputedStyle(eq).fontSize) * available / width;
+      }
+    });
+    sizes.forEach((size, i) => {
+      if (size) equations[i].style.fontSize = size + 'px';
+    });
+  }
+
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    fit();
+  }).observe(main);
+  document.fonts.ready.then(fit);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1112,12 +1155,12 @@ Yang, Ziheng. 1994. <span>‘Maximum Likelihood Phylogenetic Estimation from <sp
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/branch-lengths.html" class="pagination-link" aria-label="Shared and independent branch lengths">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/proposals.html" class="pagination-link" aria-label="Proposing and accepting tree rearrangements">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

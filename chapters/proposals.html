@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Proposing and accepting tree rearrangements – Signal and Noise in Phylogenetics</title>
+<title>9&nbsp; Proposing and accepting tree rearrangements – Signal and Noise in Phylogenetics</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -62,7 +97,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-35faf6d4db4b1c5ccd589ef66abd70dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -104,7 +139,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/proposals.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/proposals.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -157,13 +192,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
  <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -207,113 +242,119 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/rooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Where is the root and how old is it?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/branch-lengths.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Shared and independent branch lengths</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-search.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/proposals.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
  <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/outliers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/distribution-shift.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Calibration and distribution changes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/clustering.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
  <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/taxa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distributions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summarising and sampling tree topologies</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/species.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/computation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
   </div>
 </li>
       </ul>
@@ -334,7 +375,16 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#a-uniform-prior-and-an-asymmetric-topology-proposal" id="toc-a-uniform-prior-and-an-asymmetric-topology-proposal" class="nav-link active" data-scroll-target="#a-uniform-prior-and-an-asymmetric-topology-proposal">A uniform prior and an asymmetric topology proposal</a></li>
+  <li><a href="#what-do-we-mean-by-a-random-tree" id="toc-what-do-we-mean-by-a-random-tree" class="nav-link active" data-scroll-target="#what-do-we-mean-by-a-random-tree">What do we mean by a random tree?</a></li>
+  <li><a href="#specifying-an-outgroup-in-advance" id="toc-specifying-an-outgroup-in-advance" class="nav-link" data-scroll-target="#specifying-an-outgroup-in-advance">Specifying an outgroup in advance</a></li>
+  <li><a href="#adding-branching-times" id="toc-adding-branching-times" class="nav-link" data-scroll-target="#adding-branching-times">Adding branching times</a>
+  <ul class="collapse">
+  <li><a href="#entering-the-genealogy-at-different-dates" id="toc-entering-the-genealogy-at-different-dates" class="nav-link" data-scroll-target="#entering-the-genealogy-at-different-dates">Entering the genealogy at different dates</a></li>
+  <li><a href="#conditioning-on-a-fixed-origin" id="toc-conditioning-on-a-fixed-origin" class="nav-link" data-scroll-target="#conditioning-on-a-fixed-origin">Conditioning on a fixed origin</a></li>
+  <li><a href="#where-does-the-conditioning-function-come-from" id="toc-where-does-the-conditioning-function-come-from" class="nav-link" data-scroll-target="#where-does-the-conditioning-function-come-from">Where does the conditioning function come from?</a></li>
+  </ul></li>
+  <li><a href="#which-probability-enters-the-acceptance-ratio" id="toc-which-probability-enters-the-acceptance-ratio" class="nav-link" data-scroll-target="#which-probability-enters-the-acceptance-ratio">Which probability enters the acceptance ratio?</a></li>
+  <li><a href="#a-uniform-prior-and-an-asymmetric-topology-proposal" id="toc-a-uniform-prior-and-an-asymmetric-topology-proposal" class="nav-link" data-scroll-target="#a-uniform-prior-and-an-asymmetric-topology-proposal">A uniform prior and an asymmetric topology proposal</a></li>
   <li><a href="#reversible-edits-and-a-trial-likelihood" id="toc-reversible-edits-and-a-trial-likelihood" class="nav-link" data-scroll-target="#reversible-edits-and-a-trial-likelihood">Reversible edits and a trial likelihood</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/proposals.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -342,9 +392,9 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/proposals.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/tree-distances.html">Estimating and sampling trees</a></li><li class="breadcrumb-item"><a href="../chapters/proposals.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Proposing and accepting tree rearrangements</span></h1>
 </div>
 
 
@@ -362,6 +412,170 @@ div.csl-indent {
 
 
 <p>In a search for the highest likelihood we can try two nearest-neighbour interchanges (NNIs) and choose the better tree. What would happen if we used that same rule to sample from a posterior distribution? We would need to know how often the rule selects each tree, including how it could select the tree we have just left.</p>
+<section id="what-do-we-mean-by-a-random-tree" class="level2">
+<h2 class="anchored" data-anchor-id="what-do-we-mean-by-a-random-tree">What do we mean by a random tree?</h2>
+<p>Which is more probable, <code>((A,B),(C,D));</code> or <code>(B,(A,(C,D)));</code>? These are the two rooted topologies we obtained by <a href="../chapters/rooting.html">moving the root along a single path</a>. Suppressing the root gives the same unrooted split AB against CD in both cases. This time let all the samples be contemporary. We shall initially disregard the lengths and distinguish the four labels. Exchanging the two children at any vertex leaves the tree unchanged.</p>
+<p>One way of giving all rooted binary topologies equal probabilities is to insert the labels in a fixed order. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> tips there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2k-2</annotation></semantics></math> edges and one further place above the root where we can attach the next tip. Choose uniformly among these <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math> places. Deleting the last tip and suppressing its parent recovers the unique previous tree and insertion place. Starting with one tip, the number of possible results is therefore <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mi>!</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T_n=\prod_{k=1}^{n-1}(2k-1)=(2n-3)!!,\qquad T_1=1.
+</annotation></semantics></math> Each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>T</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">1/T_n</annotation></semantics></math>. With four tips we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">1\times 3\times 5=15</annotation></semantics></math> possibilities. Our two trees each have probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math>. The three balanced topologies together have probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math>. Giving the two <em>shapes</em> equal probabilities would give them <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.</p>
+<p>Now start with the four tips and choose uniformly one of the six pairs to merge. Choose one of the three remaining pairs of lineages and finally merge the last two lineages. This is the order of mergers in the constant population size coalescent <span class="citation" data-cites="kingman1982">(<a href="../references.html#ref-kingman1982" role="doc-biblioref">Kingman 1982</a>)</span>. We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">6\times 3\times 1=18</annotation></semantics></math> equally probable histories. The first tree arises by merging A and B first or C and D first, provided the other pair merges next. The second tree requires C and D first and A with CD next. Erasing the order of events gives probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">2/18</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">1/18</annotation></semantics></math>. The first topology is twice as probable as the second.</p>
+<p>A ranked history records the order of the internal nodes, with every descendant merger preceding its ancestral merger as we go back in time. The number of such histories across all labelled topologies is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mi>!</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_n=\prod_{k=2}^n\binom{k}{2}
+=\frac{n!(n-1)!}{2^{n-1}},\qquad H_1=1.
+</annotation></semantics></math> To count the histories <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(T)</annotation></semantics></math> of a <em>given</em> tree, let the two daughter trees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>A</mi></msub><mo>,</mo><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">T_A,T_B</annotation></semantics></math> have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> tips. Before the final merger we can interleave their <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a-1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b-1</annotation></semantics></math> events in any order that preserves each internal ordering. Thus <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">tip</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{gathered}
+h(T)=\binom{a+b-2}{a-1}h(T_A)h(T_B),\\
+h(\text{tip})=1.
+\end{gathered}
+</annotation></semantics></math> The topology probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>H</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">h(T)/H_n</annotation></semantics></math>. A traversal from the tips calculates the subtree sizes and counts together. For large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, store log factorials through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and use differences to obtain log binomial coefficients. This takes linear time and storage, whereas enumerating all histories soon becomes impractical.</p>
+</section>
+<section id="specifying-an-outgroup-in-advance" class="level2">
+<h2 class="anchored" data-anchor-id="specifying-an-outgroup-in-advance">Specifying an outgroup in advance</h2>
+<p>Suppose we have decided that B must be the sister of the remaining three tips. Under the uniform topology law there are three trees satisfying this constraint. Under uniform histories there are three histories satisfying it. The probabilities of the constraint are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">3/15</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">3/18</annotation></semantics></math>. Conditional on the constraint the three allowed trees are equally probable in either case. This agreement need not persist when there are more tips.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> specify a particular unordered division of the labels at the root into two non-empty sets of sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">a+b=n</annotation></semantics></math>. Any subtree can occur on either prescribed set. The corresponding probabilities follow from the two counts, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><msub><mi>T</mi><mi>a</mi></msub><msub><mi>T</mi><mi>b</mi></msub></mrow><msub><mi>T</mi><mi>n</mi></msub></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><msub><mi>H</mi><mi>a</mi></msub><msub><mi>H</mi><mi>b</mi></msub></mrow><msub><mi>H</mi><mi>n</mi></msub></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P_{\mathrm{topology}}(S)&amp;=\frac{T_aT_b}{T_n},\\
+P_{\mathrm{history}}(S)&amp;=\binom{n-2}{a-1}\frac{H_aH_b}{H_n}
+=\frac{2}{(n-1)\binom n a}.
+\end{aligned}
+</annotation></semantics></math> There is no additional factor of two for exchanging the children. For the event that the <em>smaller side has size</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom n a</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math> and by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\binom n a/2</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>. In the latter case each choice and its complement describe the same event. With four tips there are four singleton divisions and three balanced divisions. Their probabilities must add to one.</p>
+<p>Here is an exact check using Python integers and rational arithmetic. Change <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> to check the convention for an odd number of tips.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb, prod</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> trees(n):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prod(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">2</span><span class="op">*</span>n<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> histories(n):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> prod(comb(k, <span class="dv">2</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, n<span class="op">+</span><span class="dv">1</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> q <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n<span class="op">//</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> n <span class="op">-</span> a</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> comb(n, a) <span class="op">//</span> (<span class="dv">2</span> <span class="cf">if</span> a <span class="op">==</span> b <span class="cf">else</span> <span class="dv">1</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> Fraction(trees(a)<span class="op">*</span>trees(b), trees(n))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> comb(n<span class="op">-</span><span class="dv">2</span>, a<span class="op">-</span><span class="dv">1</span>)<span class="op">*</span>histories(a)<span class="op">*</span>histories(b)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> Fraction(h, histories(n))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> v <span class="op">==</span> Fraction(<span class="dv">2</span>, (n<span class="op">-</span><span class="dv">1</span>)<span class="op">*</span>comb(n, a))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(a, count, u, v)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    p <span class="op">+=</span> count<span class="op">*</span>u</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    q <span class="op">+=</span> count<span class="op">*</span>v</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> p <span class="op">==</span> q <span class="op">==</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math> this prints the probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math> per division. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=2</annotation></semantics></math> it gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">1/9</annotation></semantics></math>. If instead we wanted a particular set to be a clade <em>somewhere</em> in the tree, other divisions at the root could also contribute. For example, AB is a clade of <code>(D,(C,(A,B)));</code>.</p>
+<p>For an allowed tree, conditioning subtracts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log P(S)</annotation></semantics></math> from its log prior. Incompatible trees have probability zero. The normaliser cancels when comparing two allowed trees under the same fixed prior and constraint. It matters when comparing different constraints or prior models. Choosing the division after looking at the data and treating it as known also discards uncertainty in the root.</p>
+<p>There is a way to draw from the conditional law without repeatedly rejecting incompatible trees. Under uniform topologies, draw the two subtrees independently. Under uniform histories, suppose that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math> lineages remain on the two sides. We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i-1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math> within-side mergers left. In a uniform interleaving the probability that the next merger belongs to the first side is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>i</mi><mo>+</mo><mi>j</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{i-1}{i+j-2}.
+</annotation></semantics></math> Choose the side with this probability, then choose an unordered pair uniformly within it. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> perform the final merger. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(i,j)=(3,2)</annotation></semantics></math> the first side has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. Choosing uniformly from the currently permissible pairs would give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/(3+1)=3/4</annotation></semantics></math>. That rule neglects the effect of the choice on the number of future possibilities.</p>
+<p>These are the two constructions in Curupixá’s <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/src/tree_prior.c">tree prior calculations</a>. <code>crpx_tree_prior_split_log_probability</code> scores a specified division and <code>crpx_tree_prior_sample_split</code> samples conditional on it. A partially resolved constraint tree raises a related question. A rooted vertex with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> child subtrees treated as distinct units admits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>d</mi></msub><annotation encoding="application/x-tex">T_d</annotation></semantics></math> binary resolutions. Independent choices at unresolved vertices multiply the counts. This calculation applies to uncertainty about the branching order. A known simultaneous divergence would require a model that allows it.</p>
+</section>
+<section id="adding-branching-times" class="level2">
+<h2 class="anchored" data-anchor-id="adding-branching-times">Adding branching times</h2>
+<p>Under the constant population size coalescent, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> be the mean waiting time for a specified pair when only two lineages remain. For two autosomal copies in the usual diploid approximation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><msub><mi>N</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">s=2N_e</annotation></semantics></math> generations, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>e</mi></msub><annotation encoding="application/x-tex">N_e</annotation></semantics></math> is the effective population size. Assume a single randomly mating population, a neutral locus without recombination and a sample of distinct copies. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> lineages there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c_k=\binom{k}{2}</annotation></semantics></math> possible pairs, each with hazard <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1/s</annotation></semantics></math>. The chance of no merger for time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>c</mi><mi>k</mi></msub><mi>t</mi><mi>/</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(-c_kt/s)</annotation></semantics></math>. Differentiating its complement gives the density of the wait. For the density of the wait <em>and the particular pair that merged</em> we also multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>c</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">1/c_k</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>c</mi><mi>k</mi></msub><mi>s</mi></mfrac><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>c</mi><mi>k</mi></msub><mi>t</mi><mi>/</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mn>1</mn><msub><mi>c</mi><mi>k</mi></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>s</mi></mfrac><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mi>c</mi><mi>k</mi></msub><mi>t</mi><mi>/</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{c_k}{s}\exp(-c_kt/s)\frac{1}{c_k}
+=\frac{1}{s}\exp(-c_kt/s).
+</annotation></semantics></math> Consequently, for a ranked labelled tree with waits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">w_n,\ldots,w_2</annotation></semantics></math> the log density with respect to these waits is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mi>s</mi><mo>−</mo><mfrac><mn>1</mn><mi>s</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></munderover><msub><mi>c</mi><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+-(n-1)\log s-\frac{1}{s}\sum_{k=2}^n c_k w_k.
+</annotation></semantics></math> The transformation from waits to ordered merger ages is a cumulative sum with unit Jacobian. For four tips and waits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>,</mo><mn>0.2</mn><mo>,</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.1,0.2,0.5)</annotation></semantics></math> in units with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math>, the merger ages are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.1</mn><mo>,</mo><mn>0.3</mn><mo>,</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.1,0.3,0.8)</annotation></semantics></math> and the log density is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.7</mn></mrow><annotation encoding="application/x-tex">-1.7</annotation></semantics></math>. Scoring the waits alone adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">\log 18</annotation></semantics></math>. Integrating the joint density over all positive waits gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>k</mi></msub><mn>1</mn><mi>/</mi><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>H</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\prod_k 1/c_k=1/H_n</annotation></semantics></math> for this particular history, recovering the discrete calculation. Once we specify distinct merger ages for all internal nodes, multiplying again by the number of rankings would count orderings contradicted by those ages.</p>
+<section id="entering-the-genealogy-at-different-dates" class="level3">
+<h3 class="anchored" data-anchor-id="entering-the-genealogy-at-different-dates">Entering the genealogy at different dates</h3>
+<p>Take the sampling ages from the <a href="../chapters/rooting.html">clock example</a>, now regarding the four tips as copies of a gene from a single population. Going backwards we start with B. C and D enter at year 3, and A at year 4. Will C and D be the first pair to merge? For a whole year they have a chance to do so before A is even present. Conditional on the sampling schedule, the probability is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">CD first</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mi>s</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mi>s</mi></mrow></msup><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P(\text{CD first})=(1-e^{-3/s})\frac{1}{3}
+                       +e^{-3/s}\frac{1}{6},
+</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> is measured in years. If there is a merger in that year, three pairs compete. If there is none, six pairs compete thereafter. The probability for AB to merge first is only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mi>s</mi></mrow></msup><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">e^{-3/s}/6</annotation></semantics></math>. The uniform law on 18 histories has ceased to apply.</p>
+<p>For a numerical example keep the root at age 6 and separate the two other merger ages slightly. Let CD merge at 4.5 and AB at 5.5. We condition on the sampling dates throughout. In an interval of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> lineages, reaching the far end without a merger contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>c</mi><mi>k</mi></msub><mi>w</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">-c_k w/s</annotation></semantics></math> to the log density. Only an interval ending in a specified merger supplies the additional <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>log</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">-\log s</annotation></semantics></math>. A sampling event simply changes the number at risk.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 21%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Years before present</th>
+<th style="text-align: right;">Lineages at risk</th>
+<th>Event at older end</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>k</mi></msub><mi>w</mi></mrow><annotation encoding="application/x-tex">c_k w</annotation></semantics></math> in pair-years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 to 3</td>
+<td style="text-align: right;">1</td>
+<td>Add C and D</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>3 to 4</td>
+<td style="text-align: right;">3</td>
+<td>Add A</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>4 to 4.5</td>
+<td style="text-align: right;">4</td>
+<td>Merge C and D</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>4.5 to 5.5</td>
+<td style="text-align: right;">3</td>
+<td>Merge A and B</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>5.5 to 6</td>
+<td style="text-align: right;">2</td>
+<td>Merge AB and CD</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Thus the log density is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn><mo>log</mo><mi>s</mi><mo>−</mo><mn>9.5</mn><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">-3\log s-9.5/s</annotation></semantics></math>. Moving all samples to the present with the same merger ages gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn><mo>log</mo><mi>s</mi><mo>−</mo><mn>30.5</mn><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">-3\log s-30.5/s</annotation></semantics></math>. We would have included 21 extra pair-years of waiting. The <a href="https://github.com/CompEvol/beast2/blob/a8e27d1e38a9caa1b4604f3ebc83b90c6baac3b1/src/beast/base/evolution/tree/coalescent/Coalescent.java">interval calculation in BEAST 2</a> also allows the reciprocal population scale to vary, replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">w/s</annotation></semantics></math> by its integral over the interval. If sampling effort itself depends on the population trajectory, conditioning on dates can discard information about that trajectory.</p>
+</section>
+<section id="conditioning-on-a-fixed-origin" class="level3">
+<h3 class="anchored" data-anchor-id="conditioning-on-a-fixed-origin">Conditioning on a fixed origin</h3>
+<p>A model of species diversification can give the same distribution of ranked topologies with quite different ages. Consider a pure birth process with rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> per lineage, started with one lineage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> time units ago. Condition on exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tips alive today, all sampled. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>t</mi><mn>1</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">0&lt;t_1&lt;\cdots&lt;t_{n-1}&lt;O</annotation></semantics></math> for branching ages. The oldest, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">t_{n-1}</annotation></semantics></math>, is the crown age. The interval from origin to crown belongs to the initial lineage even if we omit the stem from the returned tree.</p>
+<p>Each birth adds a lineage that contributes its age to the total time exposed to birth. The integrated hazard is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>O</mi><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda(O+\sum_i t_i)</annotation></semantics></math>. The event rates going forwards are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo><mn>2</mn><mi>λ</mi><mo>,</mo><mi>…</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda,2\lambda,\ldots,(n-1)\lambda</annotation></semantics></math>. For fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">n,O</annotation></semantics></math> the age-dependent part is proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∏</mo><mi>i</mi></msub><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\prod_i e^{-\lambda t_i}</annotation></semantics></math>. Normalising on the ordered region gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐭</mi><mo>∣</mo><mi>n</mi><mo>,</mo><mi>O</mi><mo>,</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><mi>λ</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>O</mi></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p(\mathbf t\mid n,O,\lambda)
+=(n-1)!\prod_{i=1}^{n-1}
+\frac{\lambda e^{-\lambda t_i}}{1-e^{-\lambda O}}.
+</annotation></semantics></math> We could draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> independent truncated exponentials and sort them. The factorial accounts for the orders that sorting erases. To score a particular labelled history under uniform pair choices divide this age density by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>n</mi></msub><annotation encoding="application/x-tex">H_n</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>O</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda O=1</annotation></semantics></math>, the chance that the crown is younger than half the origin age is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><mn>0.622</mn></mrow><annotation encoding="application/x-tex">(1-e^{-1/2})/(1-e^{-1})\simeq 0.622</annotation></semantics></math>. Fixing the crown age instead would remove precisely the random quantity we just calculated.</p>
+<p>There is a useful way to see why the pair choices are uniform in this pure birth example. Given a birth, every extant lineage is equally likely to have given birth. Temporarily distinguish left and right daughters, then assign the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tip labels by a uniform permutation. A particular ranked history with these orientations has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi><mspace width="0.167em"></mspace><mi>n</mi><mi>!</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">1/[(n-1)!\,n!]</annotation></semantics></math>, since the choices of lineage have denominators <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,2,\ldots,n-1</annotation></semantics></math>. Forgetting the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> orientations multiplies by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{n-1}</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msub><mi>H</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">1/H_n</annotation></semantics></math>.</p>
+<p>With extinction, some births leave only one surviving daughter lineage and disappear from the reconstructed tree <span class="citation" data-cites="gernhard2008">(<a href="../references.html#ref-gernhard2008" role="doc-biblioref">Gernhard 2008</a>)</span>. For birth rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math> and death rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu\geq 0</annotation></semantics></math>, Curupixá uses the following function for the same fixed-origin conditioning, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mfrac><mrow><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>λ</mi><mo>−</mo><mi>μ</mi><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow></msup></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>λ</mi><mo>≠</mo><mi>μ</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mfrac><mrow><mi>λ</mi><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>λ</mi><mi>t</mi></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>λ</mi><mo>=</mo><mi>μ</mi><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+F(t)=
+\begin{cases}
+\displaystyle\frac{\lambda(1-e^{-(\lambda-\mu)t})}
+{\lambda-\mu e^{-(\lambda-\mu)t}},&amp;\lambda\ne\mu,\\
+\displaystyle\frac{\lambda t}{1+\lambda t},&amp;\lambda=\mu.
+\end{cases}
+</annotation></semantics></math> Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>O</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)/F(O)</annotation></semantics></math> as the distribution function on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>O</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,O]</annotation></semantics></math> for each age before sorting. In particular, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math> by itself need not tend to one when deaths outnumber births. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=0</annotation></semantics></math> recovers the truncated exponential calculation. The equal-rate expression follows by writing the denominator as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(\lambda-\mu)+\mu(1-e^{-(\lambda-\mu)t})</annotation></semantics></math> and taking the limit. For nearly equal rates use <code>expm1</code> to evaluate the exponential minus one. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>&gt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mu&gt;\lambda</annotation></semantics></math>, multiplying numerator and denominator by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-(\mu-\lambda)t}</annotation></semantics></math> avoids a growing exponential.</p>
+</section>
+<section id="where-does-the-conditioning-function-come-from" class="level3">
+<h3 class="anchored" data-anchor-id="where-does-the-conditioning-function-come-from">Where does the conditioning function come from?</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)</annotation></semantics></math> be the probability that a lineage leaves at least one descendant after time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. In a short initial interval of duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math> it can die, persist or split. If it splits, the probability of survival through at least one daughter is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-(1-p)^2</annotation></semantics></math>. Keeping terms of first order gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>p</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>λ</mi><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{gathered}
+p'(t)=(\lambda-\mu)p(t)-\lambda p(t)^2,\\
+p(0)=1.
+\end{gathered}
+</annotation></semantics></math> The equation for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math> is linear. Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>λ</mi><mo>−</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">d=\lambda-\mu</annotation></semantics></math>, its solution gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>d</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)=d/(\lambda-\mu e^{-dt})</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ne 0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>λ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)=1/(1+\lambda t)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>.</p>
+<p>For a visible bifurcation both daughters must survive. Its probability in the short interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.167em"></mspace><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda\,dt\,p(t)^2</annotation></semantics></math> to first order. Conditioning on survival of the parent divides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(t)</annotation></semantics></math>, leaving a rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>λ</mi><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b(t)=\lambda p(t)</annotation></semantics></math> per surviving lineage. We can repeat the pure birth argument with this time-dependent rate. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">B(t)=\int_0^t b(s)\,ds</annotation></semantics></math>, the integrated hazard in the reconstructed tree is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>O</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(O)+\sum_i B(t_i)</annotation></semantics></math>. Each event now supplies a factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b(t_i)</annotation></semantics></math> apart from the lineage count. Thus the age factor before truncation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">b(t)e^{-B(t)}</annotation></semantics></math>, the derivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-B(t)}</annotation></semantics></math>. Substituting the survival probability gives exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t)</annotation></semantics></math> above. Randomly missing some extant species would already change the boundary condition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p(0)=1</annotation></semantics></math> for leaving a <em>sampled</em> descendant.</p>
+<p>In these models ages and ranked history are independent conditional on the parameters and sample size. Specifying a root division changes the compatible histories but leaves the distribution of the ordered ages alone. This explains why one can reuse the ages in the conditional sampler. Preferential sampling, clade-specific diversification rates or calibrations on particular clades can break that argument. The dated priors in <code>crpx_tree_prior_log_density</code> require contemporary tips and positive durations on a rooted binary tree. The ability to convert <a href="../chapters/rooting.html">dates to substitution lengths</a> for samples of different ages does not supply a prior for their sampling process.</p>
+</section>
+</section>
+<section id="which-probability-enters-the-acceptance-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="which-probability-enters-the-acceptance-ratio">Which probability enters the acceptance ratio?</h2>
+<p>For a rooted topology <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, internal ages <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math>, rates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐫</mi><annotation encoding="application/x-tex">\mathbf r</annotation></semantics></math> and alignment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>, fix the model parameters and the sampling schedule. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>𝐚</mi><mo>,</mo><mi>𝐫</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(T,\mathbf a,\mathbf r)</annotation></semantics></math> denote the resulting substitution lengths. A possible joint target density is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>𝐚</mi><mo>,</mo><mi>𝐫</mi><mo>∣</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>∝</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>T</mi><mo>,</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>𝐚</mi><mo>,</mo><mi>𝐫</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mrow></mrow><mo>×</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐫</mi><mo>∣</mo><mi>T</mi><mo>,</mo><mi>𝐚</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>𝐚</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\pi(T,\mathbf a,\mathbf r\mid Y)
+&amp;\propto L(Y\mid T,\ell(T,\mathbf a,\mathbf r))\\
+&amp;\quad{}\times p(\mathbf r\mid T,\mathbf a)\,p(T,\mathbf a).
+\end{aligned}
+</annotation></semantics></math> The three factors describe <a href="../chapters/likelihood.html">substitutions</a>, <a href="../chapters/rooting.html">clock rates</a> and the genealogy respectively. For a strict clock with known rate the second factor disappears and we use that rate directly. If we keep only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> in the state, integrate the joint density over compatible ages and rates. Maximising the likelihood over branch lengths instead would give a different target.</p>
+<p>Suppose we propose to exchange the first four-tip topology for the second with equal forward and reverse probabilities. Suppose also that their likelihoods after integrating out all other parameters are equal. Under the uniform topology law we would accept every time. Under the law obtained by forgetting merger order we would accept half the time. If the state already contains the actual merger ages, we must instead evaluate the joint density and account for how those ages are proposed.</p>
+<p>We have assumed equal proposal probabilities to isolate the effect of the prior. How do we check that assumption when a rearrangement can be made in several ways?</p>
+</section>
 <section id="a-uniform-prior-and-an-asymmetric-topology-proposal" class="level2">
 <h2 class="anchored" data-anchor-id="a-uniform-prior-and-an-asymmetric-topology-proposal">A uniform prior and an asymmetric topology proposal</h2>
 <p>In Metropolis–Hastings, the target weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(T)</annotation></semantics></math> can include both likelihood and prior <span class="citation" data-cites="hastings1970">(<a href="../references.html#ref-hastings1970" role="doc-biblioref">Hastings 1970</a>)</span>. The transition proposal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo>∣</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q(T'\mid T)</annotation></semantics></math> describes how the implementation chooses a candidate. For a proposed transition from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">T'</annotation></semantics></math>, accept with probability <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>∣</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo>∣</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -425,10 +639,11 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>The four rows yield the same change of labelled topology. Adding mutually exclusive routes gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo>∣</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>11</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>5</mn><mn>44</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>∣</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>11</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>17</mn><mn>132</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
-q(T'\mid T)=\frac1{11}\left(\frac12+\frac14+\frac14+\frac14\right)=\frac5{44},
-\qquad
+<p>The four rows yield the same change of labelled topology. Adding mutually exclusive routes gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo>∣</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>11</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>5</mn><mn>44</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>∣</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>11</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>17</mn><mn>132</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{gathered}
+q(T'\mid T)=\frac1{11}\left(\frac12+\frac14+\frac14+\frac14\right)=\frac5{44},\\
 q(T\mid T')=\frac1{11}\left(\frac14+\frac12+\frac16+\frac12\right)=\frac{17}{132}.
+\end{gathered}
 </annotation></semantics></math> The reverse-to-forward ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">17/15</annotation></semantics></math>. There is another correct acceptance rule when the specific route <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is retained together with its unique inverse <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">r'</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_T(r)</annotation></semantics></math> be its chance of selection. Accept with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mrow><mi>T</mi><mi>′</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(1,\pi(T')p_{T'}(r')/[\pi(T)p_T(r)])</annotation></semantics></math>. Multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi(T)p_T(r)</annotation></semantics></math> gives the minimum of the two directional weights. That same minimum appears on reversing the route. Summing over inverse pairs therefore gives detailed balance. For the first row the route probabilities are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>22</mn></mrow><annotation encoding="application/x-tex">1/22</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>44</mn></mrow><annotation encoding="application/x-tex">1/44</annotation></semantics></math>, giving proposal ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. At equal target weights the accepted probability via this route is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>44</mn></mrow><annotation encoding="application/x-tex">1/44</annotation></semantics></math> in both directions. This is the convention of <code>crpx_tree_proposal_random</code>. Applying an additional <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">17/15</annotation></semantics></math> factor would count the asymmetry twice.</p>
 <p>Curupixá’s topology-only proposals require absence of all stored lengths, including a stored zero or stem length. When lengths are parameters, specify how to transfer, propose or integrate them. For a reversible transformation of continuous parameters and auxiliary variables, the acceptance ratio includes the relevant proposal densities and the absolute Jacobian determinant <span class="citation" data-cites="green1995">(<a href="../references.html#ref-green1995" role="doc-biblioref">Green 1995</a>)</span>. A topology-only copy can be used when lengths are genuinely outside the state.</p>
 </section>
@@ -440,11 +655,17 @@ q(T\mid T')=\frac1{11}\left(\frac14+\frac12+\frac16+\frac12\right)=\frac{17}{132
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-gernhard2008" class="csl-entry" role="listitem">
+Gernhard, Tanja. 2008. <span>‘The Conditioned Reconstructed Process’</span>. <em>Journal of Theoretical Biology</em> 253 (4): 769–78. <a href="https://doi.org/10.1016/j.jtbi.2008.04.005">https://doi.org/10.1016/j.jtbi.2008.04.005</a>.
+</div>
 <div id="ref-green1995" class="csl-entry" role="listitem">
 Green, Peter J. 1995. <span>‘Reversible Jump <span>Markov</span> Chain <span>Monte Carlo</span> Computation and <span>Bayesian</span> Model Determination’</span>. <em>Biometrika</em> 82 (4): 711–32. <a href="https://doi.org/10.1093/biomet/82.4.711">https://doi.org/10.1093/biomet/82.4.711</a>.
 </div>
 <div id="ref-hastings1970" class="csl-entry" role="listitem">
 Hastings, W. K. 1970. <span>‘<span>Monte Carlo</span> Sampling Methods Using <span>Markov</span> Chains and Their Applications’</span>. <em>Biometrika</em> 57 (1): 97–109. <a href="https://doi.org/10.1093/biomet/57.1.97">https://doi.org/10.1093/biomet/57.1.97</a>.
+</div>
+<div id="ref-kingman1982" class="csl-entry" role="listitem">
+Kingman, J. F. C. 1982. <span>‘The Coalescent’</span>. <em>Stochastic Processes and Their Applications</em> 13 (3): 235–48. <a href="https://doi.org/10.1016/0304-4149(82)90011-4">https://doi.org/10.1016/0304-4149(82)90011-4</a>.
 </div>
 <div id="ref-liu2000" class="csl-entry" role="listitem">
 Liu, Jun S., Faming Liang, and Wing Hung Wong. 2000. <span>‘The Multiple-Try Method and Local Optimization in <span>Metropolis</span> Sampling’</span>. <em>Journal of the American Statistical Association</em> 95 (449): 121–34. <a href="https://doi.org/10.1080/01621459.2000.10473908">https://doi.org/10.1080/01621459.2000.10473908</a>.
@@ -453,6 +674,38 @@ Liu, Jun S., Faming Liang, and Wing Hung Wong. 2000. <span>‘The Multiple-Try M
 </section>
 
 </main> <!-- /main -->
+<script>
+// Keep native MathML at the reader's font size unless it exceeds the column.
+// Measure at the original size on each width change so a wider view restores it.
+(() => {
+  const main = document.querySelector('main');
+  const equations = Array.from(main.querySelectorAll('math'));
+  if (!equations.length) return;
+
+  function fit() {
+    for (const eq of equations) eq.style.removeProperty('font-size');
+    const sizes = equations.map(eq => {
+      const container = eq.closest('p, li, td, th, blockquote, main');
+      const available = Math.min(main.clientWidth, container.clientWidth) - 4;
+      const width = eq.getBoundingClientRect().width;
+      if (available > 0 && width > available) {
+        return parseFloat(getComputedStyle(eq).fontSize) * available / width;
+      }
+    });
+    sizes.forEach((size, i) => {
+      if (size) equations[i].style.fontSize = size + 'px';
+    });
+  }
+
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    fit();
+  }).observe(main);
+  document.fonts.ready.then(fit);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -856,12 +1109,12 @@ Liu, Jun S., Faming Liang, and Wing Hung Wong. 2000. <span>‘The Multiple-Try M
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/tree-search.html" class="pagination-link" aria-label="Discretisation, interpolation and tree search">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Discretisation, interpolation and tree search</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/neighbours.html" class="pagination-link" aria-label="Nearest neighbours and unusual observations">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
