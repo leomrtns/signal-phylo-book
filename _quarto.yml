@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: _book
+  resources: ["backgrounds/*.webp"]
 
 book:
   title: "Signal and Noise in Phylogenetics"
@@ -53,7 +54,11 @@ number-depth: 1
 filters: [book.lua]
 format:
   html:
-    theme: default
+    theme:
+      light: default
+      dark: [default, dark.scss]
+    respect-user-color-scheme: true
+    lightbox: auto
     grid:
       body-width: 950px
       sidebar-width: 245px

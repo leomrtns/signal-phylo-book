@@ -24,6 +24,16 @@ quarto render
 
 Commit the Markdown, configuration, bibliography and figures to `main`. After checking the complete render, run `quarto publish gh-pages --no-render` from the same checkout to publish those files. GitHub Pages serves the root of `gh-pages`. A push to `main` alone changes the manuscript. The [Pages deployment](https://github.com/leomrtns/signal-phylo-book/actions) starts when the rendered branch changes.
 
+### Reading themes and figures
+
+The web edition follows the device colour scheme on first visit. Select **Dark mode** or **Light mode** beside the download icon in the sidebar to save a choice in this browser. On a phone, open the contents menu first. Select a figure to enlarge it. The PDF, EPUB and browser print layout use the light figures.
+
+The author's eight WebP backgrounds in [backgrounds](backgrounds/) come from the supplied archive `phylobook_background.tgz`. The preface pairs wave trains with the declination header. Chapters and references pair the barometer with the contour header. [book.css](book.css) controls their placement and contrast. [dark.scss](dark.scss) sets Quarto's dark colours.
+
+Give each plot a `#fig-` identifier, caption and alternative text, as in the [preface](index.md). Link the light PNG from `figures/` in the manuscript and save its dark counterpart under the same filename in `figures/dark/`. [book.lua](book.lua) pairs them inside one HTML figure. If the counterpart is missing, the filter warns and leaves the original visible.
+
+Both sets are checked in. Rendering the book needs no Node.js installation. To reproduce the dark plots from the existing light palette, run `node tools/dark-figures.cjs` with `pngjs` 7 available. The [script](tools/dark-figures.cjs) maps ink colours and interpolates antialiased edges at the original resolution. It rewrites every corresponding dark PNG. Check the palette before using it with new plots, especially the labelled cells in `rates.png` and the matrix bounds in `sharing.png`. After rendering, check that each caption has one visible plot and that selecting it enlarges the same version in each mode.
+
 ## Continuing the book
 
 Read [AGENTS.md](AGENTS.md) for the editorial conventions. The [original study notes](https://github.com/leomrtns/signal-phylo-book/blob/00eb6f41c15570a46cc468c257e03b0cbeeb7e08/261226.curupixa-study.md) survive in the history. The current chapters replace that file. The scientific question determines where a method belongs, including methods we have yet to implement.

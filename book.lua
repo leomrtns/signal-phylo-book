@@ -21,3 +21,22 @@ function Code(code)
     return pandoc.RawInline('latex', '\\texttt{' .. name .. '}')
   end
 end
+
+-- Keep the caption, cross-reference and alt text together in both themes.
+function Image(image)
+  if FORMAT ~= 'html' then return end
+  local prefix, name = image.src:match('^([./]*)figures/([^/]+%.png)$')
+  if not name then return end
+  local path = 'figures/dark/' .. name
+  local source = io.open(quarto.project.directory .. '/' .. path, 'rb')
+  if not source then
+    quarto.log.warning('Missing ' .. path .. '. Using the light figure in both modes.')
+    return
+  end
+  source:close()
+  local dark = image:clone()
+  dark.src = prefix .. path
+  dark.classes:insert('dark-content')
+  image.classes:insert('light-content')
+  return { image, dark }
+end

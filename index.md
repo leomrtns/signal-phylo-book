@@ -6,7 +6,7 @@ Our colleague might reasonably answer that they differ at every site. We would p
 
 This is one of the problems we encounter when we try to extract an evolutionary signal from observations. We make choices about what to measure, which observations to retain and how to represent them. By the time we estimate a tree, we may already have made quite strong assumptions about the process we want to study.
 
-![A difference between two pairs of related species, with a smaller difference within each pair.](figures/contrasts.png){fig-alt="Tree with sister pairs A and B, C and D. The four observations are 2, 4, 8 and 10. Pair means are 3 and 9 and the overall mean is 6." fig-cap-location="bottom"}
+![A difference between two pairs of related species, with a smaller difference within each pair.](figures/contrasts.png){#fig-contrasts fig-alt="Tree with sister pairs A and B, C and D. The four observations are 2, 4, 8 and 10. Pair means are 3 and 9 and the overall mean is 6." fig-cap-location="bottom"}
 
 ## Where to start
 
