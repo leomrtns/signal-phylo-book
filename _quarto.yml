@@ -24,6 +24,7 @@ book:
     - part: "Estimating and sampling trees"
       chapters:
         - chapters/tree-distances.md
+        - chapters/rooting.md
         - chapters/branch-lengths.md
         - chapters/tree-search.md
         - chapters/proposals.md
@@ -53,6 +54,11 @@ filters: [book.lua]
 format:
   html:
     theme: default
+    grid:
+      body-width: 950px
+      sidebar-width: 245px
+      margin-width: 210px
+      gutter-width: 1.25rem
     css: book.css
     toc-depth: 3
     html-math-method: mathml
@@ -60,12 +66,14 @@ format:
     documentclass: scrbook
     papersize: a4
     classoption: [openany]
-    geometry: margin=24mm
+    geometry: hmargin=20mm,vmargin=24mm
     pdf-engine: xelatex
     toc-depth: 1
     include-in-header:
       text: |
         \emergencystretch=3em
+        \RedeclareSectionCommand[tocbeforeskip=0.45em,tocindent=1.3em,tocnumwidth=2.1em,tocpagenumberwidth=2em]{chapter}
+        \RedeclareSectionCommand[tocbeforeskip=1.2em,tocnumwidth=2em,tocpagenumberwidth=2em]{part}
   epub:
     toc-depth: 2
     html-math-method: mathml

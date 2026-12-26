@@ -4,6 +4,8 @@ Suppose two evolutionary characters had a great deal of time in which to change 
 
 ## A generative description before the algebra
 
+For instance, under a [relaxed molecular clock](rooting.md) two sites evolving along the same branch experience the same elapsed time and the same lineage rate. We may nevertheless allow one site to evolve twice as fast as the other. Which of these quantities do we draw again when simulating a second site?
+
 Index the biological edges by $e$ and the observed characters by $h$. A length in substitutions per character is an effective duration. It could be a product of elapsed time and a rate. Start with fixed edge means $\mu_e$. The following four choices induce different forms of dependence.
 
 | Quantity drawn once | Effective length $T_{eh}$ | What a fast observation predicts |

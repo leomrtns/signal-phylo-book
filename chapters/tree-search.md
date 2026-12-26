@@ -120,7 +120,7 @@ For example, consider two interchanges on 128 tips. If the four subtrees have si
 The second experiment used JC69, 600 sites, independently drawn log-uniform branch lengths in $[0.002,0.08]$ and random pair mergers until three subtrees remained. There were 30 independent 32-tip trees and ten 128-tip trees. Each row reports mean missing internal splits, mean quartet disagreement and the median of per-alignment median times in milliseconds.
 
 | Search | 32 tips, out of 29 | Quartets | ms | 128 tips, out of 125 | Quartets | ms |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ----- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Neighbour joining | 2.60 | 3.854% | included | 10.3 | 3.661% | included |
 | Continuous | 2.10 | 3.234% | 27.7 | 6.8 | 1.455% | 388 |
 | Four lengths | 2.10 | 3.073% | 26.8 | 6.7 | 1.237% | 372 |

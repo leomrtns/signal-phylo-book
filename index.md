@@ -12,6 +12,8 @@ This is one of the problems we encounter when we try to extract an evolutionary 
 
 The [first chapter](chapters/signals.md) follows four measurements through a change of coordinates. We can use the same four numbers to describe variation at different scales, to estimate a rate of evolution or to decide how much to smooth the observations. The calculations look similar. Their interpretation depends on what we assume about the tree and about measurement error.
 
+To see how much we can learn about the direction of evolution, we can [move the root of a tree](chapters/rooting.md) without changing the likelihood of the sequences. Two positions on that tree lead to a question about [sampling histories](chapters/proposals.md). If we choose pairs of lineages at random, why is one of the resulting trees twice as probable as the other?
+
 For the example of the missing constant sites, see [likelihood and ancestral reconstruction](chapters/likelihood.md). To follow the consequences for computation, compare [averaging over a length](chapters/branch-lengths.md) with [restricting the search to a few lengths](chapters/tree-search.md). In the latter case we can compare how quickly we find a tree and how often we recover its relationships.
 
 Other chapters begin with a table of measurements or a collection of distances. We can ask which observations have [unusual neighbours](chapters/neighbours.md), how well a [classification agrees with the distances](chapters/clustering.md), or which observations we would keep if we could afford to study [only a few](chapters/selection.md). On a phylogeny these questions lead to different ways of [assigning importance to individual taxa](chapters/taxa.md).

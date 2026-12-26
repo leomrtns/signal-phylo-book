@@ -10,6 +10,8 @@ Choose one common taxon order, assign one bit to each taxon and store words of 6
 
 For any fixed $r$, complementing the retained side recovers the other side. Distinct splits thus correspond one-to-one with distinct retained sets. Changing the reference cannot reduce the number of distinct sets obtained in this way. `crpx_tree_space_root_compact` makes copies rooted at the common terminal edge and reports this tie. Inferring an evolutionary root from lengths asks a different question. Midpoint rooting bisects a longest tip-to-tip path. Minimum-variance rooting seeks the point minimising variance in distances to all tips. Minimal ancestor deviation measures discrepancies between the distances of a pair of descendants from their common ancestor. Each reflects an assumption about how rates or sampling times vary.
 
+On a [four-tip tree with unequal terminal lengths](rooting.md) these three criteria can even disagree about which groups diverged first. We can calculate the optimum on every edge and then see what happens when we learn that some of the sequences were collected several years earlier.
+
 Two unrooted splits $A\mid A^c$ and $B\mid B^c$ are compatible precisely when at least one of the four intersections between their sides is empty. With a fixed reference, the oriented sets must be disjoint or one must contain the other. This is why complete lists of splits grouped by their original tree allow reconstruction of binary subdivisions. Pooling lists across trees loses that grouping.
 
 ## Which distance measures the difference of interest?

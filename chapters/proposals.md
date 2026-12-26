@@ -2,6 +2,170 @@
 
 In a search for the highest likelihood we can try two nearest-neighbour interchanges (NNIs) and choose the better tree. What would happen if we used that same rule to sample from a posterior distribution? We would need to know how often the rule selects each tree, including how it could select the tree we have just left.
 
+## What do we mean by a random tree?
+
+Which is more probable, `((A,B),(C,D));` or `(B,(A,(C,D)));`? These are the two rooted topologies we obtained by [moving the root along a single path](rooting.md). Suppressing the root gives the same unrooted split AB against CD in both cases. This time let all the samples be contemporary. We shall initially disregard the lengths and distinguish the four labels. Exchanging the two children at any vertex leaves the tree unchanged.
+
+One way of giving all rooted binary topologies equal probabilities is to insert the labels in a fixed order. With $k$ tips there are $2k-2$ edges and one further place above the root where we can attach the next tip. Choose uniformly among these $2k-1$ places. Deleting the last tip and suppressing its parent recovers the unique previous tree and insertion place. Starting with one tip, the number of possible results is therefore
+$$
+T_n=\prod_{k=1}^{n-1}(2k-1)=(2n-3)!!,\qquad T_1=1.
+$$
+Each has probability $1/T_n$. With four tips we have $1\times 3\times 5=15$ possibilities. Our two trees each have probability $1/15$. The three balanced topologies together have probability $1/5$. Giving the two *shapes* equal probabilities would give them $1/2$.
+
+Now start with the four tips and choose uniformly one of the six pairs to merge. Choose one of the three remaining pairs of lineages and finally merge the last two lineages. This is the order of mergers in the constant population size coalescent [@kingman1982]. We have $6\times 3\times 1=18$ equally probable histories. The first tree arises by merging A and B first or C and D first, provided the other pair merges next. The second tree requires C and D first and A with CD next. Erasing the order of events gives probabilities $2/18$ and $1/18$. The first topology is twice as probable as the second.
+
+A ranked history records the order of the internal nodes, with every descendant merger preceding its ancestral merger as we go back in time. The number of such histories across all labelled topologies is
+$$
+H_n=\prod_{k=2}^n\binom{k}{2}
+=\frac{n!(n-1)!}{2^{n-1}},\qquad H_1=1.
+$$
+To count the histories $h(T)$ of a *given* tree, let the two daughter trees $T_A,T_B$ have $a,b$ tips. Before the final merger we can interleave their $a-1$ and $b-1$ events in any order that preserves each internal ordering. Thus
+$$
+h(T)=\binom{a+b-2}{a-1}h(T_A)h(T_B),
+\qquad h(\text{tip})=1.
+$$
+The topology probability is $h(T)/H_n$. A traversal from the tips calculates the subtree sizes and counts together. For large $n$, store log factorials through $n$ and use differences to obtain log binomial coefficients. This takes linear time and storage, whereas enumerating all histories soon becomes impractical.
+
+## Specifying an outgroup in advance
+
+Suppose we have decided that B must be the sister of the remaining three tips. Under the uniform topology law there are three trees satisfying this constraint. Under uniform histories there are three histories satisfying it. The probabilities of the constraint are $3/15$ and $3/18$. Conditional on the constraint the three allowed trees are equally probable in either case. This agreement need not persist when there are more tips.
+
+Let $S$ specify a particular unordered division of the labels at the root into two non-empty sets of sizes $a,b$, with $a+b=n$. Any subtree can occur on either prescribed set. The corresponding probabilities follow from the two counts,
+$$
+\begin{aligned}
+P_{\mathrm{topology}}(S)&=\frac{T_aT_b}{T_n},\\
+P_{\mathrm{history}}(S)&=\binom{n-2}{a-1}\frac{H_aH_b}{H_n}
+=\frac{2}{(n-1)\binom n a}.
+\end{aligned}
+$$
+There is no additional factor of two for exchanging the children. For the event that the *smaller side has size* $a$, multiply by $\binom n a$ if $a<b$ and by $\binom n a/2$ if $a=b$. In the latter case each choice and its complement describe the same event. With four tips there are four singleton divisions and three balanced divisions. Their probabilities must add to one.
+
+Here is an exact check using Python integers and rational arithmetic. Change $n$ to check the convention for an odd number of tips.
+
+```python
+from fractions import Fraction
+from math import comb, prod
+
+def trees(n):
+    return prod(range(1, 2*n-2, 2))
+
+def histories(n):
+    return prod(comb(k, 2) for k in range(2, n+1))
+
+n = 4
+p = q = 0
+for a in range(1, n//2 + 1):
+    b = n - a
+    count = comb(n, a) // (2 if a == b else 1)
+    u = Fraction(trees(a)*trees(b), trees(n))
+    h = comb(n-2, a-1)*histories(a)*histories(b)
+    v = Fraction(h, histories(n))
+    assert v == Fraction(2, (n-1)*comb(n, a))
+    print(a, count, u, v)
+    p += count*u
+    q += count*v
+assert p == q == 1
+```
+
+For $a=1$ this prints the probabilities $1/5$ and $1/6$ per division. For $a=2$ it gives $1/15$ and $1/9$. If instead we wanted a particular set to be a clade *somewhere* in the tree, other divisions at the root could also contribute. For example, AB is a clade of `(D,(C,(A,B)));`.
+
+For an allowed tree, conditioning subtracts $\log P(S)$ from its log prior. Incompatible trees have probability zero. The normaliser cancels when comparing two allowed trees under the same fixed prior and constraint. It matters when comparing different constraints or prior models. Choosing the division after looking at the data and treating it as known also discards uncertainty in the root.
+
+There is a way to draw from the conditional law without repeatedly rejecting incompatible trees. Under uniform topologies, draw the two subtrees independently. Under uniform histories, suppose that $i,j$ lineages remain on the two sides. We have $i-1$ and $j-1$ within-side mergers left. In a uniform interleaving the probability that the next merger belongs to the first side is
+$$
+\frac{i-1}{i+j-2}.
+$$
+Choose the side with this probability, then choose an unordered pair uniformly within it. At $(1,1)$ perform the final merger. With $(i,j)=(3,2)$ the first side has probability $2/3$. Choosing uniformly from the currently permissible pairs would give $3/(3+1)=3/4$. That rule neglects the effect of the choice on the number of future possibilities.
+
+These are the two constructions in Curupixá's [tree prior calculations](https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/src/tree_prior.c). `crpx_tree_prior_split_log_probability` scores a specified division and `crpx_tree_prior_sample_split` samples conditional on it. A partially resolved constraint tree raises a related question. A rooted vertex with $d$ child subtrees treated as distinct units admits $T_d$ binary resolutions. Independent choices at unresolved vertices multiply the counts. This calculation applies to uncertainty about the branching order. A known simultaneous divergence would require a model that allows it.
+
+## Adding branching times
+
+Under the constant population size coalescent, let $s$ be the mean waiting time for a specified pair when only two lineages remain. For two autosomal copies in the usual diploid approximation $s=2N_e$ generations, where $N_e$ is the effective population size. Assume a single randomly mating population, a neutral locus without recombination and a sample of distinct copies. With $k$ lineages there are $c_k=\binom{k}{2}$ possible pairs, each with hazard $1/s$. The chance of no merger for time $t$ is $\exp(-c_kt/s)$. Differentiating its complement gives the density of the wait. For the density of the wait *and the particular pair that merged* we also multiply by $1/c_k$,
+$$
+\frac{c_k}{s}\exp(-c_kt/s)\frac{1}{c_k}
+=\frac{1}{s}\exp(-c_kt/s).
+$$
+Consequently, for a ranked labelled tree with waits $w_n,\ldots,w_2$ the log density with respect to these waits is
+$$
+-(n-1)\log s-\frac{1}{s}\sum_{k=2}^n c_k w_k.
+$$
+The transformation from waits to ordered merger ages is a cumulative sum with unit Jacobian. For four tips and waits $(0.1,0.2,0.5)$ in units with $s=1$, the merger ages are $(0.1,0.3,0.8)$ and the log density is $-1.7$. Scoring the waits alone adds $\log 18$. Integrating the joint density over all positive waits gives $\prod_k 1/c_k=1/H_n$ for this particular history, recovering the discrete calculation. Once we specify distinct merger ages for all internal nodes, multiplying again by the number of rankings would count orderings contradicted by those ages.
+
+### Entering the genealogy at different dates
+
+Take the sampling ages from the [clock example](rooting.md), now regarding the four tips as copies of a gene from a single population. Going backwards we start with B. C and D enter at year 3, and A at year 4. Will C and D be the first pair to merge? For a whole year they have a chance to do so before A is even present. Conditional on the sampling schedule, the probability is
+$$
+P(\text{CD first})=(1-e^{-3/s})\frac{1}{3}
+                       +e^{-3/s}\frac{1}{6},
+$$
+where $s$ is measured in years. If there is a merger in that year, three pairs compete. If there is none, six pairs compete thereafter. The probability for AB to merge first is only $e^{-3/s}/6$. The uniform law on 18 histories has ceased to apply.
+
+For a numerical example keep the root at age 6 and separate the two other merger ages slightly. Let CD merge at 4.5 and AB at 5.5. We condition on the sampling dates throughout. In an interval of length $w$ with $k$ lineages, reaching the far end without a merger contributes $-c_k w/s$ to the log density. Only an interval ending in a specified merger supplies the additional $-\log s$. A sampling event simply changes the number at risk.
+
+| Years before present | Lineages at risk | Event at older end | $c_k w$ in pair-years |
+| --- | ---: | --- | ---: |
+| 0 to 3 | 1 | Add C and D | 0 |
+| 3 to 4 | 3 | Add A | 3 |
+| 4 to 4.5 | 4 | Merge C and D | 3 |
+| 4.5 to 5.5 | 3 | Merge A and B | 3 |
+| 5.5 to 6 | 2 | Merge AB and CD | 0.5 |
+
+Thus the log density is $-3\log s-9.5/s$. Moving all samples to the present with the same merger ages gives $-3\log s-30.5/s$. We would have included 21 extra pair-years of waiting. The [interval calculation in BEAST 2](https://github.com/CompEvol/beast2/blob/a8e27d1e38a9caa1b4604f3ebc83b90c6baac3b1/src/beast/base/evolution/tree/coalescent/Coalescent.java) also allows the reciprocal population scale to vary, replacing $w/s$ by its integral over the interval. If sampling effort itself depends on the population trajectory, conditioning on dates can discard information about that trajectory.
+
+### Conditioning on a fixed origin
+
+A model of species diversification can give the same distribution of ranked topologies with quite different ages. Consider a pure birth process with rate $\lambda$ per lineage, started with one lineage $O$ time units ago. Condition on exactly $n$ tips alive today, all sampled. Write $0<t_1<\cdots<t_{n-1}<O$ for branching ages. The oldest, $t_{n-1}$, is the crown age. The interval from origin to crown belongs to the initial lineage even if we omit the stem from the returned tree.
+
+Each birth adds a lineage that contributes its age to the total time exposed to birth. The integrated hazard is therefore $\lambda(O+\sum_i t_i)$. The event rates going forwards are $\lambda,2\lambda,\ldots,(n-1)\lambda$. For fixed $n,O$ the age-dependent part is proportional to $\prod_i e^{-\lambda t_i}$. Normalising on the ordered region gives
+$$
+p(\mathbf t\mid n,O,\lambda)
+=(n-1)!\prod_{i=1}^{n-1}
+\frac{\lambda e^{-\lambda t_i}}{1-e^{-\lambda O}}.
+$$
+We could draw $n-1$ independent truncated exponentials and sort them. The factorial accounts for the orders that sorting erases. To score a particular labelled history under uniform pair choices divide this age density by $H_n$. For $n=2$ and $\lambda O=1$, the chance that the crown is younger than half the origin age is $(1-e^{-1/2})/(1-e^{-1})\simeq 0.622$. Fixing the crown age instead would remove precisely the random quantity we just calculated.
+
+There is a useful way to see why the pair choices are uniform in this pure birth example. Given a birth, every extant lineage is equally likely to have given birth. Temporarily distinguish left and right daughters, then assign the $n$ tip labels by a uniform permutation. A particular ranked history with these orientations has probability $1/[(n-1)!\,n!]$, since the choices of lineage have denominators $1,2,\ldots,n-1$. Forgetting the $n-1$ orientations multiplies by $2^{n-1}$, giving $1/H_n$.
+
+With extinction, some births leave only one surviving daughter lineage and disappear from the reconstructed tree [@gernhard2008]. For birth rate $\lambda>0$ and death rate $\mu\geq 0$, Curupixá uses the following function for the same fixed-origin conditioning,
+$$
+F(t)=
+\begin{cases}
+\displaystyle\frac{\lambda(1-e^{-(\lambda-\mu)t})}
+{\lambda-\mu e^{-(\lambda-\mu)t}},&\lambda\ne\mu,\\
+\displaystyle\frac{\lambda t}{1+\lambda t},&\lambda=\mu.
+\end{cases}
+$$
+Use $F(t)/F(O)$ as the distribution function on $[0,O]$ for each age before sorting. In particular, $F(t)$ by itself need not tend to one when deaths outnumber births. Setting $\mu=0$ recovers the truncated exponential calculation. The equal-rate expression follows by writing the denominator as $(\lambda-\mu)+\mu(1-e^{-(\lambda-\mu)t})$ and taking the limit. For nearly equal rates use `expm1` to evaluate the exponential minus one. When $\mu>\lambda$, multiplying numerator and denominator by $e^{-(\mu-\lambda)t}$ avoids a growing exponential.
+
+### Where does the conditioning function come from?
+
+Let $p(t)$ be the probability that a lineage leaves at least one descendant after time $t$. In a short initial interval of duration $dt$ it can die, persist or split. If it splits, the probability of survival through at least one daughter is $1-(1-p)^2$. Keeping terms of first order gives
+$$
+p'(t)=(\lambda-\mu)p(t)-\lambda p(t)^2,\qquad p(0)=1.
+$$
+The equation for $1/p$ is linear. Writing $d=\lambda-\mu$, its solution gives $p(t)=d/(\lambda-\mu e^{-dt})$ for $d\ne 0$ and $p(t)=1/(1+\lambda t)$ for $d=0$.
+
+For a visible bifurcation both daughters must survive. Its probability in the short interval is $\lambda\,dt\,p(t)^2$ to first order. Conditioning on survival of the parent divides by $p(t)$, leaving a rate $b(t)=\lambda p(t)$ per surviving lineage. We can repeat the pure birth argument with this time-dependent rate. If $B(t)=\int_0^t b(s)\,ds$, the integrated hazard in the reconstructed tree is $B(O)+\sum_i B(t_i)$. Each event now supplies a factor $b(t_i)$ apart from the lineage count. Thus the age factor before truncation is $b(t)e^{-B(t)}$, the derivative of $1-e^{-B(t)}$. Substituting the survival probability gives exactly $F(t)$ above. Randomly missing some extant species would already change the boundary condition $p(0)=1$ for leaving a *sampled* descendant.
+
+In these models ages and ranked history are independent conditional on the parameters and sample size. Specifying a root division changes the compatible histories but leaves the distribution of the ordered ages alone. This explains why one can reuse the ages in the conditional sampler. Preferential sampling, clade-specific diversification rates or calibrations on particular clades can break that argument. The dated priors in `crpx_tree_prior_log_density` require contemporary tips and positive durations on a rooted binary tree. The ability to convert [dates to substitution lengths](rooting.md) for samples of different ages does not supply a prior for their sampling process.
+
+## Which probability enters the acceptance ratio?
+
+For a rooted topology $T$, internal ages $\mathbf a$, rates $\mathbf r$ and alignment $Y$, fix the model parameters and the sampling schedule. Let $\ell(T,\mathbf a,\mathbf r)$ denote the resulting substitution lengths. A possible joint target density is
+$$
+\begin{aligned}
+\pi(T,\mathbf a,\mathbf r\mid Y)
+&\propto L(Y\mid T,\ell(T,\mathbf a,\mathbf r))\\
+&\quad{}\times p(\mathbf r\mid T,\mathbf a)\,p(T,\mathbf a).
+\end{aligned}
+$$
+The three factors describe [substitutions](likelihood.md), [clock rates](rooting.md) and the genealogy respectively. For a strict clock with known rate the second factor disappears and we use that rate directly. If we keep only $T$ in the state, integrate the joint density over compatible ages and rates. Maximising the likelihood over branch lengths instead would give a different target.
+
+Suppose we propose to exchange the first four-tip topology for the second with equal forward and reverse probabilities. Suppose also that their likelihoods after integrating out all other parameters are equal. Under the uniform topology law we would accept every time. Under the law obtained by forgetting merger order we would accept half the time. If the state already contains the actual merger ages, we must instead evaluate the joint density and account for how those ages are proposed.
+
+We have assumed equal proposal probabilities to isolate the effect of the prior. How do we check that assumption when a rearrangement can be made in several ways?
+
 ## A uniform prior and an asymmetric topology proposal
 
 In Metropolis–Hastings, the target weight $\pi(T)$ can include both likelihood and prior [@hastings1970]. The transition proposal $q(T'\mid T)$ describes how the implementation chooses a candidate. For a proposed transition from $T$ to $T'$, accept with probability
