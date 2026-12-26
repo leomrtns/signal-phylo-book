@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/index.html</loc>
-    <lastmod>2026-12-26T21:39:05.996Z</lastmod>
+    <lastmod>2026-12-26T22:10:51.246Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/signals.html</loc>
@@ -30,15 +30,23 @@
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/branch-lengths.html</loc>
-    <lastmod>2026-12-26T21:01:04.094Z</lastmod>
+    <lastmod>2026-12-26T22:11:40.936Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/tree-search.html</loc>
     <lastmod>2026-12-26T20:51:56.193Z</lastmod>
   </url>
   <url>
+    <loc>https://leomrtns.github.io/signal-phylo-book/chapters/bayesian.html</loc>
+    <lastmod>2026-12-26T22:14:26.719Z</lastmod>
+  </url>
+  <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/proposals.html</loc>
-    <lastmod>2026-12-26T21:01:04.094Z</lastmod>
+    <lastmod>2026-12-26T22:14:26.719Z</lastmod>
+  </url>
+  <url>
+    <loc>https://leomrtns.github.io/signal-phylo-book/chapters/mosaics.html</loc>
+    <lastmod>2026-12-26T22:14:26.718Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/neighbours.html</loc>
@@ -66,7 +74,7 @@
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/tree-distributions.html</loc>
-    <lastmod>2026-12-26T21:03:25.310Z</lastmod>
+    <lastmod>2026-12-26T22:10:51.247Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/reconciliation.html</loc>
@@ -74,7 +82,7 @@
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/species.html</loc>
-    <lastmod>2026-12-26T20:14:17.392Z</lastmod>
+    <lastmod>2026-12-26T22:14:26.718Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/chapters/computation.html</loc>
@@ -86,10 +94,10 @@
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/signal-and-noise.pdf</loc>
-    <lastmod>2026-12-26T21:43:09.336Z</lastmod>
+    <lastmod>2026-12-26T22:14:57.949Z</lastmod>
   </url>
   <url>
     <loc>https://leomrtns.github.io/signal-phylo-book/signal-and-noise.epub</loc>
-    <lastmod>2026-12-26T21:43:13.556Z</lastmod>
+    <lastmod>2026-12-26T22:15:02.385Z</lastmod>
   </url>
 </urlset>
