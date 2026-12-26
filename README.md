@@ -1,0 +1,48 @@
+# Signal and Noise in Phylogenetics
+
+*Computational statistics, machine learning and signal processing in phylogenomics*
+
+[Read the book](https://leomrtns.github.io/signal-phylo-book/) · [PDF](https://leomrtns.github.io/signal-phylo-book/signal-and-noise.pdf) · [EPUB](https://leomrtns.github.io/signal-phylo-book/signal-and-noise.epub)
+
+How much of the variation in four measurements can we associate with a particular tree? In the [first chapter](chapters/signals.md) we calculate it twice, changing only the positions of two species. We then ask what happens if we use the tree to smooth the observations or to estimate a rate of evolution.
+
+The [preface](index.md) suggests other starting points. The five parts cover signals on trees, estimation and sampling, learning from observations, diversity and uncertainty, and the analysis of gene families and computational costs. [Quarto's chapter list](_quarto.yml) gives the reading order. Each chapter is a Markdown file that can also be opened in Obsidian.
+
+## Reading and publishing
+
+Open this directory as an Obsidian vault and begin at `index.md`. Quarto resolves the citation keys in [references.bib](references.bib) and produces the [bibliography](https://leomrtns.github.io/signal-phylo-book/references.html). The web and EPUB editions use MathML.
+
+Install [Quarto](https://quarto.org/docs/get-started/) to render the book. The first edition was built with Quarto 1.8.27 and XeLaTeX. If you need a TeX distribution for the PDF, run `quarto install tinytex` once. From the repository root, use the command for the edition you are working on.
+
+```sh
+# Preview the website locally while editing.
+quarto preview --to html
+
+# Build the website and both downloads in _book/.
+quarto render
+```
+
+Commit the Markdown, configuration, bibliography and figures to `main`. After checking the complete render, run `quarto publish gh-pages --no-render` from the same checkout to publish those files. GitHub Pages serves the root of `gh-pages`. A push to `main` alone changes the manuscript. The [Pages deployment](https://github.com/leomrtns/signal-phylo-book/actions) starts when the rendered branch changes.
+
+## Continuing the book
+
+Read [AGENTS.md](AGENTS.md) for the editorial conventions. The [original study notes](https://github.com/leomrtns/signal-phylo-book/blob/00eb6f41c15570a46cc468c257e03b0cbeeb7e08/261226.curupixa-study.md) survive in the history. The current chapters replace that file. The scientific question determines where a method belongs, including methods we have yet to implement.
+
+The following revisions give starting points for comparing the book with the author's software. The first two contain the main examples of the first edition. For the other projects the links identify material to investigate. They do not imply chapter coverage.
+
+| Source and starting revision | What to examine next |
+| --- | --- |
+| [Curupixá](https://github.com/leomrtns/curupixa/tree/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd) | Compare the public interfaces, method descriptions and measurements in `benchmarks/`. Check which assumptions change when a method is applied to a new state space or distance. |
+| [Curupixá applications](https://github.com/leomrtns/curupixa-apps/tree/b2ff49b367e867a34ed3e04bc82a05bb6c6dc543/apps/discrete-branches) | Extend [tree search](chapters/tree-search.md) with topology recovery at a fixed time budget. Record the starting tree, simulated truth where available and cost of rescoring. |
+| [Obuina](https://github.com/leomrtns/obuina/tree/5c671aa35950836d9c5eb7f1a9d66bba240f17ff) | Compare [ancestral reconstruction](chapters/likelihood.md) and [comparative methods](chapters/traits.md) for ordered and continuous traits. Separate the association score from the null distribution used to assess it. |
+| [Itauba](https://github.com/leomrtns/itauba/tree/ab1ea6635dbeb2af6b8570a816a7e100060a032a) | Take the [simplex example](chapters/selection.md) through spectral unmixing. What changes when we remove a baseline or project the spectra before estimating the pure components? |
+| [phyloSMC](https://github.com/leomrtns/phyloSMC/tree/d0db0a180f6df68d9b7853fa29ce20a2289cb0cc) | Follow [tree proposals](chapters/proposals.md) with sequential Monte Carlo. Compare annealing the likelihood with introducing one taxon at a time. Derive the incremental weights and examine loss of diversity after resampling. |
+
+For example, to inspect changes to Curupixá without writing to that repository, fetch the public sources into a separate checkout.
+
+```sh
+git clone https://github.com/leomrtns/curupixa.git ../curupixa
+git -C ../curupixa log --oneline db1f98e..origin/main -- docs include src benchmarks tests
+```
+
+Check the default branch and use the corresponding revision for each project. Read the implementation, tests and cited work behind a change before revising the exposition. Keep links to historical experiments pinned. Advance a review point here only after recording what has been covered and what remains open. The first bibliography was assembled from the study notes and bibliographic records. A full check of each attribution against the primary text remains an editorial task.

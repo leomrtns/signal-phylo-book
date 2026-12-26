@@ -1,0 +1,71 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Signal and Noise in Phylogenetics"
+  subtitle: "Computational statistics, machine learning and signal processing in phylogenomics"
+  author: "Leonardo de Oliveira Martins"
+  site-url: https://leomrtns.github.io/signal-phylo-book/
+  repo-url: https://github.com/leomrtns/signal-phylo-book
+  repo-actions: [source, issue]
+  output-file: signal-and-noise
+  downloads: [pdf, epub]
+  sidebar:
+    collapse-level: 1
+  chapters:
+    - index.md
+    - part: "Signals on trees"
+      chapters:
+        - chapters/signals.md
+        - chapters/characters.md
+        - chapters/likelihood.md
+        - chapters/traits.md
+    - part: "Estimating and sampling trees"
+      chapters:
+        - chapters/tree-distances.md
+        - chapters/branch-lengths.md
+        - chapters/tree-search.md
+        - chapters/proposals.md
+    - part: "Learning from observations"
+      chapters:
+        - chapters/neighbours.md
+        - chapters/outliers.md
+        - chapters/distribution-shift.md
+        - chapters/clustering.md
+    - part: "Diversity and uncertainty"
+      chapters:
+        - chapters/selection.md
+        - chapters/taxa.md
+        - chapters/tree-distributions.md
+    - part: "Gene families and computation"
+      chapters:
+        - chapters/reconciliation.md
+        - chapters/species.md
+        - chapters/computation.md
+    - references.md
+
+lang: en-GB
+bibliography: references.bib
+link-citations: true
+number-depth: 1
+filters: [book.lua]
+format:
+  html:
+    theme: default
+    css: book.css
+    toc-depth: 3
+    html-math-method: mathml
+  pdf:
+    documentclass: scrbook
+    papersize: a4
+    classoption: [openany]
+    geometry: margin=24mm
+    pdf-engine: xelatex
+    toc-depth: 1
+    include-in-header:
+      text: |
+        \emergencystretch=3em
+  epub:
+    toc-depth: 2
+    html-math-method: mathml
