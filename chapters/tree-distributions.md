@@ -14,6 +14,8 @@ Two compact groups of very similar topologies can have the same entropy as an eq
 
 A rooted clade is a set of descendants. An unrooted split is an unordered division of the entire tip set. The [distinction between the two](tree-distances.md) determines which features enter the calculation. We use Robinson–Foulds (RF) distance to count features present in exactly one of two trees.
 
+For [Markov chain samples](bayesian.md), include the iterations in which a proposed tree was rejected. For [reweighted gene trees](species.md) distinguish a topology's multiplicity from its importance weight per observation. Both enter its mass, but they play different roles in estimating the precision of a summary.
+
 ## Point estimates as decisions
 
 Let $F(T)$ be the features of topology $T$ and $f_s=\Pr(s\in F(T))$. A feature means a non-trivial clade for rooted trees or a split for unrooted trees. For candidate $U$, expand its RF loss against a draw $T$,

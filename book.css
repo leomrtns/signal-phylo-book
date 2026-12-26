@@ -95,6 +95,27 @@ main { min-width: 0; }
 main a { color: var(--link); text-underline-offset: 0.18em; }
 main a:hover { color: var(--accent); }
 main code:not(pre code) { color: var(--code); white-space: normal; overflow-wrap: anywhere; }
+/* Plain text diagrams do not receive Quarto's syntax-highlighting colours. */
+main pre:not(.sourceCode) {
+  color: var(--ink);
+  background: var(--bs-body-bg);
+  border: 1px solid var(--rule);
+  padding: .75rem;
+}
+main pre:not(.sourceCode) code { color: inherit; }
+main .tree-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+main .tree-pair pre {
+  display: grid;
+  justify-content: safe center;
+  line-height: 1.35;
+  margin: 0;
+}
 main table { font-size: .9em; }
 main figcaption, main .quarto-float-caption { color: var(--muted); }
 main a.lightbox { cursor: zoom-in; }
@@ -164,6 +185,7 @@ main math[display="block"] {
   .page-navigation .nav-page { min-width: 0; overflow-wrap: anywhere; }
 }
 @media print {
+  main pre:not(.sourceCode) { color: #111; background: white; }
   body::before, main a.lightbox:has(.dark-content) { display: none !important; }
   body.quarto-dark main a.lightbox:has(.light-content),
   body.quarto-dark main a.lightbox .light-content { display: inline !important; }

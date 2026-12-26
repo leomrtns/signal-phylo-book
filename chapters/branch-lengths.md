@@ -2,6 +2,8 @@
 
 Suppose two evolutionary characters had a great deal of time in which to change along a particular branch. Does learning that the first character changed make it more likely that the second one changed? The answer turns on what the length represents. The distinction survives even if we use the same gamma density, the same tree and the same mean number of substitutions in both calculations.
 
+The distinction matters when we [predict a second observation on a quartet](bayesian.md) and when we allow different genealogies along an alignment. In the second case a neighbouring site can share a topology and a mean length while having its own realised lengths.
+
 ## A generative description before the algebra
 
 For instance, under a [relaxed molecular clock](rooting.md) two sites evolving along the same branch experience the same elapsed time and the same lineage rate. We may nevertheless allow one site to evolve twice as fast as the other. Which of these quantities do we draw again when simulating a second site?
@@ -47,7 +49,7 @@ The difference $1/48$ is the variance of $p(T)$. For a match and a mismatch the 
 
 ## Exponential and gamma integration
 
-For example, in a model of recombination, de Oliveira Martins and colleagues integrated independent exponential lengths for each branch and alignment position conditional on a common mean within a segment [@martins2008]. Use a row generator $Q$, satisfying $Q\mathbf1=0$. For positive mean $\mu$, exponential averaging gives
+For example, in a [model of recombination](mosaics.md), de Oliveira Martins and colleagues integrated independent exponential lengths for each branch and alignment position conditional on a common mean within a segment [@martins2008]. Use a row generator $Q$, satisfying $Q\mathbf1=0$. For positive mean $\mu$, exponential averaging gives
 $$
 \int_0^\infty \mu^{-1}e^{-t/\mu}\exp(tQ)\,dt=(I-\mu Q)^{-1}.
 $$

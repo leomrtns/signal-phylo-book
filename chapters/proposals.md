@@ -1,6 +1,6 @@
 # Proposing and accepting tree rearrangements
 
-In a search for the highest likelihood we can try two nearest-neighbour interchanges (NNIs) and choose the better tree. What would happen if we used that same rule to sample from a posterior distribution? We would need to know how often the rule selects each tree, including how it could select the tree we have just left.
+In a search for the highest likelihood we can try two nearest-neighbour interchanges (NNIs) and choose the better tree. What would happen if we used that same rule to sample from a [posterior distribution](bayesian.md)? We would need to know how often the rule selects each tree, including how it could select the tree we have just left.
 
 ## What do we mean by a random tree?
 
@@ -183,15 +183,29 @@ Consider a different procedure used by Curupixá’s topology proposal API. Draw
 
 Take the seven-tip unrooted tree `(a,(b,c),(d,(e,(f,g))));`. Label the four groups meeting around the central edge as follows.
 
+::: {.tree-pair}
 ```text
-        Original AB | CD                    Proposed AC | BD
+     Original AB | CD
 
-  A=(b,c)       C=(e,(f,g))          A=(b,c)          B=a
-         \     /                            \        /
-          o---o                              o------o
-         /     \                            /        \
-      B=a       D=d             C=(e,(f,g))          D=d
+A=(b,c)       C=(e,(f,g))
+       \     /
+        o---o
+       /     \
+    B=a       D=d
 ```
+
+```text
+     Proposed AC | BD
+
+   A=(b,c)          B=a
+          \        /
+           o------o
+          /        \
+C=(e,(f,g))         D=d
+```
+:::
+
+The central edge initially separates A and B from C and D. Exchanging B and C leaves the relationships within each group unchanged and puts A and C on the same side.
 
 There are seven terminal and four internal edges. All eleven can be chosen first. To count targets for a cut, inspect the adjacent edges at both ends. Every adjacent edge leading to an internal vertex supplies two further edges and therefore two targets. An adjacent edge ending at a leaf supplies none. Starting with A, the edges towards `b`, `c` and `a` all end at tips. Only the central edge contributes targets, C and D. After the exchange, C is adjacent to A and leads to an internal node, making two additional targets.
 
@@ -220,3 +234,65 @@ A proposal has three kinds of state. The tree has connectivity, labels and lengt
 In Curupixá, open an exclusive edit with rollback enabled on one tree. The first modification of a node records its original fields. One `crpx_tree_edit` can accept or undo several changes together. A `crpx_likelihood_session` manages the accepted calculation and one pending trial separately. Use its edit-aware operations when one decision should commit or roll back both. A partial conditional on a subtree remains reusable as long as all information below that subtree and the relevant model remain unchanged. A length update affects the factor on that edge and its propagation towards the root. An interchange can change several paths. Directional caches need invalidation on the appropriate side of each change.
 
 One edit has a single starting point. There is no copy of an active edit or stack of intermediate savepoints. For multiple candidates one can retain independent trees and worker-owned likelihood state, or replay recorded moves from the accepted state. Replay is cheaper in storage and requires enough information to reproduce every candidate and its reverse probability. In multiple-try Metropolis the choice of candidates, weights, reference set for the reverse move and acceptance formula must be designed together [@liu2000]. Retaining the intermediate trial with highest likelihood defines an optimisation heuristic. It does not sample the target in general.
+
+## Choosing among several trial trees
+
+Suppose we have already paid for several likelihood calculations. Can we favour a promising candidate without losing the [posterior probabilities](bayesian.md)? In generalised multiple-try Metropolis (GMTM) we can even use a cheaper statistic to choose which tree deserves a full calculation [@pandolfi2010]. The following derivation is for independent draws from one proposal kernel, with a fixed number $k$ of trials.
+
+From $x$, draw an ordered list $Y=(y_1,\ldots,y_k)$ from $q(\cdot\mid x)$ with replacement. Choose index $j$ with probability
+$$
+s_f=\frac{w(y_j;x)}{\sum_i w(y_i;x)}.
+$$
+The weights are finite and strictly positive on the proposal support. Put $y=y_j$. Form a reference list $X$ with $x_j=x$ and draw its other $k-1$ entries independently from $q(\cdot\mid y)$. The probability of selecting the old state in that particular slot on reversal is
+$$
+s_r=\frac{w(x;y)}{\sum_i w(x_i;y)}.
+$$
+Even identical trees in different slots represent different choices. The reference list contains the old state by construction. Replacing it by $k$ fresh draws loses the pairing.
+
+To see the correction, write the probability of generating everything except the acceptance decision, conditional on $x$. It is
+$$
+q(y\mid x)s_f\prod_{i\ne j}q(y_i\mid x)q(x_i\mid y).
+$$
+In the reverse experiment the two lists exchange roles. The product is unchanged. Applying detailed balance to these paired experiments gives the ratio
+$$
+R=\frac{\pi(y)q(x\mid y)}{\pi(x)q(y\mid x)}\frac{s_r}{s_f}.
+$$
+Accept with probability $\min(1,R)$, then discard both lists. Summing over the lists and the selected slot preserves balance. At $k=1$ both selection probabilities equal one. With larger $k$ we can rank trials by an approximate parsimony score transformed to a positive weight, provided we use the actual selection probabilities and evaluate the intended target ratio for the selected pair.
+
+For symmetric $q$ and weights proportional to the target, $R$ reduces to the sum of the forward weights divided by the sum of the reference weights. Take the quartet with target weights $(401,81,81)$ and propose either alternative with probability $1/2$. From tree 1 we draw $(2,3)$, select the first slot and generate reference list $(1,3)$. Then $s_f=1/2$, $s_r=401/482$, and
+$$
+R=\frac{81}{401}\frac{401/482}{1/2}=\frac{162}{482}.
+$$
+Here we can enumerate the entire update. There are four forward lists per starting tree, two choices of slot and two possibilities for the extra reference tree. The factor $1/8$ below accounts for the three independent fair draws. The slot itself is selected with probability `sf`.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+
+w = [401, 81, 81]
+states = range(3)
+other = lambda x: [i for i in states if i != x]
+P = [[F(x == y) for y in states] for x in states]
+for x in states:
+    for pair in product(other(x), repeat=2):
+        for y in pair:
+            sf = F(w[y], sum(w[i] for i in pair))
+            for z in other(y):
+                sr = F(w[x], w[x] + w[z])
+                R = F(w[y], w[x]) * sr / sf
+                flow = sf * min(1, R) / 8
+                P[x][y] += flow
+                P[x][x] -= flow
+
+for x in states:
+    assert sum(P[x]) == 1 and min(P[x]) >= 0
+    for y in states:
+        assert w[x]*P[x][y] == w[y]*P[y][x]
+print(P[0])
+```
+
+The probability of leaving tree 1 rises from $81/401$ to $26001/96641$. From either other tree the probability of entering it rises from $1/2$ to $321/482$. Subtracting both probabilities from one gives the new lag-one correlation of the split indicator, about 0.065. The [variance calculation](bayesian.md) gives about 1.14 iterations per effectively independent observation, compared with 1.85 for a single try. If each trial costs the same and we do them in sequence, we have spent $3\times1.14$ trial evaluations per effective observation. On this criterion the single try wins.
+
+In general $2k-1$ fresh candidates are needed. We can evaluate those in each list concurrently, but the second list depends on which member of the first was chosen. For log weights $a_i$, compute the log sum as $m+\log\sum_i\exp(a_i-m)$ with $m=\max_i a_i$.
+
+In [species tree inference](species.md) several inexpensive distance calculations can precede a much more expensive simulation for the selected species tree. In [recombination analysis](mosaics.md) we can instead spend the additional work on successive changes to a single trial tree. The reverse experiment then has to retrace a path.

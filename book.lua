@@ -40,3 +40,18 @@ function Image(image)
   image.classes:insert('light-content')
   return { image, dark }
 end
+
+-- Keep the two plain-text trees on the same PDF page. In the EPUB they
+-- follow one another at full width. The web layout responds to the viewport.
+function Div(div)
+  if FORMAT ~= 'latex' or not div.classes:includes('tree-pair') then return end
+  local half = [=[\begin{minipage}[t]{.48\linewidth}]=]
+  local finish = [=[\end{minipage}]=]
+  return {
+    pandoc.RawBlock('latex', '\\noindent' .. half),
+    div.content[1],
+    pandoc.RawBlock('latex', finish .. '\\hfill' .. half),
+    div.content[2],
+    pandoc.RawBlock('latex', finish)
+  }
+end

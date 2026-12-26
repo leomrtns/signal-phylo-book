@@ -28,7 +28,9 @@ book:
         - chapters/rooting.md
         - chapters/branch-lengths.md
         - chapters/tree-search.md
+        - chapters/bayesian.md
         - chapters/proposals.md
+        - chapters/mosaics.md
     - part: "Learning from observations"
       chapters:
         - chapters/neighbours.md
