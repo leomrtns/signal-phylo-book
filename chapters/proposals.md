@@ -21,8 +21,10 @@ H_n=\prod_{k=2}^n\binom{k}{2}
 $$
 To count the histories $h(T)$ of a *given* tree, let the two daughter trees $T_A,T_B$ have $a,b$ tips. Before the final merger we can interleave their $a-1$ and $b-1$ events in any order that preserves each internal ordering. Thus
 $$
-h(T)=\binom{a+b-2}{a-1}h(T_A)h(T_B),
-\qquad h(\text{tip})=1.
+\begin{gathered}
+h(T)=\binom{a+b-2}{a-1}h(T_A)h(T_B),\\
+h(\text{tip})=1.
+\end{gathered}
 $$
 The topology probability is $h(T)/H_n$. A traversal from the tips calculates the subtree sizes and counts together. For large $n$, store log factorials through $n$ and use differences to obtain log binomial coefficients. This takes linear time and storage, whereas enumerating all histories soon becomes impractical.
 
@@ -142,7 +144,10 @@ Use $F(t)/F(O)$ as the distribution function on $[0,O]$ for each age before sort
 
 Let $p(t)$ be the probability that a lineage leaves at least one descendant after time $t$. In a short initial interval of duration $dt$ it can die, persist or split. If it splits, the probability of survival through at least one daughter is $1-(1-p)^2$. Keeping terms of first order gives
 $$
-p'(t)=(\lambda-\mu)p(t)-\lambda p(t)^2,\qquad p(0)=1.
+\begin{gathered}
+p'(t)=(\lambda-\mu)p(t)-\lambda p(t)^2,\\
+p(0)=1.
+\end{gathered}
 $$
 The equation for $1/p$ is linear. Writing $d=\lambda-\mu$, its solution gives $p(t)=d/(\lambda-\mu e^{-dt})$ for $d\ne 0$ and $p(t)=1/(1+\lambda t)$ for $d=0$.
 
@@ -199,9 +204,10 @@ There are seven terminal and four internal edges. All eleven can be chosen first
 
 The four rows yield the same change of labelled topology. Adding mutually exclusive routes gives
 $$
-q(T'\mid T)=\frac1{11}\left(\frac12+\frac14+\frac14+\frac14\right)=\frac5{44},
-\qquad
+\begin{gathered}
+q(T'\mid T)=\frac1{11}\left(\frac12+\frac14+\frac14+\frac14\right)=\frac5{44},\\
 q(T\mid T')=\frac1{11}\left(\frac14+\frac12+\frac16+\frac12\right)=\frac{17}{132}.
+\end{gathered}
 $$
 The reverse-to-forward ratio is $17/15$. There is another correct acceptance rule when the specific route $r$ is retained together with its unique inverse $r'$. Let $p_T(r)$ be its chance of selection. Accept with $\min(1,\pi(T')p_{T'}(r')/[\pi(T)p_T(r)])$. Multiplying by $\pi(T)p_T(r)$ gives the minimum of the two directional weights. That same minimum appears on reversing the route. Summing over inverse pairs therefore gives detailed balance. For the first row the route probabilities are $1/22$ and $1/44$, giving proposal ratio $1/2$. At equal target weights the accepted probability via this route is $1/44$ in both directions. This is the convention of `crpx_tree_proposal_random`. Applying an additional $17/15$ factor would count the asymmetry twice.
 

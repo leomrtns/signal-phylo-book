@@ -39,8 +39,10 @@ g_k(i,j)=\frac{d_{ik}+d_{jk}-d_{ij}}{2}.
 $$
 Compute the squared Euclidean difference of these coordinates for each reference and average over all references before taking the square root. Direct enumeration appears cubic. Let $\Delta_{ij}$ be the difference in pair distances, $Q=\sum_{i<j}\Delta_{ij}^2$ and $R_i=\sum_{j\ne i}\Delta_{ij}$. For a triple with pair differences $a,b,c$, summing the three changes in squared-coordinate form gives
 $$
-\frac{(a+b-c)^2+(b+c-a)^2+(c+a-b)^2}{4}
+\begin{gathered}
+\frac{(a+b-c)^2+(b+c-a)^2+(c+a-b)^2}{4}\\
 =\frac{3(a^2+b^2+c^2)-2(ab+ac+bc)}4 .
+\end{gathered}
 $$
 Each squared pair occurs $n-2$ times. Every cross product joins two pairs at a tip. Expanding $\sum_i R_i^2$ counts each square twice and each such cross product twice. Hence
 $$

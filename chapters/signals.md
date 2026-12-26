@@ -11,8 +11,10 @@ The mean is 6. Subtract it and we have $(-4,-2,2,4)$. The sum of squared deviati
 We have just carried out a one-way analysis of variance. It is also useful to write it as a change of basis. In the order A, B, C, D, consider the four vectors
 $$
 \begin{aligned}
-u_0&=(1,1,1,1)/2, & u_1&=(-1,-1,1,1)/2,\\
-u_2&=(-1,1,0,0)/\sqrt2, & u_3&=(0,0,-1,1)/\sqrt2.
+u_0&=(1,1,1,1)/2,\\
+u_1&=(-1,-1,1,1)/2,\\
+u_2&=(-1,1,0,0)/\sqrt2,\\
+u_3&=(0,0,-1,1)/\sqrt2.
 \end{aligned}
 $$
 They are mutually orthogonal and have unit length. Taking scalar products with the observation vector $x$ gives $12,6,\sqrt2,\sqrt2$. We can reconstruct each measurement by multiplying each vector by its coefficient and adding the four results. The first coefficient is twice the mean, a consequence of using a unit vector. The square of the second coefficient gives the 36 units between pairs. The last two contribute two units each.

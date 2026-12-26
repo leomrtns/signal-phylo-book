@@ -1,0 +1,32 @@
+<script>
+// Keep native MathML at the reader's font size unless it exceeds the column.
+// Measure at the original size on each width change so a wider view restores it.
+(() => {
+  const main = document.querySelector('main');
+  const equations = Array.from(main.querySelectorAll('math'));
+  if (!equations.length) return;
+
+  function fit() {
+    for (const eq of equations) eq.style.removeProperty('font-size');
+    const sizes = equations.map(eq => {
+      const container = eq.closest('p, li, td, th, blockquote, main');
+      const available = Math.min(main.clientWidth, container.clientWidth) - 4;
+      const width = eq.getBoundingClientRect().width;
+      if (available > 0 && width > available) {
+        return parseFloat(getComputedStyle(eq).fontSize) * available / width;
+      }
+    });
+    sizes.forEach((size, i) => {
+      if (size) equations[i].style.fontSize = size + 'px';
+    });
+  }
+
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    fit();
+  }).observe(main);
+  document.fonts.ready.then(fit);
+})();
+</script>

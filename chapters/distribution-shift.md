@@ -16,14 +16,20 @@ If the same calibration observations were used to choose the most favourable nei
 
 For empirical distribution functions $F,G$ on a line, compare the Kolmogorov–Smirnov statistic $D_\mathrm{KS}$, the first Wasserstein distance $W_1$ and the energy statistic $\mathcal E$.
 $$
-D_\mathrm{KS}=\sup_t|F(t)-G(t)|,\quad W_1=\int|F-G|\,dt,\quad
+\begin{gathered}
+D_\mathrm{KS}=\sup_t|F(t)-G(t)|,\\
+W_1=\int|F-G|\,dt,\\
 \mathcal E=2\int(F-G)^2\,dt.
+\end{gathered}
 $$
 The first measures the largest cumulative proportion difference. The second measures the transport cost in original units. The third emphasises intervals with larger discrepancies. Sort and merge all distinct values. At each step integrate the old gap across the preceding interval, then advance both empirical functions across all ties before measuring a new maximum. For samples $(0,2)$ and $(1,2,3)$ the three successive unit intervals have absolute gaps $1/2,1/6,1/3$. The three answers are $1/2,1,7/9$.
 
 The energy statistic extends to objects with a suitable dissimilarity $d$. Take independent observations $X$ and $Y$ from distributions $P$ and $Q$, respectively [@Szekely2013].
 $$
-\mathcal E(P,Q)=2E\,d(X,Y)-E\,d(X,X')-E\,d(Y,Y').
+\begin{gathered}
+\mathcal E(P,Q)=2E\,d(X,Y)\\
+{}-E\,d(X,X')-E\,d(Y,Y').
+\end{gathered}
 $$
 Primes denote independent replicates. On the line, expand $|x-y|$ as the integral of the squared difference of the indicators $\mathbf1\{x\le t\}$ and $\mathbf1\{y\le t\}$. Independence cancels the within-sample terms and gives the integrated formula above. A distance of negative type yields non-negativity. Strong negative type is needed for separation of all distributions under suitable moment conditions. Squared Euclidean distance gives only $2\|\mu_X-\mu_Y\|^2$, so equal means can conceal a severe change. For distributions over phylogenies, verify properties of the chosen metric before relying on a zero discrepancy to establish equality.
 
@@ -37,8 +43,10 @@ A classifier two-sample procedure labels observations by source and evaluates pr
 
 A one-class support vector machine embeds observations as $\phi(x)$ and chooses a separating direction $w$, offset $\rho$ and non-negative slacks $\xi_i$. For $0<\nu\le1$ minimise the following objective [@Scholkopf2001].
 $$
-\tfrac12\|w\|^2-\rho+\frac{1}{\nu n}\sum_i\xi_i
-\quad\text{subject to}\quad w^T\phi(x_i)\ge\rho-\xi_i.
+\begin{gathered}
+\tfrac12\|w\|^2-\rho+\frac{1}{\nu n}\sum_i\xi_i\\
+\text{subject to}\quad w^T\phi(x_i)\ge\rho-\xi_i.
+\end{gathered}
 $$
 The score $\rho-w^T\phi(x)$ increases on the unfamiliar side of the boundary. The parameter $\nu$ constrains a training trade-off between exceptions and support vectors. It is not a future false alarm probability. Support vector data description instead encloses most training points in a small feature-space ball [@Tax2004]. For constant kernel diagonal, expanding squared distances explains their close relation. These methods need an optimiser and kernel choices beyond the present scoring routines.
 

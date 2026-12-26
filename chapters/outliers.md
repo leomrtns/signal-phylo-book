@@ -24,8 +24,10 @@ Consider $(1,2,2,2,8)$. Here $D=0$. Adding an arbitrary epsilon creates a score 
 
 For scales that use pair differences, set $h=\lfloor n/2\rfloor+1$. Rousseeuw and Croux defined two scales from pairwise differences [@Rousseeuw1993]. The constants below give consistency for the standard deviation under normal sampling.
 $$
-Q_n=2.21914\{|x_i-x_j|:i<j\}_{(\binom h2)},\qquad
+\begin{gathered}
+Q_n=2.21914\{|x_i-x_j|:i<j\}_{(\binom h2)},\\
 S_n=1.1926\,\operatorname{lowmed}_i\,\operatorname{highmed}_j|x_i-x_j|.
+\end{gathered}
 $$
 Ranks in parentheses start at one. The inner median for $S_n$ includes self. The lower and upper medians take the left and right central order statistics for even counts. $Q_n$ uses a low quantile of all pairwise distances. $S_n$ compares typical neighbourhood radii. Both avoid specifying a central location, retain high breakdown and can also vanish under many ties. Finite-sample consistency factors are a separate choice. The present Core functions use asymptotic factors only.
 
@@ -49,7 +51,10 @@ The Lightweight On-line Detector of Anomalies (LODA) estimates one histogram per
 
 The squared Mahalanobis distance $D^2=(x-\mu)^TC^{-1}(x-\mu)$ compares a query with an ellipsoid of typical variation. Compute it using $C=LL^T$ and $Lz=x-\mu$, so $D^2=z^Tz$. The log density under a $p$-variate normal law is
 $$
-\log f(x)=-\tfrac12[p\log(2\pi)+2\sum_i\log L_{ii}+D^2].
+\begin{gathered}
+\log f(x)=-\tfrac12[p\log(2\pi)+\log|C|+D^2],\\
+\log|C|=2\sum_i\log L_{ii}.
+\end{gathered}
 $$
 A single factorisation can serve many queries. In the eigenbasis, a displacement of length $d$ on axis $j$ costs $d^2/\lambda_j$. Tiny estimated variances can dominate. When $p\ge n$, ordinary centred sample covariance has rank at most $n-1$. One regularisation is $C_s=(1-s)C+s\operatorname{diag}(C)+\rho I$. Shrinkage reduces correlations, while $\rho$ places a floor on variances. A positive ridge has units. Standardise disparate features first or choose a scientifically defensible diagonal target. Ledoit–Wolf shrinkage estimates an intensity for a target proportional to the identity matrix [@Ledoit2004]. Curupixá currently leaves both controls with the caller.
 

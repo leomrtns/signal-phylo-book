@@ -6,11 +6,11 @@ Suppose we infer the unrooted tree `(A:1,B:5,(C:2,D:2):2);`. One unit is one exp
 
 Put the root somewhere on the edge of length $\ell$ between two vertices. Let $x$ be its distance from the first. Assume a common continuous-time substitution process with transition matrix $P(t)$, reversible with stationary frequencies $\pi$. Draw the root state from $\pi$. The probability of states $i,j$ at the two vertices is
 $$
-\begin{aligned}
-\sum_k \pi_k P_{ki}(x)P_{kj}(\ell-x)
-&=\pi_i\sum_k P_{ik}(x)P_{kj}(\ell-x)\\
-&=\pi_i P_{ij}(\ell).
-\end{aligned}
+\begin{gathered}
+\sum_k \pi_k P_{ki}(x)P_{kj}(\ell-x)\\
+=\pi_i\sum_k P_{ik}(x)P_{kj}(\ell-x)\\
+=\pi_i P_{ij}(\ell).
+\end{gathered}
 $$
 The first equality uses detailed balance, $\pi_k P_{ki}(x)=\pi_i P_{ik}(x)$. The second sums over an intermediate state using $P(x)P(\ell-x)=P(\ell)$. Multiply by the two [conditional likelihoods](likelihood.md) on either side and sum over $i,j$. The site likelihood still contains no $x$. We can move to either endpoint and repeat the argument on the next edge [@felsenstein1981].
 
@@ -26,9 +26,11 @@ This is midpoint rooting. In general, project a third tip onto a diameter path b
 
 We could give A more influence by minimising the population variance of the $n$ distances [@mai2017]. Expanding the squares gives a useful alternative expression,
 $$
-V(r)=\frac{1}{n}\sum_i(h_i-\bar h)^2
-=\frac{1}{n^2}\sum_{i<j}(h_i-h_j)^2,
-\qquad \bar h=\frac{1}{n}\sum_i h_i.
+\begin{gathered}
+V(r)=\frac{1}{n}\sum_i(h_i-\bar h)^2\\
+=\frac{1}{n^2}\sum_{i<j}(h_i-h_j)^2,\\
+\bar h=\frac{1}{n}\sum_i h_i.
+\end{gathered}
 $$
 Each $h_i^2$ occurs $n-1$ times in the pair sum. The cross products supply the rest of $n\sum_i h_i^2-(\sum_i h_i)^2$. Dividing the pair sum by the number of pairs instead would give $2nV/(n-1)$.
 
@@ -36,9 +38,11 @@ Measure $y$ from $u$ towards B. Then $h=(1+y,5-y,4+y,4+y)$. Substitution gives $
 
 In that calculation a difference of one unit counts equally on a path of length 5 and one of length 9. If $a$ is the most recent common ancestor of $i,j$ under the proposed rooting, their shared path from $r$ to $a$ cancels in $h_i-h_j$. We can ask what fraction of the path between them accounts for the imbalance. For minimal ancestor deviation (MAD) [@tria2017] we use
 $$
+\begin{gathered}
 R(r)=\sqrt{\frac{1}{|P|}\sum_{(i,j)\in P}
-   \left(\frac{h_i-h_j}{d_{ij}}\right)^2},
-\qquad P=\{(i,j):i<j,\ d_{ij}>0\}.
+   \left(\frac{h_i-h_j}{d_{ij}}\right)^2},\\
+P=\{(i,j):i<j,\ d_{ij}>0\}.
+\end{gathered}
 $$
 The triangle inequality puts $R$ between zero and one. Changing from substitutions per thousand sites to substitutions per site divides the midpoint score by a thousand and the variance by a million. The relative deviations remain unchanged. None of these scores gives the probability that the root is on a particular edge.
 
@@ -112,8 +116,10 @@ The dates explain the entire disparity between A and B without a rate change. In
 
 With estimated lengths we seldom obtain exact agreement. On a given edge we could minimise
 $$
-\sum_i(b_i+s_i x + m a_i-c)^2,
-\qquad 0\le x\le L,\quad m>0,\quad c=mH.
+\begin{gathered}
+\sum_i(b_i+s_i x + m a_i-c)^2,\\
+0\le x\le L,\quad m>0,\quad c=mH.
+\end{gathered}
 $$
 This is a constrained linear least squares problem in $x,m,c$. Require $c\ge m\max_i a_i$ for an ancestor at least as old as every sample. If a bound is reached, refit the free coefficients as in [constrained length estimation](tree-distances.md). Inspect the rank of the columns $s,a,\mathbf 1$. If the two sides are sampled at two different dates with no variation within either side, then $a$ is a linear combination of $s$ and $\mathbf 1$. A rate change can then be offset by moving the root and changing its age. With contemporary tips only the common height in substitution units is available.
 
@@ -131,9 +137,11 @@ Since $E[\exp(sZ)]=\exp(s^2/2)$, the correction preserves $E[r_v]=m$ and the var
 
 If a rate change tends to persist into the next lineage, we can condition a child's rate on its parent's [@thorne1998]. In the [midpoint convention used by Curupixá](https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/src/molecular_clock.c), put
 $$
-\Delta_v=(t_p+t_v)/2,\qquad
-\log(r_v/r_p)\mid r_p\sim N(-w_v/2,w_v),\qquad
+\begin{gathered}
+\Delta_v=(t_p+t_v)/2,\\
+\log(r_v/r_p)\mid r_p\sim N(-w_v/2,w_v),\\
 w_v=\eta^2\Delta_v.
+\end{gathered}
 $$
 Here $t_p$ is the duration of the incoming branch of $p$. At the root use $t_p=0$ and a fixed rate $m$. The dispersion $\eta$ has units of $\mathrm{year}^{-1/2}$. Changing to months divides $\eta$ by $\sqrt{12}$ and all rates by 12. Independent lognormal dispersion $s$ is unchanged. For $\Delta_v=0$ the conditional rate is exactly $r_p$.
 

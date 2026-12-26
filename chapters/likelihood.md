@@ -8,8 +8,10 @@ Let $P_c(i,j)$ be the probability of a transition from $i$ to $j$ along the bran
 
 Let $F_v(i)$ be the probability of observations below vertex $v$ given state $i$ there. At a leaf use $F_v=e_v$. For a child $c$ whose branch transition is $P_c$, define $M_c(i)=\sum_j P_c(i,j)F_c(j)$. Conditional independence of child subtrees gives
 $$
-F_v(i)=\prod_{c\in\mathrm{children}(v)}M_c(i),
-\qquad L=\sum_i\rho_i F_{\mathrm{root}}(i),
+\begin{gathered}
+F_v(i)=\prod_{c\in\mathrm{children}(v)}M_c(i),\\
+L=\sum_i\rho_i F_{\mathrm{root}}(i),
+\end{gathered}
 $$
 where $\rho$ is the root law. In Felsenstein’s pruning algorithm we visit each edge once, working from the tips towards the root [@felsenstein1981]. Hard polytomies need one factor per child. A soft polytomy represents uncertainty about a resolution and averaging over resolutions is a different calculation.
 
@@ -49,8 +51,10 @@ There are at least three ways to give a rapidly evolving character a higher prob
 
 For a category $c$ drawn once per character with weight $w_c$ and rate $r_c$, condition on the category while pruning the whole tree. With $\sum_c w_c=1$,
 $$
-L(y)=\sum_c w_c L_c(y),\qquad
+\begin{gathered}
+L(y)=\sum_c w_c L_c(y),\\
 \Pr(c\mid y)=\frac{w_cL_c(y)}{\sum_d w_d L_d(y)} .
+\end{gathered}
 $$
 The logarithm for a repeated pattern is the logarithm of this sum, times the multiplicity. Averaging the component log likelihoods would instead correspond to a weighted geometric mean. Reconstruct ancestral states by weighting category-specific conditional probabilities by these posterior category probabilities. The prior weights can be a poor approximation for an especially variable character.
 
@@ -66,9 +70,11 @@ A jump changes the visible state or the class. With two classes, one permitting 
 
 When recording morphological characters, researchers often omit constant columns. For such data we condition on the character varying among the sampled taxa [@lewis2001]. A catalogue of traits present anywhere in a sample omits all-zero columns. These two observations imply different conditioning. Let $A$ be retention, let $E$ contain the excluded constant states, and let $C_{cx}$ be the probability that all true tips have state $x$ under category $c$. This can be computed by pruning an artificial constant column. With tip observation weights $e_i(x)$,
 $$
-Z=\Pr(A)=1-\sum_c w_c\sum_{x\in E} C_{cx},\qquad
+\begin{gathered}
+Z=\Pr(A)=1-\sum_c w_c\sum_{x\in E} C_{cx},\\
 \Pr(y\mid A)=
 \frac{\sum_c w_c\left[L_c(y)-\sum_{x\in E}C_{cx}\prod_i e_i(x)\right]}{Z}.
+\end{gathered}
 $$
 First mix the joint probabilities, then divide by the mixture retention probability. Faster classes may generate more variable patterns and be overrepresented after selection. A component-wise division with unchanged prior weights would miss that enrichment.
 
@@ -84,11 +90,13 @@ The filter concerns constant states of the model alphabet. In a hidden model, id
 
 ## Ancestors, joint assignments and histories
 
-Reconstruction needs a second traversal. Define $A_v(i)$ as the joint probability of state $i$ at $v$ and the observations outside its descendants. At the root $A_r=\rho$. For a child $c$ of $v$,
+Reconstruction needs a second traversal. Define $A_v(i)$ as the joint probability of state $i$ at $v$ and the observations outside its descendants. At the root $A_r=\rho$. For each child $c$ of $v$, let $H_c$ be the set of its siblings. Then
 $$
+\begin{gathered}
 A_c(j)=\sum_i A_v(i)\,P_c(i,j)
-          \prod_{h\ne c,\ h\in\mathrm{children}(v)}M_h(i),\qquad
+          \prod_{h\in H_c}M_h(i),\\
 \Pr(X_v=i\mid y)=\frac{A_v(i)F_v(i)}{L}.
+\end{gathered}
 $$
 Prefix and suffix products over the children calculate every contribution without dividing by a potentially zero message. Another implementation counts the zero factors separately in log space. These methods avoid a quadratic loop over the children of a polytomy. `crpx_likelihood_reconstruct` computes the node marginals. At a fixed model these are conditional probabilities. Parameter and topological uncertainty would require a further integration over trees and models.
 
@@ -115,6 +123,81 @@ Minimising at the root gives the Sankoff score [@sankoff1975]. Trace choices bac
 For unordered unit costs each minimisation is $\min(C_h(i),1+\min_j C_h(j))$. For ordered costs $|i-j|$, initialise $f=C_h$ and scan from left to right with $f_i\leftarrow\min(f_i,f_{i-1}+1)$, then from right to left with the analogous update. The first pass accounts for origins to the left and the second incorporates origins to the right. Both cost $O(K)$ per child. A general cost matrix costs $O(K^2)$. The familiar Fitch intersection-or-union rule is a compact special case for unordered states on a binary tree. Resolving a hard polytomy arbitrarily to apply that rule can lower its cost artificially.
 
 Directed costs require a root. To preserve the cost of subdividing an unrooted edge, symmetry and the triangle inequality suffice, since no intermediate state can make the change cheaper. Parsimony disregards the magnitude of a positive observation weight. For very short branches the dominant likelihood terms can correspond to assignments with few changes, but their multiplicities, rates, branch lengths and root probabilities still contribute to the likelihood. Matching a minimum number of changes alone need not preserve the ranking of trees.
+
+### Can three possible states give only three reconstructions?
+
+Suppose a developmental stage can be recorded as 0, 1 or 2. We observe 0 in A and C, 2 in B and D. On the rooted tree `((A,B)U,(C,D)V)R;`, did either pair inherit the intermediate stage from its ancestor? No tip was recorded in that stage. If we construct our list of stages from the observations we shall have answered the question before looking at the tree.
+
+Let $u,v,r$ denote the states at U, V and R. With ordered costs $|i-j|$, the two terminal edges below U contribute $|u-0|+|u-2|=2$ for *every* allowed $u$. The same is true below V. The entire cost is
+$$
+4+|r-u|+|r-v|.
+$$
+The minimum is four. At each of the three internal nodes all three states occur in some optimum. Yet of the $3^3=27$ combinations, only $(0,0,0)$, $(1,1,1)$ and $(2,2,2)$ attain the minimum. If we change to unordered unit costs, the two terminal edges below U cost one for $u=0,2$ and two for $u=1$. The minimum on the tree is now two and only the two constant assignments at the extremes remain. The numerical scores refer to different units of change.
+
+We can count optimal assignments during the Sankoff recursion [@sankoff1975]. For each parent state $i$ and child $h$ retain the set of minimisers
+$$
+J_h(i)=\arg\min_j\{C_h(j)+c_{ij}\}.
+$$
+Let $N_v(i)$ count assignments below $v$ achieving $C_v(i)$. At a tip initialise this count to one for an allowed state and zero otherwise. Distinct child states give mutually exclusive assignments. Choices in different daughter subtrees can be combined freely once we know the parent state. Hence
+$$
+N_v(i)=\prod_h\left(\sum_{j\in J_h(i)}N_h(j)\right).
+$$
+Sum $N_R(i)$ over the minimising root states. This counts assignments to vertices, without counting possible event times or intermediate states along each edge. To sample uniformly from these assignments, choose a minimising root state in proportion to its count and then choose each child within $J_h(i)$ in proportion to its count. The factors cancel down the tree. Uniform choices among tied child states would favour assignments in subtrees with fewer completions.
+
+We need only accumulate counts while comparing costs, so the direct algorithm takes $O(mK^2)$ arithmetic operations and $O(mK)$ storage for $m$ nodes and $K$ states. Exact counts can have many digits. Counts for a missing tip include its possible completions. If we wish to count internal assignments alone, count a feasible terminal choice once even when several terminal states tie. For a hard multifurcation take the product over all its children. Inserting new internal nodes changes what is being counted.
+
+### How likely is the unobserved stage?
+
+What if we replace minimum cost by a model of adjacent changes? Use the [three-state generator](characters.md) with all four adjacent rates equal to $q$ per unit time. The waiting rate in state 1 is $2q$, twice that at either endpoint. Its stationary distribution is uniform by symmetry. For comparison, an unordered equal-rates chain with total exit rate $r$ has the same expected number of jumps per unit time at stationarity when $r=4q/3$.
+
+The constant vector and the two contrasts $(1,0,-1)$ and $(1,-2,1)$ are eigenvectors of the adjacent generator with eigenvalues $0,-q,-3q$. Project onto each vector by dividing its outer product by its squared length, respectively 3, 2 and 6. Multiplying these projections by $1,x,x^3$, where $x=e^{-qt}$, and adding gives
+$$
+P(t)=\begin{pmatrix}
+f&g&k\\
+g&1-2g&g\\
+k&g&f
+\end{pmatrix},
+$$
+with
+$$
+\begin{gathered}
+k=(2-3x+x^3)/6=(1-x)^2(2+x)/6,\\
+f=k+x,\qquad g=(1-x^3)/3.
+\end{gathered}
+$$
+The factored expression for $k$ avoids subtracting nearly equal quantities on short edges. Evaluate $1-e^{-qt}$ as `-expm1(-q*t)`.
+
+Take all six lengths equal to $t$. Given state $i$ at U, the observations at A and B have probability $D_i=P_{i0}P_{i2}$. Thus $D=(fk,g^2,fk)$. After traversing the edge from R to U the message is $M=P(t)D$. The other pair gives exactly the same message. With a uniform root distribution,
+$$
+\Pr(r=1\mid 0,2,0,2)=\frac{M_1^2}{2M_0^2+M_1^2}.
+$$
+For small $qt$, $fk$ is approximately $(qt)^2/2$ whereas $g^2$ is approximately $(qt)^2$. Two successive jumps on one branch have to occur in order. One jump on each of two separate branches has no such constraint. Since $P(t)$ tends to the identity, the limiting root weights are proportional to $(1/4,1,1/4)$. The middle state has probability $2/3$, although exactly one of the three optimal ordered assignments uses it. At $t=0$ the observations have probability zero and there is no conditional distribution. The limit is taken through positive lengths.
+
+The following Python calculation compares the two generators using the same observations, lengths, expected jump count and root law. The three rows of $P$ are in the order 0, 1, 2.
+
+```python
+from math import exp, expm1
+
+def middle(P):
+    D = [row[0]*row[2] for row in P]
+    M = [sum(a*b for a, b in zip(row, D)) for row in P]
+    return M[1]**2 / sum(m*m for m in M)
+
+t, r = 1.0, 0.1
+q = 3*r/4
+x = exp(-q*t)
+k = expm1(-q*t)**2 * (2+x)/6
+f, g = k+x, -expm1(-3*q*t)/3
+adjacent = [[f, g, k], [g, 1-2*g, g], [k, g, f]]
+b = -expm1(-1.5*r*t)/3
+equal = [[1-2*b if i == j else b for j in range(3)]
+         for i in range(3)]
+print(middle(adjacent), middle(equal))
+```
+
+The two probabilities are about $0.58526$ and $0.01050$. Under equal rates, a change from 0 to 2 can occur in a single jump. The observations therefore give little reason on short branches to posit an ancestor in state 1. On long branches both transition matrices approach uniform rows and both probabilities tend to $1/3$.
+
+In [Obuina's discrete reconstruction](https://github.com/leomrtns/obuina/blob/5c671aa35950836d9c5eb7f1a9d66bba240f17ff/src/discrete.c), `Tree.parsimony` with an explicit alphabet `states=[0, 1, 2]` and `ordered=True` gives the score four, a coherent assignment and the possible states at each node. `Tree.discrete` with the same alphabet and `rate=0.1` gives the second probability above for unit lengths. Ordering the labels does not impose adjacent transitions in that likelihood. The first calculation illustrates the additional process one would need. Both probabilities condition on supplied rates. Estimating rates from this same character or integrating over uncertain rates would be another comparison.
 
 ## Proteins, codons and the meaning of a gap
 

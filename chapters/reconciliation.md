@@ -15,7 +15,10 @@ These comparisons assign different weights to additional copies. The differences
 
 For a rooted binary species tree $S$, map a gene leaf $u$ to $M(u)=\sigma(u)$. Visit the internal gene vertices after their children. For a vertex $u$ with children $v,w$, set
 $$
-a=M(v),\quad b=M(w),\quad m=M(u)=\operatorname{LCA}_S(a,b).
+\begin{gathered}
+a=M(v),\quad b=M(w),\\
+m=M(u)=\operatorname{LCA}_S(a,b).
+\end{gathered}
 $$
 The lowest common ancestor (LCA) is the deepest species node ancestral to both children, allowing either child itself. Any placement respecting ancestry must lie at this node or above it. Choosing the lowest such node at every step gives the usual LCA reconciliation for duplication and loss.
 
@@ -78,13 +81,25 @@ For many families share one immutable `crpx_dli_species` and provide one mutable
 
 With horizontal transfer, a gene ancestor can occupy one species branch and leave descendants on two incomparable branches. The single lowest common ancestor ceases to capture all alternatives. A dynamic programme can retain a cost for each possible species placement of each gene component. A dated reconciliation can restrict transfers to contemporaneous lineages by subdividing the species tree at divergence times [@doyon2010].
 
-Let $F_g(s)$ be the minimum cost of explaining gene component $g$ starting in species state $s$. Think of an undated state as a branch ending at a species vertex, or a dated state as a time segment of a branch. Let $g$ have children $u,v$ and let $s$ end at a divergence into $a,b$. With event costs $c_D,c_T,c_L$ and eligible transfer recipients $R(s)$, the candidate costs include
+Let $F_g(s)$ be the minimum cost of explaining gene component $g$ starting in species state $s$. Think of an undated state as a branch ending at a species vertex, or a dated state as a time segment of a branch. Let $g$ have children $u,v$ and let $s$ end at a divergence into $a,b$. For each child $i$ we need the minimum over eligible transfer recipients $R(s)$,
+$$
+G_i(s)=\min_{t\in R(s)} F_i(t).
+$$
+Set this cost to infinity if no recipient is eligible. With event costs $c_D,c_T,c_L$ the candidate costs include
 $$
 \begin{aligned}
-\text{speciation}&:\quad \min\{F_u(a)+F_v(b),F_u(b)+F_v(a)\},\\
-\text{loss on descent}&:\quad c_L+\min\{F_g(a),F_g(b)\},\\
-\text{duplication}&:\quad c_D+F_u(s)+F_v(s),\\
-\text{transfer}&:\quad c_T+\min\left\{F_u(s)+\min_{t\in R(s)}F_v(t),\,F_v(s)+\min_{t\in R(s)}F_u(t)\right\}.
+\text{speciation}&:\; \min\left\{
+\begin{aligned}
+&F_u(a)+F_v(b),\\
+&F_u(b)+F_v(a)
+\end{aligned}\right\},\\
+\text{loss}&:\; c_L+\min\{F_g(a),F_g(b)\},\\
+\text{duplication}&:\; c_D+F_u(s)+F_v(s),\\
+\text{transfer}&:\; c_T+\min\left\{
+\begin{aligned}
+&F_u(s)+G_v(s),\\
+&F_v(s)+G_u(s)
+\end{aligned}\right\}.
 \end{aligned}
 $$
 Use the minimum of the applicable costs. At a species tip the correctly mapped gene tip has zero terminal cost. Incompatible terminal states are impossible. A segment that continues along the same species branch can pass its lineage to the next segment at zero cost. The loss term refers to the same gene component lower in the species tree. Evaluating descendants first makes this recurrence acyclic.
@@ -97,8 +112,10 @@ The combination of efficient recipient minima and shared gene directions costs $
 
 There is a useful mathematical link between optimisation and summation over histories. Given a cost $C(h)$ and $\beta>0$, define
 $$
-Z_\beta=\sum_h \exp[-\beta C(h)],\qquad
+\begin{gathered}
+Z_\beta=\sum_h \exp[-\beta C(h)],\\
 -\beta^{-1}\log Z_\beta\longrightarrow\min_h C(h)
 \quad\text{as }\beta\to\infty .
+\end{gathered}
 $$
 To see the limit, factor out the exponential of the minimum. What remains is bounded between one and the finite number of histories. For a fixed gene root, `crpx_dtl_log_partition` computes the log sum with the supplied costs. It enumerates recipients in the sum, costing up to $O(GK^2)$ time. The sum depends on the chosen event space and dated segmentation. Interpreting weights as evolutionary probabilities requires specifying the probability model, including any relevant unobserved events. For comparison, ALE integrates histories under a model that includes unobserved lineages [@szollosi2013]. Minimum-cost reconciliation itself needs only the event costs and permissible histories.

@@ -57,9 +57,11 @@ Here the minimum separation is 6 and maximum diameter 2, giving $D=3$. A single 
 
 For Euclidean coordinates $x_i$, let $\mu_g$ and $\mu$ be the group and grand centroids. Squared dispersion separates exactly into within-group $W$ and between-group $B$ components,
 $$
-\sum_i \|x_i-\mu\|^2
+\begin{gathered}
+\sum_i \|x_i-\mu\|^2\\
 =\underbrace{\sum_g\sum_{i\in g}\|x_i-\mu_g\|^2}_{W}
 +\underbrace{\sum_g n_g\|\mu_g-\mu\|^2}_{B}.
+\end{gathered}
 $$
 To verify the identity write $x_i-\mu=(x_i-\mu_g)+(\mu_g-\mu)$. The cross term sums to zero within each group. For fixed $k$ and data, minimising $W$ maximises $B$. This explains why a partition selected by ordinary $k$-means often scores favourably by the Caliński–Harabasz criterion [@Calinski1974].
 $$
@@ -103,9 +105,11 @@ Let $A$ be a predicted partition and $B$ a reference classification on the same 
 
 Imagine all unordered pairs. The total number is $T=\binom n2$. The numbers together under the prediction, the reference and both are
 $$
-P=\sum_i\binom{a_i}{2},\qquad
-R=\sum_j\binom{b_j}{2},\qquad
+\begin{gathered}
+P=\sum_i\binom{a_i}{2},\\
+R=\sum_j\binom{b_j}{2},\\
 C=\sum_{ij}\binom{n_{ij}}{2}.
+\end{gathered}
 $$
 A pair together in both belongs to precisely one intersection, which proves the last identity. The disagreement count is $(P-C)+(R-C)$. Pairs apart in both number $T-P-R+C$. In the example $T=6,P=2,R=3,C=1$. There is one false join and two missed joins.
 
@@ -134,12 +138,16 @@ Pairs weight large groups heavily. Doubling the size of a large cluster approxim
 
 Choose an observation uniformly. Its labels are random variables with joint probabilities $p_{ij}=n_{ij}/n$ and margins $p_i=a_i/n$, $q_j=b_j/n$. With natural logarithms, entropy measures uncertainty in nats. With logarithms to base two, the unit is bits. The key identities are
 $$
-H(A)=-\sum_i p_i\log p_i,\qquad
+\begin{gathered}
+H(A)=-\sum_i p_i\log p_i,\\
 I(A,B)=\sum_{ij:p_{ij}>0}p_{ij}\log\frac{p_{ij}}{p_iq_j},
+\end{gathered}
 $$
 $$
-H(B\mid A)=H(B)-I(A,B),\qquad
+\begin{gathered}
+H(B\mid A)=H(B)-I(A,B),\\
 \mathrm{VI}(A,B)=H(A\mid B)+H(B\mid A).
+\end{gathered}
 $$
 Variation of information (VI) is a metric on partitions of a fixed sample, up to renaming the groups [@Meila2007]. The two conditional entropies describe distinct losses. If $A$ is a subdivision of $B$, then $H(B\mid A)=0$ because the predicted label determines the reference label. The reverse conditional entropy $H(A\mid B)$ is positive whenever a reference group splits into two or more predicted groups. Splitting one group of relative size $p$ into proportions $u$ and $1-u$ while preserving every other group increases VI from the original partition by $p[-u\log u-(1-u)\log(1-u)]$. Splitting a rare group has a proportionately smaller effect.
 
@@ -149,12 +157,16 @@ Adjusted mutual information (AMI) corrects for the agreement expected by chance 
 $$
 \Pr(X_{ij}=t)=\frac{\binom{a_i}t\binom{n-a_i}{b_j-t}}{\binom n{b_j}}.
 $$
-The expected information is
+Take $l_{ij}=\max(1,a_i+b_j-n)$ and $u_{ij}=\min(a_i,b_j)$. A cell with zero count contributes zero. The expected information is
 $$
-E(I)=\sum_{ij}\sum_{t=\max(1,a_i+b_j-n)}^{\min(a_i,b_j)}
+E(I)=\sum_{ij}\sum_{t=l_{ij}}^{u_{ij}}
 \frac{t}{n}\log\left(\frac{nt}{a_i b_j}\right)\Pr(X_{ij}=t).
 $$
-The arithmetic version of AMI is $(I-E(I))/[(H(A)+H(B))/2-E(I)]$. Computing this expectation may require many terms for pairs of groups whose observed intersection is empty. A useful optimisation groups rows and columns with identical sizes and multiplies the contribution of each size pair by its frequency. Adjacent hypergeometric probabilities obey a recurrence. Starting near the mode and moving outward can improve numerical stability. In Curupixá the sparse comparison remains separate from this more costly extension.
+The arithmetic version of AMI is
+$$
+\frac{I-E(I)}{(H(A)+H(B))/2-E(I)}.
+$$
+Computing this expectation may require many terms for pairs of groups whose observed intersection is empty. A useful optimisation groups rows and columns with identical sizes and multiplies the contribution of each size pair by its frequency. Adjacent hypergeometric probabilities obey a recurrence. Starting near the mode and moving outward can improve numerical stability. In Curupixá the sparse comparison remains separate from this more costly extension.
 
 ## Matching, repeated partitions and hierarchical comparisons
 
@@ -162,7 +174,10 @@ One-to-one matching addresses a different question. Find a pairing of group labe
 
 For repeated partitions $g_t$ on identical observations, the co-association matrix records how often each pair belongs to the same group [@Fred2005]. With weights $w_t$ the entries are
 $$
-K_{ij}=\frac{\sum_t w_t\mathbf{1}\{g_t(i)=g_t(j)\}}{\sum_t w_t},\qquad w_t\ge0,\quad\sum_t w_t>0.
+\begin{gathered}
+K_{ij}=\frac{\sum_t w_t\mathbf{1}\{g_t(i)=g_t(j)\}}{\sum_t w_t},\\
+w_t\ge0,\quad\sum_t w_t>0.
+\end{gathered}
 $$
 `crpx_partition_coassociation_distances` returns $1-K_{ij}$ in packed form. Labels can be independently permuted in each run. A cluster indicator matrix $Z_t$ with one unit entry per observation satisfies $(Z_tZ_t^\top)_{ij}=\mathbf{1}\{g_t(i)=g_t(j)\}$. The weighted sum $K$ is therefore positive semidefinite. Its squared Euclidean feature distance is $K_{ii}+K_{jj}-2K_{ij}=2(1-K_{ij})$. This gives a direct route from an ensemble of partitions to a kernel method. Terminal leaf memberships of decision trees yield the same identity for forest proximities. If each pair uses only the runs in which both members were observed, the pair-specific denominators can break this guarantee.
 

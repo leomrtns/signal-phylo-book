@@ -1,4 +1,3 @@
-/* Keep long formulae and identifiers local to the text column on small screens. */
 :root {
   --bs-link-color: #00695f;
   --bs-link-hover-color: #a43b1d;
@@ -22,14 +21,18 @@ main { min-width: 0; }
 
 #refs .csl-entry { margin-bottom: .85em; overflow-wrap: anywhere; }
 
+/* A scroll container clips the ascenders and descenders of native fractions. */
+main math { overflow: visible; }
 main math[display="block"] {
   width: max-content;
-  max-width: 100%;
-  margin: .55em auto;
-  padding: .15em 0;
-  overflow-x: auto;
+  margin: .75em auto;
 }
 @media (max-width: 48rem) {
   main table { display: block; overflow-x: auto; }
-  main math[display="inline"] { max-width: 100%; overflow-x: auto; }
+  main table:has(math) :is(td, th) {
+    padding-inline: .25em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .page-navigation .nav-page { min-width: 0; overflow-wrap: anywhere; }
 }

@@ -8,7 +8,10 @@ Let $A$ be one-off preparation time, $c_0$ the time per ordinary call and $c_1$ 
 
 Workspaces solve a related problem. An immutable preparation stores information about a particular reference. A mutable workspace owns temporary arrays that can be reused even for a different reference after resetting the relevant entries. Allocate one workspace per simultaneous worker. Its capacity may retain the largest calculation it has seen. Estimate the peak memory requirement as
 $$
-M_{\mathrm{peak}}\approx M_{\mathrm{input}}+M_{\mathrm{shared}}+p M_{\mathrm{worker}}+M_{\mathrm{output}}+M_{\mathrm{overhead}}.
+\begin{gathered}
+M_{\mathrm{peak}}\approx M_{\mathrm{input}}+M_{\mathrm{shared}}+p M_{\mathrm{worker}}\\
+{}+M_{\mathrm{output}}+M_{\mathrm{overhead}}.
+\end{gathered}
 $$
 This expression gives a reason to cap the number of workers $p$ on memory-limited machines. If the output is a dense matrix of pair distances, the output alone may dominate.
 
@@ -94,7 +97,10 @@ For weighted keys, ProbMinHash estimates probability Jaccard similarity by compa
 
 A landmark representation stores $z(x)=(d(x,\ell_1),\ldots,d(x,\ell_m))$ for fixed reference objects. This costs $nm$ distances for $n$ observations. The landmarks may be external to the sample. When $d$ is a metric, the triangle inequality gives
 $$
-\max_j |z_j(x)-z_j(y)|\le d(x,y)\le\min_j\{z_j(x)+z_j(y)\}.
+\begin{gathered}
+\max_j |z_j(x)-z_j(y)|\le d(x,y)\\
+\le\min_j\{z_j(x)+z_j(y)\}.
+\end{gathered}
 $$
 The lower bound can exclude candidates from a radius search before calculating the full distance [@chavez2001]. The upper bound gives an early feasible radius. The Euclidean distance between landmark rows is another useful representation, with its own scale and geometry. Validate the approximation on held-out pairs, particularly unusual observations. An approximate rearrangement distance needs a separate proof of the triangle inequality before these bounds can be used for exact pruning.
 

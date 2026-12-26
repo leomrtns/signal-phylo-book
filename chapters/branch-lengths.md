@@ -37,7 +37,11 @@ There are two distinct independence arguments. Independence across observations 
 
 The distinction matters even on a single edge. Use a symmetric binary chain with unit exit rate, known parent state 0, and two observations of 0 at the child. Put $T\sim\mathrm{Exp}(\mathrm{rate}=2)$. A match has probability $p(t)=(1+e^{-2t})/2$. Then
 $$
-E[p]=3/4,\qquad E[p^2]=\tfrac14(1+2/2+1/3)=7/12,\qquad (E[p])^2=9/16.
+\begin{gathered}
+E[p]=3/4,\\
+E[p^2]=\tfrac14(1+2/2+1/3)=7/12,\\
+(E[p])^2=9/16.
+\end{gathered}
 $$
 The difference $1/48$ is the variance of $p(T)$. For a match and a mismatch the difference changes sign because $E[p(1-p)]-E[p]E[1-p]=-\operatorname{Var}(p)$. Shared durations reward concordant evidence about the edge. For two sites with an independently sampled stationary parent at each site, observing both endpoints as zero multiplies each single-site likelihood by $1/2$. The two joint answers become $7/48$ and $9/64$. These factors explain why two otherwise similar worked examples can give different numerical answers.
 
@@ -55,9 +59,11 @@ For integer shape, $T$ is a sum of $a$ independent exponential times of mean $b$
 
 Shape one recovers the exponential. At fixed $\mu$, shape tending to infinity gives a fixed duration. An efficient equal-input calculation uses the stationary vector $\pi$ and a single decay rate $\lambda$.
 $$
-P_{ij}(t)=\pi_j+(\mathbf1_{i=j}-\pi_j)e^{-\lambda t},\qquad
-M_{ij}=\mathbf1_{i=j}f+\pi_j(1-f),\qquad
+\begin{gathered}
+P_{ij}(t)=\pi_j+(\mathbf1_{i=j}-\pi_j)e^{-\lambda t},\\
+M_{ij}=\mathbf1_{i=j}f+\pi_j(1-f),\\
 \log f=-a\log(1+\lambda\mu/a).
+\end{gathered}
 $$
 Use `log1p` for the logarithm and `-expm1(log_f)` for $1-f$. Small exit probabilities disappear when two almost equal floating point numbers are subtracted. In the large-state case, multiplication by this matrix needs one scalar product with $\pi$ and one scaled copy of the partial vector. A dense multiplication would cost $O(K^2)$ instead of $O(K)$ for $K$ states.
 
@@ -75,8 +81,10 @@ Thus a gamma mean and shape cannot both be estimated freely from the transition 
 
 For a fixed generator, differentiation yields
 $$
-M_a'(\mu)=Q(I-\mu Q/a)^{-a-1},\qquad
+\begin{gathered}
+M_a'(\mu)=Q(I-\mu Q/a)^{-a-1},\\
 M_a''(\mu)=\frac{a+1}{a}Q^2(I-\mu Q/a)^{-a-2}.
+\end{gathered}
 $$
 The powers commute because each is a function of the same generator. These derivatives could replace fixed-time derivatives in a one-edge optimiser. This is a derivation for extending the method. The public derivative and continuous-history routines require an underlying process at a fixed time. Table models store integrated probabilities and do not expose these derivatives.
 
@@ -84,9 +92,11 @@ The powers commute because each is a function of the same generator. These deriv
 
 Choose $\nu\ge\max_i(-Q_{ii})$, with $\nu>0$, and put $B=I+Q/\nu$. Conditional on a duration $t$, the number of uniformisation steps is Poisson with mean $\nu t$ [@jensen1953]. Integrate the Poisson probability of $j$ steps over the gamma density. Collecting powers of $t$ leaves a gamma integral with shape $a+j$. The result is
 $$
-M_a=\sum_{j=0}^\infty w_j B^j,\quad
-w_0=(1+b\nu)^{-a},\quad
+\begin{gathered}
+M_a=\sum_{j=0}^\infty w_j B^j,\\
+w_0=(1+b\nu)^{-a},\\
 \frac{w_{j+1}}{w_j}=\frac{(a+j)b\nu}{(j+1)(1+b\nu)}.
+\end{gathered}
 $$
 The negative binomial probabilities $w_j$ arise from mixing a Poisson count over a gamma distribution of its mean [@johnson2005]. The formula remains valid for directed transitions and absorbing states. With an exact stochastic $B$, omitted probability bounds absolute entrywise truncation error. Round-off is a separate contribution. Large mean step counts can make $w_0$ underflow. Curupixá reduces the shape at fixed scale and squares the resulting matrices to recover the original shape. For large scales, write $R_b=(I-bQ)^{-1}$. Since $2I-R_b=(I-2bQ)R_b$, we have $R_{2b}^a=(2I-R_b)^{-a}R_b^a$. The first factor has the same expansion with stochastic step matrix $R_b$ and unit scale product. Scaling reduces the number of terms at the price of dense matrix multiplications.
 

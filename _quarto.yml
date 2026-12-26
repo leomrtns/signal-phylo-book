@@ -12,7 +12,7 @@ book:
   output-file: signal-and-noise
   downloads: [pdf, epub]
   sidebar:
-    collapse-level: 1
+    collapse-level: 2
   chapters:
     - index.md
     - part: "Signals on trees"
@@ -60,6 +60,7 @@ format:
       margin-width: 210px
       gutter-width: 1.25rem
     css: book.css
+    include-after-body: math.html
     toc-depth: 3
     html-math-method: mathml
   pdf:

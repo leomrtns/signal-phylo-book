@@ -51,8 +51,10 @@ Examples of off-diagonal instantaneous rates in common time units. Set the diago
 
 For $K>1$, equal rates $q_{ij}=1/(K-1)$ for $i\ne j$ give the Mk model with unit exit rate [@lewis2001]. Write $\Pi$ for the matrix whose rows are all the uniform distribution. Since $\Pi^2=\Pi$,
 $$
-Q=-\frac{K}{K-1}(I-\Pi),\qquad
+\begin{gathered}
+Q=-\frac{K}{K-1}(I-\Pi),\\
 P(t)=\Pi+e^{-Kt/(K-1)}(I-\Pi).
+\end{gathered}
 $$
 The component of a vector common to all states remains constant. The deviations from that component decay together. Consequently $P(t)f$ can be computed from the average of $f$ and one multiplication per state. This costs $O(K)$ instead of a dense $O(K^2)$ product. The constructor `crpx_substitution_model_poisson` refers to this equal-rate change process. It is unrelated to assuming a Poisson distribution for the observed numerical values of a count character.
 
@@ -78,6 +80,8 @@ d_1 & -d_1-u_1 & u_1\\
 \end{pmatrix}.
 $$
 For a short branch starting at zero, $\Pr(X_t=2)=u_0u_1t^2/2+O(t^3)$. Under equal nominal rates this probability is already proportional to $t$. The distinction matters most when the tree is shallow. The numerical distance between category codes does not specify the waiting times. Use `crpx_substitution_model_ordered` with two arrays of rates and an explicit root law.
+
+In a [worked reconstruction](likelihood.md) we observe only the two extremes of a three-stage character. Giving the adjacent and nominal processes the same mean number of jumps still produces quite different probabilities for the unobserved stage at the root.
 
 If all adjacent rates in both directions are positive, detailed balance yields $\pi_i=\pi_0\prod_{j=0}^{i-1}u_j/d_{j+1}$. Normalise these weights to obtain the stationary root law. This derives an unrooted interpretation for a model that can have very different rates of increase and decrease. The rooted interpretation with a known starting stage is scientifically different.
 

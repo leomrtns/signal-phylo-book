@@ -10,8 +10,14 @@ Imagine the lengths $0.001,0.01,0.1$. An edge is proposed at $0.025$.
 | --- | --- | --- |
 | Exact cache | Reject the missing key or compute $P(0.025)$ and cache it | Preserve the specified model and lengths |
 | Nearest allowed length | Use $0.01$, at absolute distance $0.015$ | Round an existing estimate |
-| Interpolation | Use $(5/6)P(0.01)+(1/6)P(0.1)$ | Approximate the transition at the proposed length |
+| Interpolation | Use the weighted average below | Approximate the transition at the proposed length |
 | Constrained optimisation | Compare the conditional likelihood at all three lengths and select the best | Optimise a different parameter space |
+
+The proposed length lies $(0.025-0.01)/(0.1-0.01)=1/6$ of the way from the lower key to the upper one. For interpolation we therefore use
+$$
+(5/6)P(0.01)+(1/6)P(0.1).
+$$
+The two coefficients sum to one, so each row remains a probability distribution.
 
 An additional operation is integration. Give the three candidates probabilities $q_1,q_2,q_3$ independent of the proposed length and take the weighted sum. The [order of integration](branch-lengths.md) determines which factor can be averaged. In interpolation the weights depend on the desired length and reproduce its first moment. That algebraic equivalence to a two-point mixture explains the approximation. The true transition is curved in time.
 
@@ -22,7 +28,7 @@ A nearest length can differ from the best allowed length, even when rounding a c
 - Use sorted distinct observed values for a cache. Merging exact duplicates preserves the likelihood after applying any declared floor. The table might offer little reuse for continuously estimated lengths.
 - A linear grid gives absolute resolution. A geometric grid concentrates keys near zero. On a log grid, distinguish interpolation **in length** from interpolation **in log length**. The latter approximates a different function and fails the same first-moment check.
 - Empirical quantiles put keys where the input has many edges. Repetitions can reduce the number of distinct keys. Keep the tails if extrapolation is forbidden.
-- For gamma quadrature, use equal-probability intervals and their conditional means, as in the discrete gamma approximation for site rates [@yang1994]. With gamma shape $a$ and scale $b$, the conditional mean on $[l,u]$ is $ab[F_{a+1,b}(u)-F_{a+1,b}(l)]/[F_{a,b}(u)-F_{a,b}(l)]$. This follows from $t f_{a,b}(t)=ab f_{a+1,b}(t)$. It preserves the mean and removes within-bin variance. For a single decay mode Jensen's inequality gives $e^{-\lambda E[T\mid B]}\le E[e^{-\lambda T}\mid B]$. Quadrature therefore damps that mode more strongly.
+- For gamma quadrature, use equal-probability intervals and their conditional means, as in the discrete gamma approximation for site rates [@yang1994]. With gamma shape $a$ and scale $b$, the conditional mean on $[l,u]$ is $ab\frac{F_{a+1,b}(u)-F_{a+1,b}(l)}{F_{a,b}(u)-F_{a,b}(l)}$. This follows from $t f_{a,b}(t)=ab f_{a+1,b}(t)$. It preserves the mean and removes within-bin variance. For a single decay mode Jensen's inequality gives $e^{-\lambda E[T\mid B]}\le E[e^{-\lambda T}\mid B]$. Quadrature therefore damps that mode more strongly.
 - An error-controlled grid adapts to the generator. A grid optimised for the distribution of starting lengths instead adapts to the data. These criteria can be combined by requiring a minimum precision and adding keys near important lengths.
 
 Zero has several meanings. A true zero transition is the identity, forbidding a change on that edge. Curupixá’s grid convention replaces an exact biological zero by a specified small positive value, normally $10^{-12}$. Positive values below the replacement are retained. The example application has optimisation bounds $10^{-8}$ and 3. Missing lengths require a separate decision. A numerical floor is a modelling choice when a change would otherwise have zero probability. The identity on the redundant half of a collapsed storage root must remain exact.
@@ -51,8 +57,10 @@ The bound concerns absolute transition probabilities. If an entry is $10^{-12}$,
 
 Keep the topology and every other edge fixed. After pruning on both sides of the edge [@felsenstein1981], let $a_h,b_h$ include all contributions on the two sides except this edge. A constant common to its trial lengths drops out of comparisons. For $F_h(t)=a_h^TP(t)b_h$,
 $$
-\ell'(t)=\sum_h m_h\frac{F'_h(t)}{F_h(t)},\qquad
+\begin{gathered}
+\ell'(t)=\sum_h m_h\frac{F'_h(t)}{F_h(t)},\\
 \ell''(t)=\sum_h m_h\left[\frac{F''_h(t)}{F_h(t)}-\left(\frac{F'_h(t)}{F_h(t)}\right)^2\right].
+\end{gathered}
 $$
 The derivatives use $P'=QP$ and $P''=Q^2P$. With a sparse generator one can apply $Q$ to $P b_h$, then again to $QP b_h$. For a reversible generator diagonalised in the stationary inner product one can precompute edge-specific coefficients $c_{hj}$ such that $F_h(t)=\sum_j c_{hj}e^{-\lambda_jt}$. After preparation the cost per trial is $O(K)$ per pattern. Differentiation multiplies each term by $-\lambda_j$ or $\lambda_j^2$. Several terms may nearly cancel at short lengths. Stability and preprocessing cost should be checked against direct pruning.
 

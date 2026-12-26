@@ -18,8 +18,10 @@ A rooted clade is a set of descendants. An unrooted split is an unordered divisi
 
 Let $F(T)$ be the features of topology $T$ and $f_s=\Pr(s\in F(T))$. A feature means a non-trivial clade for rooted trees or a split for unrooted trees. For candidate $U$, expand its RF loss against a draw $T$,
 $$
-E[\mathrm{RF}(U,T)]
+\begin{gathered}
+E[\mathrm{RF}(U,T)]\\
 =E[|F(T)|]+\sum_{s\in F(U)}(1-2f_s).
+\end{gathered}
 $$
 A feature with support above one half decreases the loss. Two such features must occur together in some complete tree since their probabilities sum to more than one. They are therefore mutually compatible. The majority-rule consensus retains precisely the features with support above one half [@margush1981]. For a common complete sample, it therefore minimises expected RF when unresolved outputs are allowed. Once weakly supported compatible relationships are also desired, extended majority consensus considers features in decreasing support and accepts each one compatible with the previously retained set. A support below one half can increase expected RF even while increasing the resolution. Under a constraint of fixed resolution, the number of terms becomes constant and maximising summed support is the objective. Greedy addition alone carries no general guarantee of attaining that constrained optimum.
 
@@ -37,9 +39,9 @@ MCC and HIPSTR use the product of marginal supports as a criterion. Because a tr
 
 For each parent set $C$ store each observed binary division into disjoint children $A,B$ with $A\cup B=C$. Smaller sets can be solved before larger ones. If $S$ is zero at tips, compute
 $$
-S(C)=\max_{A\mathbin{\dot\cup} B=C}\{w(C,A,B)+S(A)+S(B)\}.
+S(C)=\max_{A,B}\{w(C,A,B)+S(A)+S(B)\}.
 $$
-The maximum ranges over recorded divisions. Remembering the winning division for each set recovers a full tree. HIPSTR uses $w=\log f_C$ for informative groups, zero for trivial groups. MrHIPSTR uses a pair of scores with lexicographic comparison. The most probable tree under a fitted conditional clade distribution uses $w=\log p(A,B\mid C)$. These objectives can differ while using exactly the same subproblems. Once the division graph and its processing order exist, the optimisation examines each stored division once. Building that graph across many different trees can dominate the cost. A linear traversal of one input tree gives no bound independent of the number of distinct observations and divisions.
+The maximum ranges over recorded divisions $(A,B)$ with $A\mathbin{\dot\cup}B=C$. Remembering the winning division for each set recovers a full tree. HIPSTR uses $w=\log f_C$ for informative groups, zero for trivial groups. MrHIPSTR uses a pair of scores with lexicographic comparison. The most probable tree under a fitted conditional clade distribution uses $w=\log p(A,B\mid C)$. These objectives can differ while using exactly the same subproblems. Once the division graph and its processing order exist, the optimisation examines each stored division once. Building that graph across many different trees can dominate the cost. A linear traversal of one input tree gives no bound independent of the number of distinct observations and divisions.
 
 The conditional clade probability (CCP) of a division in a fully resolved sample is
 $$
@@ -86,9 +88,10 @@ Curupixá also offers quartet guidance by sampling an observed resolution indepe
 
 A more demanding research option asks for the maximum-entropy distribution over a stated set of candidate trees with specified feasible marginal supports. Constraining $E[\mathbf{1}_s]=f_s$ by Lagrange multipliers yields
 $$
-p_\theta(T)=\exp\!\left(\sum_s\theta_s\mathbf{1}_s(T)-A(\theta)\right),
-\qquad
+\begin{gathered}
+p_\theta(T)=\exp\!\left(\sum_s\theta_s\mathbf{1}_s(T)-A(\theta)\right),\\
 A(\theta)=\log\sum_T\exp\!\left(\sum_s\theta_s\mathbf{1}_s(T)\right).
+\end{gathered}
 $$
 The gradient of $A$ contains the model's marginal frequencies. Fitting requires matching these to the target. Exact enumeration quickly becomes prohibitive, suggesting Monte Carlo estimates of the gradient using topology moves. Feasibility comes first. Two incompatible splits cannot have frequencies summing to more than one. Exact zeros and ones can put the solution on a boundary. With a specified restricted family of trees one could instead sum products by dynamic programming over disjoint divisions, checking that each topology has exactly one derivation. This remains a proposed extension.
 

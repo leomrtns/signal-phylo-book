@@ -42,10 +42,12 @@ A single threshold on $r_i$ can flag most members of a dispersed group while mis
 
 For each neighbour $j$, use the reachability distance $\max(d_{ij},r_j)$. A query near $j$ then receives at least the radius typical of $j$'s surroundings. This reduces fluctuations caused by very close pairs. The result can be asymmetric even if $d$ is symmetric. The mean reachability distance $a_i$ and local reachability density $\rho_i$ give
 $$
-a_i=\frac1k\sum_{j\in N_k(i)}\max(d_{ij},r_j),\qquad
-\rho_i=\frac1{a_i},\qquad
+\begin{gathered}
+a_i=\frac1k\sum_{j\in N_k(i)}\max(d_{ij},r_j),\\
+\rho_i=\frac1{a_i},\\
 \mathrm{LOF}_i=\frac1k\sum_{j\in N_k(i)}\frac{\rho_j}{\rho_i}
 =\frac1k\sum_{j\in N_k(i)}\frac{a_i}{a_j}.
+\end{gathered}
 $$
 Near one means similar surrounding scales. A value above one means the surrounding references are, on average, denser by that ratio. The denominator involves neighbouring scales individually. Dividing $a_i$ by the arithmetic mean of $a_j$ would be a different estimator. The simplified LOF in Core replaces $a_i$ by the mean raw distance and `radius_ratio` replaces it by $r_i$.
 
@@ -64,9 +66,11 @@ At 10, LOF is $8.5(1/1.5+1/2)/2$. A new query at 0 has neighbours 0 and 1, mean 
 
 Local outlier probabilities (LoOP) use the root mean square $R_i=(k^{-1}\sum_{j\in N_k(i)}d_{ij}^2)^{1/2}$. The probabilistic local outlier factor $P_i$ compares this radius with the mean radius of the neighbours. The final score uses the root mean square of the training factors to set the scale [@Kriegel2009].
 $$
-P_i=\frac{R_i}{k^{-1}\sum_{j\in N_k(i)}R_j}-1,\qquad
-\sigma_P=\sqrt{\frac1n\sum_{i=1}^n P_i^2},\qquad
+\begin{gathered}
+P_i=\frac{R_i}{k^{-1}\sum_{j\in N_k(i)}R_j}-1,\\
+\sigma_P=\sqrt{\frac1n\sum_{i=1}^n P_i^2},\\
 \mathrm{LoOP}_i=\max\left(0,\operatorname{erf}\frac{P_i}{\sqrt2\,\lambda\sigma_P}\right).
+\end{gathered}
 $$
 In the original parametrisation the multiplier $\lambda$ enters each probabilistic distance and cancels from the first ratio. It remains in the final normalisation. Larger $\lambda$ lowers positive scores. Core returns $P_i$ separately and uses the training $\sigma_P$ for held-out queries. The error function is motivated by a normal approximation. A score of 0.95 by itself gives no guarantee of a 5% false-positive rate. A separate calibration sample can answer a different question about the upper tail among future observations.
 
@@ -80,8 +84,10 @@ For position 10 the numerator is 8.5 and the neighbours are one unit apart, givi
 
 Connectivity-based outlier factor (COF) considers whether short steps connect the neighbourhood [@Tang2002]. Start with the query and add the closest remaining point to any already included point. This is Prim's minimum spanning tree algorithm restricted to the neighbourhood. Write $e_t$ for the successive edge lengths in the order of addition. An early expensive connection has more influence than an equally long final edge.
 $$
-C_i=\frac{2}{k(k+1)}\sum_{t=1}^k(k+1-t)e_t,\qquad
+\begin{gathered}
+C_i=\frac{2}{k(k+1)}\sum_{t=1}^k(k+1-t)e_t,\\
 \mathrm{COF}_i=\frac{C_i}{k^{-1}\sum_{j\in N_k(i)} C_j}.
+\end{gathered}
 $$
 At position 10, the first edge costs 8 and the second 1, giving $C_i=17/3$. A long, thin group may have a large radius but short steps along its length. COF can distinguish this pattern from a genuinely disconnected observation. Core's `crpx_knn_geometry()` computes $C_i$ and LDOF together. Each step compares the newly added point with every remaining point, visiting each unordered neighbour pair exactly once. The calculation requires $O(k^2)$ time and $O(k)$ scratch. `crpx_knn_cof()` then needs only the stored chaining distances and the neighbour IDs.
 
