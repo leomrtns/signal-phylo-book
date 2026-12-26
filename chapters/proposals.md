@@ -296,3 +296,90 @@ The probability of leaving tree 1 rises from $81/401$ to $26001/96641$. From eit
 In general $2k-1$ fresh candidates are needed. We can evaluate those in each list concurrently, but the second list depends on which member of the first was chosen. For log weights $a_i$, compute the log sum as $m+\log\sum_i\exp(a_i-m)$ with $m=\max_i a_i$.
 
 In [species tree inference](species.md) several inexpensive distance calculations can precede a much more expensive simulation for the selected species tree. In [recombination analysis](mosaics.md) we can instead spend the additional work on successive changes to a single trial tree. The reverse experiment then has to retrace a path.
+
+## How informative should the selection weights be?
+
+There is an important special case in which a single ratio of sums suffices even with asymmetric proposals. Write $S_f,S_r$ for the sums of the forward and reference scores. The multiple-try construction of @liu2000 uses
+$$
+w(y;x)=\gamma(y)q(x\mid y)\lambda(x,y)
+$$
+with symmetric non-negative $\lambda$ chosen to permit the intended transitions. Here $\gamma$ is the unnormalised target. For a selected pair of positive weights the ratio $w(y;x)/w(x;y)$ equals the ordinary Hastings ratio $r(x,y)$. The selected weights therefore cancel that ratio, leaving $S_f/S_r$. A convenient sufficient condition is
+$$
+\begin{aligned}
+r(x,y)&=\frac{\gamma(y)q(x\mid y)}{\gamma(x)q(y\mid x)},\\
+w(y;x)&=g(r(x,y)),\\
+g(z)&=z\,g(1/z).
+\end{aligned}
+$$
+Examples of these *locally balanced* functions are $\sqrt z$, $z/(1+z)$ and $\min(1,z)$ [@chang2022mtm; @gagnon2023]. Local balance concerns the two directions of an edge in the proposal graph. The sums over the neighbourhoods need not be equal. Mixing results for particular model selection problems require conditions on that graph and the target. We cannot infer a factor of $k$ improvement for a tree posterior just by drawing $k$ candidates.
+
+With symmetric $q$ and two trial weights in target ratio $100:1$, selecting by target mass gives the first slot probability $100/101$. The square-root rule gives $10/11$. The difference matters on reversal. A move into a high-density region can leave the old tree with very little probability of selection among candidates drawn there. Both rules can be valid with their respective corrections.
+
+There is a small trap in simplifying the sums. For symmetric $q$, the scores $\sqrt{\gamma(y)}$ and $\sqrt{\gamma(y)/\gamma(x)}$ give identical forward slot probabilities. But the dropped divisor on reversal is $\sqrt{\gamma(y)}$. The ratio of **raw sums** is valid for the second convention. With the first, multiply the ratio of sums by $\sqrt{\gamma(y)/\gamma(x)}$. Subtracting a list-specific maximum on the log scale introduces the same bookkeeping issue. Retain that maximum in a log sum, or calculate normalised slot probabilities explicitly.
+
+### What if only the ranking uses the data subset?
+
+Replace $\gamma$ in $r$ by a common positive approximation $\widetilde\gamma$ to get $\widetilde r$. Use $g(\widetilde r)$ for selection. The simplification now stops one step earlier,
+$$
+\begin{aligned}
+\frac{s_r}{s_f}
+ &=\frac{g(1/\widetilde r)}{g(\widetilde r)}
+   \frac{S_f}{S_r}
+ =\frac{1}{\widetilde r}\frac{S_f}{S_r},\\
+R&=\frac{r}{\widetilde r}\frac{S_f}{S_r}.
+\end{aligned}
+$$
+With just one candidate $S_f/S_r=\widetilde r$. This gives a useful check. Dropping $r/\widetilde r$ would leave an ordinary Metropolis step for the approximation even at $k=1$. The error persists with several tries, as we can [measure on five taxa](rejuvenation.md).
+
+A predictor trained to estimate a **change** in log likelihood may return different magnitudes on reversal. The simplification requires reciprocal ratios. We can always go back to the actual slot probabilities for fixed, positive directional scores. Another option for a predictor $d(x,y)$ is to use $[d(x,y)-d(y,x)]/2$ as a log increment. This makes the increment antisymmetric at the cost of scoring both directions. It need not be a difference of global log densities for the pairwise cancellation to work.
+
+Here is a complete update for finite log targets and mutually reachable proposals. The callback `log_q(to, origin)` gives the log proposal probability or density. The deterministic function `score(to, origin)` returns a **log** selection weight. The input `log_x` is the cached exact log target at this stage. The algorithm permits separate local approximations at the two endpoints.
+
+```python
+from math import exp, log
+
+def gmtm(x, log_x, k, draw, log_q, score, target, rng):
+    def slots(points, origin):
+        a = [score(z, origin) for z in points]
+        top = max(a)
+        b = [v - top for v in a]
+        c = log(sum(exp(v) for v in b))
+        return [v - c for v in b]
+
+    Y = [draw(x, rng) for _ in range(k)]
+    f = slots(Y, x)
+    j = rng.choices(range(k), weights=[exp(v) for v in f])[0]
+    y = Y[j]
+    X = [x if i == j else draw(y, rng) for i in range(k)]
+    back = slots(X, y)
+    log_y = target(y)
+    log_R = (log_y - log_x + log_q(x, y) - log_q(y, x)
+             + back[j] - f[j])
+    if log(1 - rng.random()) < log_R:
+        return y, log_y
+    return x, log_x
+```
+
+For a topology proposal with invalid alternatives, define the proposal on the admissible support or explicitly account for failed draws. Repeating until a legal tree appears conditions on success. Its probability may depend on the starting tree. If a proxy has zeros on plausible trees, a finite floor on its log score can restore eligibility. The exact target still decides whether a tree is admissible.
+
+### Using one set twice
+
+There is a different way to avoid drawing a reference list. Suppose every draw is from a common independence density $q(v)$ positive on the target support. Write $a(v)=\gamma(v)/q(v)$. Draw $k$ fresh entries and select one with probabilities proportional to $a$. For an independent multiple-try Metropolis move we may keep the $k-1$ unselected entries as the reverse companions. Pair the forward list with the same list in which the selected slot is replaced by $x$. The factors for the shared entries cancel. If their total weight is $B$, the acceptance probability is
+$$
+\min\left(1,\frac{B+a(y)}{B+a(x)}\right).
+$$
+This particular pairing works because their generation law is identical in both directions. Copying the unused NNI neighbours of $x$ into a list of purported neighbours of $y$ generally fails even the support check.
+
+Iterated sampling–importance–resampling (i-SIR) also uses one set [@andrieu2018]. Insert the current point at a uniformly random index among $k+1$ slots and fill the others from $q$. At stationarity the joint density of the set and distinguished index $j$ is
+$$
+\frac{1}{k+1}\pi(v_j)\prod_{i\ne j}q(v_i).
+$$
+Factoring out the complete product of proposal densities leaves conditional index probabilities proportional to $a(v_j)$. Draw that index directly, including the possibility of selecting the old point. For one fresh candidate the probability of choosing it is $a(y)/[a(y)+a(x)]$. The one-try Metropolis rule instead takes $\min(1,a(y)/a(x))$.
+
+For target masses $(1/4,3/4)$ and uniform proposals, two **fresh** candidates followed by weighted selection give the second state probability $1/4+(1/2)(3/4)=5/8$. Including the current point and one fresh draw gives i-SIR transitions $3/8$ and $1/8$ in the two directions, with equal stationary flux $3/32$. Merely increasing a finite batch of fresh draws does not supply the missing invariance argument.
+
+We can also draw a common centre $c$ from $h(c\mid x)$ and generate the remaining slots from $h(\cdot\mid c)$. Repeating the factorisation conditional on $c$ gives index weights
+$$
+\gamma(v_j)\frac{h(c\mid v_j)}{h(v_j\mid c)}.
+$$
+Symmetry of $h$ reduces these to target weights. For a random walk choosing uniformly among the neighbours on an undirected graph, $h(c\mid v_j)$ is the reciprocal of the degree of $v_j$. Different degrees preclude that simplification. With correlated trials the joint generation law is essential [@glattholtz2024]. The [compound auxiliary Metropolis experiments](https://github.com/SFU-Stat-ML/cam-experiments/blob/15ee859bf5c8271af2c83dbd851b59a84af8ff20/experiments/banana_distribution/CAM_fullblock.jl#L85-L110) of Doig and Wang illustrate how a common reference can inform several candidates. A preliminary SMC run used to construct a reference distribution and a multiple-try move *within* an SMC run have different roles.

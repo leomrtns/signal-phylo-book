@@ -48,6 +48,8 @@ Drawing a fresh length at each site would lose the second term. This distinction
 
 In general we can draw $(T,\theta)$ from the posterior and simulate a replicate alignment under those parameters. For a posterior predictive check, compare a statistic such as the number of constant columns in the observed and replicate alignments. Apply the same recording rule to both. If constant columns were excluded before the analysis this particular check will tell us very little.
 
+Once we have drawn a sample from the prior, we can also introduce the likelihood gradually by [sequential Monte Carlo](sequential.md). That calculation estimates the evidence and uses the following Markov transitions to explore each intermediate distribution.
+
 ## How often should the chain stay put?
 
 Even without branch lengths there are $(2n-5)!!$ resolved unrooted trees on $n$ distinct tips. Instead of evaluating $p(D)$, we can estimate a posterior average by a time average. A Markov chain specifies a distribution for the next state given the present one. We design its transition kernel $P$ so that an input distributed as $\pi$ also has distribution $\pi$ after a step. This is stationarity. Using a chain to calculate integrals in this way is Markov chain Monte Carlo (MCMC).

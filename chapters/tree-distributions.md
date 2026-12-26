@@ -16,6 +16,8 @@ A rooted clade is a set of descendants. An unrooted split is an unordered divisi
 
 For [Markov chain samples](bayesian.md), include the iterations in which a proposed tree was rejected. For [reweighted gene trees](species.md) distinguish a topology's multiplicity from its importance weight per observation. Both enter its mass, but they play different roles in estimating the precision of a summary.
 
+In a [sequential Monte Carlo population](sequential.md), descendants of one original tree can later acquire different topologies. The number of different ancestors and the number of different trees are therefore two different measures of diversity.
+
 ## Point estimates as decisions
 
 Let $F(T)$ be the features of topology $T$ and $f_s=\Pr(s\in F(T))$. A feature means a non-trivial clade for rooted trees or a split for unrooted trees. For candidate $U$, expand its RF loss against a draw $T$,

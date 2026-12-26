@@ -126,6 +126,8 @@ When one continuous edge is shared and all others are fixed, numerical quadratur
 
 Consider two successive edges of mean length $0.25$ in the symmetric binary process with unit exit rate. With independent exponential durations the probability of a final match is $(1+1/1.5^2)/2=13/18$. A single exponential duration of mean $0.5$ gives $(1+1/2)/2=3/4$, while a fixed duration of $0.5$ gives $(1+e^{-1})/2$. The first answer also follows from a single gamma duration of shape two and mean $0.5$. The total mean alone cannot distinguish the three assumptions.
 
+The same distinction explains why [adding a tip with no observations](sequential.md) can change the evidence. Suppressing that tip joins two lengths. Their sum need not have the length distribution we assigned to the original edge.
+
 ## Software and data
 
 - `crpx_ctmc_transition_gamma()` in Core and `crpx_substitution_model_transition_gamma()` in General phylogenetics calculate averaged transitions. Zero mean gives the mathematical identity in these two raw transition functions. The common-law model constructor uses the positive grid floor at zero.

@@ -68,6 +68,8 @@ $$
 $$
 Sum the entries with $u\ne v$ and divide by the sum of all entries. Multiplying two separate marginal tree probabilities would lose the dependence induced by $Q$. Rescale messages by a common factor at each position to avoid underflow. For $J$ segments this takes $O(JH^2)$ operations for dense transitions, $O(JH)$ storage for forward messages and $O(H)$ for a rolling backward message, apart from the transition matrix. The difficulty is the number of labelled trees. Restricting the list to a few estimated trees also restricts the uncertainty we can report.
 
+An alternative is to sample paths one segment at a time. The [particle filter](sequential.md) uses the forward calculation to explain how an observation can guide the choice of the next tree. The backward calculation provides a check on the resulting estimates of earlier breakpoints.
+
 ## From columns to segments of DNA
 
 The recombination model described by @martins2008 divides the alignment at a fixed set of candidate boundaries. Each segment has one tree and can contain many columns. Consecutive segments with the same tree form a block. Two neighbours can have different substitution parameters even when they form part of the same block. A breakpoint inside a segment cannot be localised by this analysis. Finer grids make more locations available and change the number of opportunities for a change. For instance, halving every interval and keeping the quartet transition matrix would reduce the prior probability of no change across an old interval from 0.8 to $0.8^2$.

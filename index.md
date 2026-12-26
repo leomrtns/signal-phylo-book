@@ -20,6 +20,8 @@ For the example of the missing constant sites, see [likelihood and ancestral rec
 
 How often should an algorithm revisit a tree it has already sampled? We can calculate the [posterior probability of a quartet](chapters/bayesian.md) exactly, then try to recover it by proposing several trees at a time. With seven such characters we can be fairly certain that the [genealogy changes](chapters/mosaics.md) somewhere in the alignment while being quite unsure where to place a breakpoint.
 
+What would happen if we added a species with a completely missing sequence? The chapter on [sequential Monte Carlo](chapters/sequential.md) follows the change in the distribution of branch lengths. When many copies of a tree survive resampling, we can compare [several ways to move them](chapters/rejuvenation.md) on a problem small enough to calculate the error exactly.
+
 Other chapters begin with a table of measurements or a collection of distances. We can ask which observations have [unusual neighbours](chapters/neighbours.md), how well a [classification agrees with the distances](chapters/clustering.md), or which observations we would keep if we could afford to study [only a few](chapters/selection.md). On a phylogeny these questions lead to different ways of [assigning importance to individual taxa](chapters/taxa.md).
 
 One gene family may contain several copies in a species and none in another. We can try to [explain the history of the copies](chapters/reconciliation.md) or ask which [relationships between species](chapters/species.md) we can infer from them. With a distribution of possible trees, even the choice of [how to summarise them](chapters/tree-distributions.md) depends on which disagreements matter.

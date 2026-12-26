@@ -31,6 +31,8 @@ book:
         - chapters/bayesian.md
         - chapters/proposals.md
         - chapters/mosaics.md
+        - chapters/sequential.md
+        - chapters/rejuvenation.md
     - part: "Learning from observations"
       chapters:
         - chapters/neighbours.md
@@ -80,8 +82,8 @@ format:
     include-in-header:
       text: |
         \emergencystretch=3em
-        \RedeclareSectionCommand[tocbeforeskip=0.45em,tocindent=1.3em,tocnumwidth=2.1em,tocpagenumberwidth=2em]{chapter}
-        \RedeclareSectionCommand[tocbeforeskip=1.2em,tocnumwidth=2em,tocpagenumberwidth=2em]{part}
+        \RedeclareSectionCommand[tocbeforeskip=0.32em,tocindent=1.3em,tocnumwidth=2.1em,tocpagenumberwidth=2em]{chapter}
+        \RedeclareSectionCommand[tocbeforeskip=1.05em,tocnumwidth=2em,tocpagenumberwidth=2em]{part}
   epub:
     toc-depth: 2
     html-math-method: mathml
