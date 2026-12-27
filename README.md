@@ -17,12 +17,21 @@ Install [Quarto](https://quarto.org/docs/get-started/) to render the book. The f
 ```sh
 # Preview the website locally while editing.
 quarto preview --to html
-
 # Build the website and both downloads in _book/.
 quarto render
 ```
 
-Commit the Markdown, configuration, bibliography and figures to `main`. After checking the complete render, run `quarto publish gh-pages --no-render` from the same checkout to publish those files. GitHub Pages serves the root of `gh-pages`. A push to `main` alone changes the manuscript. The [Pages deployment](https://github.com/leomrtns/signal-phylo-book/actions) starts when the rendered branch changes.
+Commit the Markdown, configuration, bibliography and figures to `main`. 
+After checking the complete render, run `quarto publish gh-pages --no-render` from the same checkout to publish those files. 
+GitHub Pages serves the root of `gh-pages`. 
+A push to `main` only changes the repo, but without the `quarto publish gh-pages` the new site will not be deployed.  
+The [Pages deployment](https://github.com/leomrtns/signal-phylo-book/actions) starts when the rendered branch changes.
+
+So to make sure your changes go live:
+```
+quarto publish gh-pages
+git add .; git commit -m "updating book"; git push
+```
 
 ### Reading themes and figures
 

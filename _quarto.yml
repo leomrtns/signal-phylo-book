@@ -59,7 +59,6 @@ book:
     - text: '<i class="bi bi-globe" aria-hidden="true"></i> back to Leo Martins'
       href: https://leomrtns.github.io/
 
-
 lang: en-GB
 bibliography: references.bib
 link-citations: true
