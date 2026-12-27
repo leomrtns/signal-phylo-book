@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>20&nbsp; Diversity, placement and taxonomic groups – Signal and Noise in Phylogenetics</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,19 +59,19 @@ div.csl-indent {
 <link href="../chapters/selection.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b9c42a4774817a2b9bd8edb526facbf0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e20bfa2c35dc9221782c0e06cb91edd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -102,7 +107,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -125,6 +130,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -154,13 +160,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -255,6 +267,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -264,6 +277,7 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -277,13 +291,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/taxa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/taxa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -294,7 +308,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Signal and Noise in Phylogenetics</a> 
@@ -317,7 +331,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -336,13 +350,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Signals on trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -377,13 +388,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimating and sampling trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Estimating and sampling trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
@@ -442,13 +450,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Learning from observations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
@@ -477,13 +482,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diversity and uncertainty</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
@@ -506,13 +508,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Separating signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Separating signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
@@ -535,13 +534,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Gene families and computation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
@@ -570,11 +566,14 @@ div.csl-indent {
 </li>
     </ul>
     </div>
-</nav>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<hr>
+<p><a href="https://leomrtns.github.io/"><i class="bi bi-globe" aria-hidden="true"></i> Back to Leo Martins</a></p>
+</div></div></nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -587,10 +586,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/taxa.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/taxa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/taxa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Diversity, placement and taxonomic groups</span></h1>
 </div>
@@ -612,10 +611,10 @@ div.csl-indent {
 <p>If we can retain only a few tips of a phylogeny, an isolated tip may be particularly valuable. The same tip may be easy to place in every tree in a bootstrap sample. To decide which taxa to retain we need to distinguish the length of a path, the uncertainty about its position and the influence of a taxon on the rest of the tree.</p>
 <section id="what-changes-on-a-phylogenetic-tree" class="level2">
 <h2 class="anchored" data-anchor-id="what-changes-on-a-phylogenetic-tree">What changes on a phylogenetic tree?</h2>
-<p>Take a tree with non-negative branch lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>e</mi></msub><annotation encoding="application/x-tex">\ell_e</annotation></semantics></math>. Choose any vertex as an origin. For each tip write a vector with coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mo>ℓ</mo><mi>e</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{\ell_e}</annotation></semantics></math> on every edge of its path from the origin and zero elsewhere. In the squared Euclidean distance between two such vectors, the shared path cancels and the remaining terms sum to the patristic distance. Consequently the matrix of patristic distances can be passed directly as squared Euclidean distances to the simplex calculation. Squaring its entries again changes the geometry. Every tip with a positive terminal branch has a private positive coordinate when the origin is internal. Every such tip is a convex hull vertex, which explains why a hull alone may reduce very little.</p>
-<p>Phylogenetic diversity (PD) adds each edge in the subtree connecting the chosen tips once <span class="citation" data-cites="Faith1992">(<a href="../references.html#ref-Faith1992" role="doc-biblioref">Faith 1992</a>)</span>. In the rooted definition include the path to the biological root and exclude the stem above it. In the unrooted definition a singleton has diversity zero. This objective treats shared history differently from pairwise dispersion. If a selected set of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> tips places <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>e</mi></msub><annotation encoding="application/x-tex">m_e</annotation></semantics></math> tips on one side of edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>, the sum of all pairwise distances is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>e</mi></msub><msub><mo>ℓ</mo><mi>e</mi></msub><msub><mi>m</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_e \ell_e m_e(k-m_e)</annotation></semantics></math>. Unrooted PD counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mi>e</mi></msub><annotation encoding="application/x-tex">\ell_e</annotation></semantics></math> whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>m</mi><mi>e</mi></msub><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0&lt;m_e&lt;k</annotation></semantics></math>. An edge separating two large selected groups therefore receives many votes in total pair distance and only one in PD.</p>
-<p>For a single rooted tree, descendant sets are nested or disjoint. Within each subtree order the gains of selecting additional tips. The first tip earns the incoming edge as well as its own path. Later tips contribute previously uncovered edges only. Merge the sorted gain sequences of the children and add the incoming edge to the first gain. By induction each prefix is optimal for its size <span class="citation" data-cites="Steel2005 Pardi2005">(<a href="../references.html#ref-Steel2005" role="doc-biblioref">Steel 2005</a>; <a href="../references.html#ref-Pardi2005" role="doc-biblioref">Pardi and Goldman 2005</a>)</span>. Non-negative lengths preserve the ordering. Only the best path in a subtree can earn an additional ancestral edge, so propagate it upwards and sort the accumulated gains once, in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>+</mo><mi>n</mi><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(V+n\log n)</annotation></semantics></math> time for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> vertices and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tips.</p>
-<p>On an unrooted tree with no compulsory tip, start at a diameter endpoint with gain zero. The second tip completes a diameter <span class="citation" data-cites="Minh2006">(<a href="../references.html#ref-Minh2006" role="doc-biblioref">Minh, Klaere, and Haeseler 2006</a>)</span>. With compulsory tips start with their connecting paths. Forbidding a tip removes it from the eligible set. <code>crpx_tree_diversity_order()</code> produces optimal prefixes for feasible sizes. To establish whether a tip occurs in every optimum at one size, force the opposite membership and optimise again. Tie membership matters when many branches have identical lengths. Averaging PD over several rooted trees still gives a weighted coverage function. Incompatible descendant groups across trees remove the nesting argument for exact greedy optimality.</p>
+<p>Take a tree with non-negative branch lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>e</mi></msub><annotation encoding="application/x-tex">\ell_e</annotation></semantics></math>. Choose any vertex as an origin. For each tip write a vector with coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>ℓ</mi><mi>e</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{\ell_e}</annotation></semantics></math> on every edge of its path from the origin and zero elsewhere. In the squared Euclidean distance between two such vectors, the shared path cancels and the remaining terms sum to the patristic distance. Consequently the matrix of patristic distances can be passed directly as squared Euclidean distances to the simplex calculation. Squaring its entries again changes the geometry. Every tip with a positive terminal branch has a private positive coordinate when the origin is internal. Every such tip is a convex hull vertex, which explains why a hull alone may reduce very little.</p>
+<p>Phylogenetic diversity (PD) adds each edge in the subtree connecting the chosen tips once <span class="citation" data-cites="Faith1992">(<a href="../references.html#ref-Faith1992" role="doc-biblioref">Faith 1992</a>)</span>. In the rooted definition include the path to the biological root and exclude the stem above it. In the unrooted definition a singleton has diversity zero. This objective treats shared history differently from pairwise dispersion. If a selected set of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> tips places <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>e</mi></msub><annotation encoding="application/x-tex">m_e</annotation></semantics></math> tips on one side of edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>, the sum of all pairwise distances is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>e</mi></msub><msub><mi>ℓ</mi><mi>e</mi></msub><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_e \ell_e m_e(k-m_e)</annotation></semantics></math>. Unrooted PD counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>e</mi></msub><annotation encoding="application/x-tex">\ell_e</annotation></semantics></math> whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>m</mi><mi>e</mi></msub><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0&lt;m_e&lt;k</annotation></semantics></math>. An edge separating two large selected groups therefore receives many votes in total pair distance and only one in PD.</p>
+<p>For a single rooted tree, descendant sets are nested or disjoint. Within each subtree order the gains of selecting additional tips. The first tip earns the incoming edge as well as its own path. Later tips contribute previously uncovered edges only. Merge the sorted gain sequences of the children and add the incoming edge to the first gain. By induction each prefix is optimal for its size <span class="citation" data-cites="Steel2005 Pardi2005">(<a href="../references.html#ref-Steel2005" role="doc-biblioref">Steel 2005</a>; <a href="../references.html#ref-Pardi2005" role="doc-biblioref">Pardi and Goldman 2005</a>)</span>. Non-negative lengths preserve the ordering. Only the best path in a subtree can earn an additional ancestral edge, so propagate it upwards and sort the accumulated gains once, in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>+</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(V+n\log n)</annotation></semantics></math> time for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> vertices and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tips.</p>
+<p>On an unrooted tree with no compulsory tip, start at a diameter endpoint with gain zero. The second tip completes a diameter <span class="citation" data-cites="Minh2006">(<a href="../references.html#ref-Minh2006" role="doc-biblioref">Minh et al. 2006</a>)</span>. With compulsory tips start with their connecting paths. Forbidding a tip removes it from the eligible set. <code>crpx_tree_diversity_order()</code> produces optimal prefixes for feasible sizes. To establish whether a tip occurs in every optimum at one size, force the opposite membership and optimise again. Tie membership matters when many branches have identical lengths. Averaging PD over several rooted trees still gives a weighted coverage function. Incompatible descendant groups across trees remove the nesting argument for exact greedy optimality.</p>
 <p>We might also work backwards, repeatedly pruning a tip with a close relative and checking the length that remains, as in Treemmer <span class="citation" data-cites="Menardo2018">(<a href="../references.html#ref-Menardo2018" role="doc-biblioref">Menardo et al. 2018</a>)</span>. This is a practical way of reducing a large sample. The proof for adding tips depends on which ancestral paths are already covered. It does not establish optimality for arbitrary pruning rules.</p>
 </section>
 <section id="marginal-losses-and-fair-shares" class="level2">
@@ -632,8 +631,8 @@ Figure&nbsp;20.1: A rooted tree and the diversity retained by two possible pairs
 </figure>
 </div>
 <p>Keeping one tip from each side preserves more total length than keeping both close relatives. A long branch shared by A and B contributes just once to any subset.</p>
-<p>The Shapley value averages the marginal gain of a tip over uniformly random orders of entry. An edge of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math> leading to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> descendants contributes when the first such descendant appears. Each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math> of being first. The resulting rooted rule, Fair Proportion, allocates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\ell/m</annotation></semantics></math> to each <span class="citation" data-cites="Fuchs2015">(<a href="../references.html#ref-Fuchs2015" role="doc-biblioref">Fuchs and Jin 2015</a>)</span>. A and B therefore receive 5.5 each and C receives 5. The shares sum to 16. Choosing the two largest shares here gives precisely the suboptimal pair A and B.</p>
-<p>On an unrooted tree, the edge enters the connecting subtree when a tip arrives first on its side and another tip has already arrived on the opposite side. For a tip on a side of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tips the probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/m-1/n</annotation></semantics></math>, subtracting the event of being first overall <span class="citation" data-cites="Haake2008">(<a href="../references.html#ref-Haake2008" role="doc-biblioref">Haake, Kashiwada, and Su 2008</a>)</span>. Summing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>m</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(1/m-1/n)</annotation></semantics></math> over tips on both sides returns exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>. <code>crpx_tree_tip_diversity_shares()</code> computes the expectation by traversals in linear time.</p>
+<p>The Shapley value averages the marginal gain of a tip over uniformly random orders of entry. An edge of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math> leading to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> descendants contributes when the first such descendant appears. Each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math> of being first. The resulting rooted rule, Fair Proportion, allocates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\ell/m</annotation></semantics></math> to each <span class="citation" data-cites="Fuchs2015">(<a href="../references.html#ref-Fuchs2015" role="doc-biblioref">Fuchs and Jin 2015</a>)</span>. A and B therefore receive 5.5 each and C receives 5. The shares sum to 16. Choosing the two largest shares here gives precisely the suboptimal pair A and B.</p>
+<p>On an unrooted tree, the edge enters the connecting subtree when a tip arrives first on its side and another tip has already arrived on the opposite side. For a tip on a side of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> tips the probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/m-1/n</annotation></semantics></math>, subtracting the event of being first overall <span class="citation" data-cites="Haake2008">(<a href="../references.html#ref-Haake2008" role="doc-biblioref">Haake et al. 2008</a>)</span>. Summing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>m</mi><mo>−</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(1/m-1/n)</annotation></semantics></math> over tips on both sides returns exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>. <code>crpx_tree_tip_diversity_shares()</code> computes the expectation by traversals in linear time.</p>
 <p>Can outliers dominate PD? A single long isolated path can earn one large gain. Additional close relatives earn only their short private paths. Several unusual tips on independent long branches can consume much of the budget. Replicating identical tips on zero-length branches changes frequencies, neighbour scores and the sharing of credit, while leaving the maximum PD unchanged for a fixed feasible selection among the original taxa. Examine the gain curve and the number of distinct long paths before interpreting a high outlier count.</p>
 </section>
 <section id="placement-instability-across-trees" class="level2">
@@ -643,40 +642,40 @@ Figure&nbsp;20.1: A rooted tree and the diversity retained by two possible pairs
 <li>The decrease in Robinson–Foulds distance after deleting taxon <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> measures how many disagreements in nontrivial splits disappear. Two distinct splits may merge or become trivial. Gains for different taxa can describe the same discrepancy.</li>
 <li>Minimum-cost split matching attributes each matched difference to the tips on the smaller side of the exclusive OR between split rows. Tied orientations can split the attribution evenly. The resulting scores sum to the assignment cost. Deleting a tip and optimising the matching again can give a different answer.</li>
 <li>Approximate subtree prune and regraft distance records which groups were pruned. Comparing both directions gives an involvement frequency for each tip. This is sensitive to heuristic choices and ties.</li>
-<li>For path differences <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\Delta_{ij}</annotation></semantics></math>, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msubsup><mi>Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">B=\sum_{i&lt;j}\Delta_{ij}^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msubsup><mi>Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Q_i=\sum_{j\ne i}\Delta_{ij}^2</annotation></semantics></math>. Omitting all pairs involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> decreases Euclidean discrepancy by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>B</mi></msqrt><mo>−</mo><msqrt><mrow><mi>B</mi><mo>−</mo><msub><mi>Q</mi><mi>i</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt B-\sqrt{B-Q_i}</annotation></semantics></math>. Contracting paths preserves measured lengths. Counting edges after contraction would also change some surviving distances.</li>
+<li>For path differences <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\Delta_{ij}</annotation></semantics></math>, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">B=\sum_{i&lt;j}\Delta_{ij}^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">Q_i=\sum_{j\ne i}\Delta_{ij}^2</annotation></semantics></math>. Omitting all pairs involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> decreases Euclidean discrepancy by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>B</mi></msqrt><mo>−</mo><msqrt><mrow><mi>B</mi><mo>−</mo><msub><mi>Q</mi><mi>i</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt B-\sqrt{B-Q_i}</annotation></semantics></math>. Contracting paths preserves measured lengths. Counting edges after contraction would also change some surviving distances.</li>
 <li>Among tied maximum agreement subtrees, count the fraction that omit a taxon. With two incompatible unrooted quartets, every three-tip subset agrees and every taxon has exclusion fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>. If enumeration stops early this fraction describes only returned optima.</li>
 </ul>
-<p>For sample entries with multiplicities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> and total <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, averaging across unordered draws gives each distinct entry pair weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_iw_j/\binom N2</annotation></semantics></math>. Copies of a single entry contribute zero disagreement and count in the denominator. A fixed-reference analysis costs fewer comparisons but asks about disagreement with that reference. Keep the scoring criterion, reference, multiplicities and tie rule with any rank vector. RogueNaRok and information-based rogue detection instead study the quality of the resulting consensus <span class="citation" data-cites="Aberer2013 Smith2022">(<a href="../references.html#ref-Aberer2013" role="doc-biblioref">Aberer, Krompass, and Stamatakis 2013</a>; <a href="../references.html#ref-Smith2022" role="doc-biblioref">Smith 2022</a>)</span>. A tip that improves one criterion need not improve another.</p>
+<p>For sample entries with multiplicities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math> and total <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, averaging across unordered draws gives each distinct entry pair weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_iw_j/\binom N2</annotation></semantics></math>. Copies of a single entry contribute zero disagreement and count in the denominator. A fixed-reference analysis costs fewer comparisons but asks about disagreement with that reference. Keep the scoring criterion, reference, multiplicities and tie rule with any rank vector. RogueNaRok and information-based rogue detection instead study the quality of the resulting consensus <span class="citation" data-cites="Aberer2013 Smith2022">(<a href="../references.html#ref-Aberer2013" role="doc-biblioref">Aberer et al. 2013</a>; <a href="../references.html#ref-Smith2022" role="doc-biblioref">Smith 2022</a>)</span>. A tip that improves one criterion need not improve another.</p>
 </section>
 <section id="tanglegrams-and-the-smallest-set-of-removals" class="level2">
 <h2 class="anchored" data-anchor-id="tanglegrams-and-the-smallest-set-of-removals">Tanglegrams and the smallest set of removals</h2>
-<p>In a tanglegram we draw two trees facing one another and connect corresponding tips <span class="citation" data-cites="Fernau2005">(<a href="../references.html#ref-Fernau2005" role="doc-biblioref">Fernau, Kaufmann, and Poths 2005</a>)</span>. One-to-one links compare ordinary trees. Several gene copies can also link to the same species. Only pairs with distinct endpoints on both sides are eligible to cross. Dividing by the number of eligible pairs gives a fraction. Distinct trees can have zero crossings because they permit a common linear order. This rules out crossing count as a metric of topology.</p>
-<p>Fix the second tree’s order. For a link <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(a)</annotation></semantics></math> denote its endpoint rank there. Placing child block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> before block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi>B</mi></mrow></msub><mn>𝟏</mn><mrow><mo stretchy="true" form="prefix">[</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">C(A,B)=\sum_{a\in A,b\in B}\mathbf1[r(a)&gt;r(b)]</annotation></semantics></math>. Each pair of links with distinct first endpoints contributes at exactly one lowest common ancestor on the first tree. Rotating a child leaves its descendant set unchanged. A postorder pass can therefore solve the fixed-opposite-order problem exactly on a rooted binary tree by independently choosing the cheaper of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(A,B)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C(B,A)</annotation></semantics></math> at each node. Merging sorted rank lists counts inversions during the traversal.</p>
-<p>At a multifurcation, try each child <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> as the final block of a subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and minimise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(S\setminus\{j\})+\sum_{i\in S\setminus\{j\}}C(i,j)</annotation></semantics></math>. This dynamic programme costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><msup><mn>2</mn><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(d^2 2^d)</annotation></semantics></math> for degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> after obtaining pair costs. Curupixá uses it in ordinary passes up to ten children and can order large multifurcations by mean opposite rank. If we allow both orders to change, finding a global minimum can be difficult even on binary trees <span class="citation" data-cites="Buchin2012">(<a href="../references.html#ref-Buchin2012" role="doc-biblioref">Buchin et al. 2012</a>)</span>. Alternating the two optimisations until neither order improves the score gives a local solution. Additional search can sometimes certify optimality. An unrooted tree permits cuts of a circular order. Moving the first tip to the end changes only the crossings incident on it, so all cuts of a given order can be scored cheaply.</p>
+<p>In a tanglegram we draw two trees facing one another and connect corresponding tips <span class="citation" data-cites="Fernau2005">(<a href="../references.html#ref-Fernau2005" role="doc-biblioref">Fernau et al. 2005</a>)</span>. One-to-one links compare ordinary trees. Several gene copies can also link to the same species. Only pairs with distinct endpoints on both sides are eligible to cross. Dividing by the number of eligible pairs gives a fraction. Distinct trees can have zero crossings because they permit a common linear order. This rules out crossing count as a metric of topology.</p>
+<p>Fix the second tree’s order. For a link <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(a)</annotation></semantics></math> denote its endpoint rank there. Placing child block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> before block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi>B</mi></mrow></msub><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">C(A,B)=\sum_{a\in A,b\in B}\mathbf1[r(a)&gt;r(b)]</annotation></semantics></math>. Each pair of links with distinct first endpoints contributes at exactly one lowest common ancestor on the first tree. Rotating a child leaves its descendant set unchanged. A postorder pass can therefore solve the fixed-opposite-order problem exactly on a rooted binary tree by independently choosing the cheaper of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(A,B)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>,</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(B,A)</annotation></semantics></math> at each node. Merging sorted rank lists counts inversions during the traversal.</p>
+<p>At a multifurcation, try each child <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> as the final block of a subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and minimise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow></msub><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(S\setminus\{j\})+\sum_{i\in S\setminus\{j\}}C(i,j)</annotation></semantics></math>. This dynamic programme costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>d</mi><mn>2</mn></msup><msup><mn>2</mn><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(d^2 2^d)</annotation></semantics></math> for degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> after obtaining pair costs. Curupixá uses it in ordinary passes up to ten children and can order large multifurcations by mean opposite rank. If we allow both orders to change, finding a global minimum can be difficult even on binary trees <span class="citation" data-cites="Buchin2012">(<a href="../references.html#ref-Buchin2012" role="doc-biblioref">Buchin et al. 2012</a>)</span>. Alternating the two optimisations until neither order improves the score gives a local solution. Additional search can sometimes certify optimality. An unrooted tree permits cuts of a circular order. Moving the first tip to the end changes only the crossings incident on it, so all cuts of a given order can be scored cheaply.</p>
 <p>Three different removal questions arise. Counting incident crossings measures participation in the current layout. Deleting one tip and reoptimising measures its influence on the attainable score. For a fixed one-to-one layout, retaining as many tips as possible with zero crossings is a longest increasing subsequence problem. For opposite ranks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1,3,4,2,5,7,8,6</annotation></semantics></math>, keeping <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1,3,4,5,7,8</annotation></semantics></math> removes only two tips. With multiple links, a tip occupies the interval of ranks from its smallest to largest endpoint. Consecutive retained intervals may touch at a shared endpoint. Removing a species removes every incident copy. If the trees can also be reordered, the fixed-layout optimum supplies a feasible solution and a new optimisation problem remains.</p>
 </section>
 <section id="taxonomic-labels-and-the-70s-example" class="level2">
 <h2 class="anchored" data-anchor-id="taxonomic-labels-and-the-70s-example">Taxonomic labels and the 70S example</h2>
-<p>The study of taxonomic resolution with the ribosomal RNA operon <span class="citation" data-cites="Martins2020">(<a href="../references.html#ref-Martins2020" role="doc-biblioref">Oliveira Martins et al. 2020</a>)</span> and its <a href="https://github.com/quadram-institute-bioscience/70S-resolution/blob/eea65e285b42f0505a80900c2604e3cb05d135b6/028.monophyly_scores.ipynb">analysis notebook</a> illustrate two independent checks of a marker tree. One measures group separation by silhouette using patristic distances and path edge counts. The notebook records the 5th, 25th, 50th and 75th percentiles and the fraction of strictly positive widths. The second examines monophyly. For a group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>, take the smallest rooted clade containing it and divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>G</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|G|</annotation></semantics></math> by the number of tips in that clade. A group can occupy a pure clade with considerable internal divergence. A silhouette and a clade purity score need not rank markers identically. A biological root is required for that clade definition.</p>
-<p>The original matrix approach computes many distances that will only be summed. For group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>g</mi></msub><annotation encoding="application/x-tex">N_g</annotation></semantics></math> define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></msub><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_g(v)=\sum_{i\in g}d(v,i)</annotation></semantics></math>. Moving from parent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> to child <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> across length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math> shortens the paths to the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_g(v)</annotation></semantics></math> members below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> and lengthens all others. Therefore <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>g</mi></msub><mo>−</mo><mn>2</mn><msub><mi>m</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>The study of taxonomic resolution with the ribosomal RNA operon <span class="citation" data-cites="Martins2020">(<a href="../references.html#ref-Martins2020" role="doc-biblioref">Oliveira Martins et al. 2020</a>)</span> and its <a href="https://github.com/quadram-institute-bioscience/70S-resolution/blob/eea65e285b42f0505a80900c2604e3cb05d135b6/028.monophyly_scores.ipynb">analysis notebook</a> illustrate two independent checks of a marker tree. One measures group separation by silhouette using patristic distances and path edge counts. The notebook records the 5th, 25th, 50th and 75th percentiles and the fraction of strictly positive widths. The second examines monophyly. For a group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>, take the smallest rooted clade containing it and divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>G</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|G|</annotation></semantics></math> by the number of tips in that clade. A group can occupy a pure clade with considerable internal divergence. A silhouette and a clade purity score need not rank markers identically. A biological root is required for that clade definition.</p>
+<p>The original matrix approach computes many distances that will only be summed. For group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>g</mi></msub><annotation encoding="application/x-tex">N_g</annotation></semantics></math> define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>g</mi></mrow></msub><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_g(v)=\sum_{i\in g}d(v,i)</annotation></semantics></math>. Moving from parent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> to child <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> across length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math> shortens the paths to the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_g(v)</annotation></semantics></math> members below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> and lengthens all others. Therefore <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>D</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℓ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>g</mi></msub><mo>−</mo><mn>2</mn><msub><mi>m</mi><mi>g</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 D_g(v)=D_g(u)+\ell\left(N_g-2m_g(v)\right).
-</annotation></semantics></math> One postorder traversal supplies descendant counts and the starting sum. A preorder traversal then gives every tip’s sum. Curupixá computes equivalent contributions from ancestors and siblings to avoid numerical cancellation on a long shared path. Processing one group at a time costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(kV)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math> scratch for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> groups, apart from results. The full matrix of sums is available through <code>crpx_tree_group_distance_sums()</code>. For silhouettes alone <code>crpx_tree_silhouette()</code> retains only the tip summaries.</p>
-<p>Divide a tip’s own-group sum by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>g</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_g-1</annotation></semantics></math>, because its own zero distance contributes no comparison, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> be the minimum competing group mean. The width is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(b_i-a_i)/\max(a_i,b_i)</annotation></semantics></math>, with zero for singleton groups and for two zero means. On the unrooted quartet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">AB|CD</annotation></semantics></math> with terminal lengths 1 and internal length 4, the two pairs have within-group distance 2, between-group distance 6 and width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> at every tip. The total PD is 8 and every unrooted diversity share is 2.</p>
+</annotation></semantics></math> One postorder traversal supplies descendant counts and the starting sum. A preorder traversal then gives every tip’s sum. Curupixá computes equivalent contributions from ancestors and siblings to avoid numerical cancellation on a long shared path. Processing one group at a time costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(kV)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math> scratch for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> groups, apart from results. The full matrix of sums is available through <code>crpx_tree_group_distance_sums()</code>. For silhouettes alone <code>crpx_tree_silhouette()</code> retains only the tip summaries.</p>
+<p>Divide a tip’s own-group sum by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>g</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_g-1</annotation></semantics></math>, because its own zero distance contributes no comparison, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> be the minimum competing group mean. The width is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b_i-a_i)/\max(a_i,b_i)</annotation></semantics></math>, with zero for singleton groups and for two zero means. On the unrooted quartet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">AB|CD</annotation></semantics></math> with terminal lengths 1 and internal length 4, the two pairs have within-group distance 2, between-group distance 6 and width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> at every tip. The total PD is 8 and every unrooted diversity share is 2.</p>
 <p>Using edge counts answers a different question about separation by topology. When an unrooted edge is split in two to provide a storage root, Curupixá counts each half as half an edge. Measured lengths require a complete non-negative annotation. Multifurcations can be retained throughout. These conventions matter when reproducing historical results with different tree libraries.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Aberer2013" class="csl-entry" role="listitem">
 Aberer, Andre J., Denis Krompass, and Alexandros Stamatakis. 2013. <span>‘Pruning Rogue Taxa Improves Phylogenetic Accuracy: An Efficient Algorithm and Webservice’</span>. <em>Systematic Biology</em> 62 (1): 162–66. <a href="https://doi.org/10.1093/sysbio/sys078">https://doi.org/10.1093/sysbio/sys078</a>.
 </div>
 <div id="ref-Buchin2012" class="csl-entry" role="listitem">
-Buchin, Kevin, Maike Buchin, Jaroslaw Byrka, Martin Nöllenburg, Yoshio Okamoto, Rodrigo I. Silveira, and Alexander Wolff. 2012. <span>‘Drawing (Complete) Binary Tanglegrams - Hardness, Approximation, Fixed-Parameter Tractability’</span>. <em>Algorithmica</em> 62 (1–2): 309–32. <a href="https://doi.org/10.1007/s00453-010-9456-3">https://doi.org/10.1007/s00453-010-9456-3</a>.
+Buchin, Kevin, Maike Buchin, Jaroslaw Byrka, et al. 2012. <span>‘Drawing (Complete) Binary Tanglegrams - Hardness, Approximation, Fixed-Parameter Tractability’</span>. <em>Algorithmica</em> 62 (1–2): 309–32. <a href="https://doi.org/10.1007/s00453-010-9456-3">https://doi.org/10.1007/s00453-010-9456-3</a>.
 </div>
 <div id="ref-Faith1992" class="csl-entry" role="listitem">
 Faith, Daniel P. 1992. <span>‘Conservation Evaluation and Phylogenetic Diversity’</span>. <em>Biological Conservation</em> 61 (1): 1–10. <a href="https://doi.org/10.1016/0006-3207(92)91201-3">https://doi.org/10.1016/0006-3207(92)91201-3</a>.
 </div>
 <div id="ref-Fernau2005" class="csl-entry" role="listitem">
-Fernau, Henning, Michael Kaufmann, and Mathias Poths. 2005. <span>‘Comparing Trees via Crossing Minimization’</span>. In <em>Foundations of Software Technology and Theoretical Computer Science</em>, 457–69. <a href="https://doi.org/10.1007/11590156_37">https://doi.org/10.1007/11590156_37</a>.
+Fernau, Henning, Michael Kaufmann, and Mathias Poths. 2005. <span>‘Comparing Trees via Crossing Minimization’</span>. <em>Foundations of Software Technology and Theoretical Computer Science</em>, 457–69. <a href="https://doi.org/10.1007/11590156_37">https://doi.org/10.1007/11590156_37</a>.
 </div>
 <div id="ref-Fuchs2015" class="csl-entry" role="listitem">
 Fuchs, Michael, and Emma Yu Jin. 2015. <span>‘Equality of <span>Shapley</span> Value and Fair Proportion Index in Phylogenetic Trees’</span>. <em>Journal of Mathematical Biology</em> 71 (5): 1133–47. <a href="https://doi.org/10.1007/s00285-014-0853-0">https://doi.org/10.1007/s00285-014-0853-0</a>.
@@ -685,7 +684,7 @@ Fuchs, Michael, and Emma Yu Jin. 2015. <span>‘Equality of <span>Shapley</span>
 Haake, Claus-Jochen, Akemi Kashiwada, and Francis Edward Su. 2008. <span>‘The <span>Shapley</span> Value of Phylogenetic Trees’</span>. <em>Journal of Mathematical Biology</em> 56 (4): 479–97. <a href="https://doi.org/10.1007/s00285-007-0126-2">https://doi.org/10.1007/s00285-007-0126-2</a>.
 </div>
 <div id="ref-Menardo2018" class="csl-entry" role="listitem">
-Menardo, Fabrizio, Chloé Loiseau, Daniela Brites, Mireia Coscolla, Sebastian M. Gygli, Liliana K. Rutaihwa, Andrej Trauner, Christian Beisel, Sonia Borrell, and Sebastien Gagneux. 2018. <span>‘<span>Treemmer</span>: A Tool to Reduce Large Phylogenetic Datasets with Minimal Loss of Diversity’</span>. <em>BMC Bioinformatics</em> 19 (1): 164. <a href="https://doi.org/10.1186/s12859-018-2164-8">https://doi.org/10.1186/s12859-018-2164-8</a>.
+Menardo, Fabrizio, Chloé Loiseau, Daniela Brites, et al. 2018. <span>‘<span>Treemmer</span>: A Tool to Reduce Large Phylogenetic Datasets with Minimal Loss of Diversity’</span>. <em>BMC Bioinformatics</em> 19 (1): 164. <a href="https://doi.org/10.1186/s12859-018-2164-8">https://doi.org/10.1186/s12859-018-2164-8</a>.
 </div>
 <div id="ref-Minh2006" class="csl-entry" role="listitem">
 Minh, Bui Quang, Steffen Klaere, and Arndt von Haeseler. 2006. <span>‘Phylogenetic Diversity Within Seconds’</span>. <em>Systematic Biology</em> 55 (5): 769–73. <a href="https://doi.org/10.1080/10635150600981604">https://doi.org/10.1080/10635150600981604</a>.
@@ -742,15 +741,50 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -829,7 +863,8 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -838,8 +873,69 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -853,6 +949,7 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1015,44 +1112,54 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1151,7 +1258,10 @@ Steel, Mike. 2005. <span>‘Phylogenetic Diversity and the Greedy Algorithm’</
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/selection.html" class="pagination-link" aria-label="Representing a sample with fewer observations">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></span>

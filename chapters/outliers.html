@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>16&nbsp; Outlier scores and isolation forests – Signal and Noise in Phylogenetics</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,19 +59,19 @@ div.csl-indent {
 <link href="../chapters/neighbours.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b9c42a4774817a2b9bd8edb526facbf0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e20bfa2c35dc9221782c0e06cb91edd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -102,7 +107,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -125,6 +130,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -154,13 +160,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -255,6 +267,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -264,6 +277,7 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -277,13 +291,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/outliers.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/outliers.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -294,7 +308,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Signal and Noise in Phylogenetics</a> 
@@ -317,7 +331,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -336,13 +350,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Signals on trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -377,13 +388,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimating and sampling trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Estimating and sampling trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
@@ -442,13 +450,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Learning from observations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
@@ -477,13 +482,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diversity and uncertainty</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
@@ -506,13 +508,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Separating signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Separating signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
@@ -535,13 +534,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Gene families and computation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
@@ -570,11 +566,14 @@ div.csl-indent {
 </li>
     </ul>
     </div>
-</nav>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<hr>
+<p><a href="https://leomrtns.github.io/"><i class="bi bi-globe" aria-hidden="true"></i> Back to Leo Martins</a></p>
+</div></div></nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -589,10 +588,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/outliers.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/outliers.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/outliers.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Outlier scores and isolation forests</span></h1>
 </div>
@@ -630,11 +629,11 @@ Figure&nbsp;16.1: Unusual marginal values, unusual combinations and changes in g
 </section>
 <section id="robust-univariate-scales" class="level2">
 <h2 class="anchored" data-anchor-id="robust-univariate-scales">Robust univariate scales</h2>
-<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> be the sample median and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mo>median</mo><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">D=\operatorname{median}_i|x_i-m|</annotation></semantics></math> the median absolute deviation. For a standard normal variable, the median of its absolute value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Φ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.75</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><mn>0.67449</mn></mrow><annotation encoding="application/x-tex">\Phi^{-1}(0.75)\simeq0.67449</annotation></semantics></math>. A modified z score is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mn>0.67449</mn><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi></mrow><mi>D</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> be the sample median and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">D=\operatorname{median}_i|x_i-m|</annotation></semantics></math> the median absolute deviation. For a standard normal variable, the median of its absolute value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="normal">Φ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0.75</mn><mo stretchy="false" form="postfix">)</mo><mo>≃</mo><mn>0.67449</mn></mrow><annotation encoding="application/x-tex">\Phi^{-1}(0.75)\simeq0.67449</annotation></semantics></math>. A modified z score is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mn>0.67449</mn><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi></mrow><mi>D</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 z_i=0.67449\frac{x_i-m}{D}.
-</annotation></semantics></math> This provides a comparable distance in units of normal standard deviations under a reference model. Skew or discrete values can make both tails behave very differently. The interquartile range <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>Q</mi><mn>0.75</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub></mrow><annotation encoding="application/x-tex">I=Q_{0.75}-Q_{0.25}</annotation></semantics></math> gives another scale. Define a signed excess to be zero in the central interval and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">(x-Q_{0.25})/I</annotation></semantics></math> below it or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>Q</mi><mn>0.75</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">(x-Q_{0.75})/I</annotation></semantics></math> above it. Its absolute value exceeds 1.5 outside the ordinary Tukey fences. The sample quartile convention affects small samples. Curupixá’s projection functions interpolate linearly at position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">(n-1)p</annotation></semantics></math> with zero-based indexing.</p>
-<p>Consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,2,2,8)</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=0</annotation></semantics></math>. Adding an arbitrary epsilon creates a score that depends on the measurement unit. One transparent convention returns zero at the centre and signed infinity for other observations. A second possibility is to use empirical ranks with ties. A third uses a count model if the repeated value is intrinsic to the observation process.</p>
-<p>For scales that use pair differences, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=\lfloor n/2\rfloor+1</annotation></semantics></math>. Rousseeuw and Croux defined two scales from pairwise differences <span class="citation" data-cites="Rousseeuw1993">(<a href="../references.html#ref-Rousseeuw1993" role="doc-biblioref">Rousseeuw and Croux 1993</a>)</span>. The constants below give consistency for the standard deviation under normal sampling. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>Q</mi><mi>n</mi></msub><mo>=</mo><mn>2.21914</mn><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>:</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>h</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mn>1.1926</mn><mspace width="0.167em"></mspace><msub><mo>lowmed</mo><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mo>highmed</mo><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+</annotation></semantics></math> This provides a comparable distance in units of normal standard deviations under a reference model. Skew or discrete values can make both tails behave very differently. The interquartile range <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>Q</mi><mn>0.75</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub></mrow><annotation encoding="application/x-tex">I=Q_{0.75}-Q_{0.25}</annotation></semantics></math> gives another scale. Define a signed excess to be zero in the central interval and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">(x-Q_{0.25})/I</annotation></semantics></math> below it or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>Q</mi><mn>0.75</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">(x-Q_{0.75})/I</annotation></semantics></math> above it. Its absolute value exceeds 1.5 outside the ordinary Tukey fences. The sample quartile convention affects small samples. Curupixá’s projection functions interpolate linearly at position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">(n-1)p</annotation></semantics></math> with zero-based indexing.</p>
+<p>Consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,2,2,8)</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D=0</annotation></semantics></math>. Adding an arbitrary epsilon creates a score that depends on the measurement unit. One transparent convention returns zero at the centre and signed infinity for other observations. A second possibility is to use empirical ranks with ties. A third uses a count model if the repeated value is intrinsic to the observation process.</p>
+<p>For scales that use pair differences, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=\lfloor n/2\rfloor+1</annotation></semantics></math>. Rousseeuw and Croux defined two scales from pairwise differences <span class="citation" data-cites="Rousseeuw1993">(<a href="../references.html#ref-Rousseeuw1993" role="doc-biblioref">Rousseeuw and Croux 1993</a>)</span>. The constants below give consistency for the standard deviation under normal sampling. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>Q</mi><mi>n</mi></msub><mo>=</mo><mn>2.21914</mn><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>:</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><msub><mo stretchy="false" form="postfix">}</mo><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>h</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mn>1.1926</mn><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">lowmed</mi><mo>⁡</mo></mrow><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">highmed</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{gathered}
 Q_n=2.21914\{|x_i-x_j|:i&lt;j\}_{(\binom h2)},\\
 S_n=1.1926\,\operatorname{lowmed}_i\,\operatorname{highmed}_j|x_i-x_j|.
@@ -644,27 +643,27 @@ S_n=1.1926\,\operatorname{lowmed}_i\,\operatorname{highmed}_j|x_i-x_j|.
 </section>
 <section id="empirical-tails-and-projections" class="level2">
 <h2 class="anchored" data-anchor-id="empirical-tails-and-projections">Empirical tails and projections</h2>
-<p>For a query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and reference column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>j</mi><mo>−</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">F_j^-(x)=\#\{X_{ij}\le x_j\}/n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>j</mi><mo>+</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">F_j^+(x)=\#\{X_{ij}\ge x_j\}/n</annotation></semantics></math>. Both count an exact tie. Summing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>log</mo><msubsup><mi>F</mi><mi>j</mi><mo>−</mo></msubsup></mrow><annotation encoding="application/x-tex">-\log F_j^-</annotation></semantics></math> over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> measures joint lower-tail extremeness under a product approximation. Sum the upper-tail costs separately and form a third sum using the observed direction of skew in each column. Empirical cumulative distribution function outlier detection (ECOD) uses the largest of the three sums <span class="citation" data-cites="Li2023">(<a href="../references.html#ref-Li2023" role="doc-biblioref">Li et al. 2023</a>)</span>. Curupixá uses the more extreme tail in a direction with numerically zero skew. Outside the range, one cost is infinite. Keeping the inclusive counts allows the caller to apply an explicit smoothing convention if a finite ranking among such observations matters.</p>
+<p>For a query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and reference column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>j</mi><mo>−</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">F_j^-(x)=\#\{X_{ij}\le x_j\}/n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>j</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>#</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">F_j^+(x)=\#\{X_{ij}\ge x_j\}/n</annotation></semantics></math>. Both count an exact tie. Summing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msubsup><mi>F</mi><mi>j</mi><mo>−</mo></msubsup></mrow><annotation encoding="application/x-tex">-\log F_j^-</annotation></semantics></math> over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> measures joint lower-tail extremeness under a product approximation. Sum the upper-tail costs separately and form a third sum using the observed direction of skew in each column. Empirical cumulative distribution function outlier detection (ECOD) uses the largest of the three sums <span class="citation" data-cites="Li2023">(<a href="../references.html#ref-Li2023" role="doc-biblioref">Li et al. 2023</a>)</span>. Curupixá uses the more extreme tail in a direction with numerically zero skew. Outside the range, one cost is infinite. Keeping the inclusive counts allows the caller to apply an explicit smoothing convention if a finite ranking among such observations matters.</p>
 <p>Interpret the score as a ranking. Even under independent continuous uniform ranks a sum of negative logarithms has its own distribution. Selecting the maximum of three dependent sums changes it further. Duplicating one feature reweights its contribution. Copula-based outlier detection (COPOD) also uses empirical marginal ranks to estimate tail probabilities <span class="citation" data-cites="Li2020">(<a href="../references.html#ref-Li2020" role="doc-biblioref">Li et al. 2020</a>)</span>. Estimating the full joint copula in high dimension requires substantially more data. An empirical product of marginal tails alone does not learn an arbitrary dependence structure.</p>
-<p>Choose directions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">v_1,\ldots,v_m</annotation></semantics></math> and compute the same marginal summaries after projecting the training rows and query onto each. A useful contrast for two related measurements is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1)</annotation></semantics></math>. A value large in both coordinates can be typical for their difference, and two ordinary measurements can yield an extreme difference. The maximum standardised deviation over the chosen directions estimates Stahel–Donoho outlyingness. The population of directions in the definition consists of all unit vectors <span class="citation" data-cites="Zuo2003">(<a href="../references.html#ref-Zuo2003" role="doc-biblioref">Zuo 2003</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>sup</mo><mi>v</mi></munder><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>v</mi><mi>T</mi></msup><mi>x</mi><mo>−</mo><mo>median</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo>MAD</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>Choose directions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">v_1,\ldots,v_m</annotation></semantics></math> and compute the same marginal summaries after projecting the training rows and query onto each. A useful contrast for two related measurements is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1)</annotation></semantics></math>. A value large in both coordinates can be typical for their difference, and two ordinary measurements can yield an extreme difference. The maximum standardised deviation over the chosen directions estimates Stahel–Donoho outlyingness. The population of directions in the definition consists of all unit vectors <span class="citation" data-cites="Zuo2003">(<a href="../references.html#ref-Zuo2003" role="doc-biblioref">Zuo 2003</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">sup</mi><mi>v</mi></munder><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>v</mi><mi>T</mi></msup><mi>x</mi><mo>−</mo><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mrow><mi mathvariant="normal">MAD</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 O(x)=\sup_v\frac{|v^Tx-\operatorname{median}(v^TX)|}{\operatorname{MAD}(v^TX)}.
-</annotation></semantics></math> Finite directions give a lower bound on this supremum before scaling. For Tukey depth take the infimum over directions of the smaller of the two inclusive tail fractions <span class="citation" data-cites="Tukey1975">(<a href="../references.html#ref-Tukey1975" role="doc-biblioref">Tukey 1975</a>)</span>. A finite search then gives an upper bound. Projection depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>O</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(1+O)</annotation></semantics></math> and half-space depth have different definitions. In high dimension the search over directions is the substantive approximation. Sparse random directions reduce the number of nonzero loadings. Coordinate axes, principal axes and scientifically meaningful contrasts often provide a useful start. A data-adaptive choice of directions must also be fitted independently of any later calibration observations.</p>
-<p>The Lightweight On-line Detector of Anomalies (LODA) estimates one histogram per random projection <span class="citation" data-cites="Pevny2016">(<a href="../references.html#ref-Pevny2016" role="doc-biblioref">Pevný 2016</a>)</span>. For bin width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> and count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, the density estimate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/(nw)</annotation></semantics></math>. Average its negative log over the chosen directions. Small bins reveal local gaps but give unstable estimates and many empty bins. A bin of width larger than the occupied range can produce very little discrimination. <code>crpx_projection_histogram_score()</code> provides a fixed-reference version with explicit equal-width bins on each observed interval. It reuses sorted projections for different numbers of bins. An extrapolated value gives infinite surprise. A streaming version with adaptive binning and forgetting would require an additional policy for drift.</p>
+</annotation></semantics></math> Finite directions give a lower bound on this supremum before scaling. For Tukey depth take the infimum over directions of the smaller of the two inclusive tail fractions <span class="citation" data-cites="Tukey1975">(<a href="../references.html#ref-Tukey1975" role="doc-biblioref">Tukey 1975</a>)</span>. A finite search then gives an upper bound. Projection depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(1+O)</annotation></semantics></math> and half-space depth have different definitions. In high dimension the search over directions is the substantive approximation. Sparse random directions reduce the number of nonzero loadings. Coordinate axes, principal axes and scientifically meaningful contrasts often provide a useful start. A data-adaptive choice of directions must also be fitted independently of any later calibration observations.</p>
+<p>The Lightweight On-line Detector of Anomalies (LODA) estimates one histogram per random projection <span class="citation" data-cites="Pevny2016">(<a href="../references.html#ref-Pevny2016" role="doc-biblioref">Pevný 2016</a>)</span>. For bin width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> and count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, the density estimate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c/(nw)</annotation></semantics></math>. Average its negative log over the chosen directions. Small bins reveal local gaps but give unstable estimates and many empty bins. A bin of width larger than the occupied range can produce very little discrimination. <code>crpx_projection_histogram_score()</code> provides a fixed-reference version with explicit equal-width bins on each observed interval. It reuses sorted projections for different numbers of bins. An extrapolated value gives infinite surprise. A streaming version with adaptive binning and forgetting would require an additional policy for drift.</p>
 </section>
 <section id="covariance-principal-components-and-classification" class="level2">
 <h2 class="anchored" data-anchor-id="covariance-principal-components-and-classification">Covariance, principal components and classification</h2>
-<p>The squared Mahalanobis distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D^2=(x-\mu)^TC^{-1}(x-\mu)</annotation></semantics></math> compares a query with an ellipsoid of typical variation. Compute it using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>L</mi><msup><mi>L</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">C=LL^T</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>z</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">Lz=x-\mu</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mi>T</mi></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">D^2=z^Tz</annotation></semantics></math>. The log density under a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-variate normal law is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>log</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>p</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><munder><mo>∑</mo><mi>i</mi></munder><mo>log</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p>The squared Mahalanobis distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D^2=(x-\mu)^TC^{-1}(x-\mu)</annotation></semantics></math> compares a query with an ellipsoid of typical variation. Compute it using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>L</mi><msup><mi>L</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">C=LL^T</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>z</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">Lz=x-\mu</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><msup><mi>z</mi><mi>T</mi></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">D^2=z^Tz</annotation></semantics></math>. The log density under a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-variate normal law is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>2</mn><munder><mo>∑</mo><mi>i</mi></munder><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{gathered}
 \log f(x)=-\tfrac12[p\log(2\pi)+\log|C|+D^2],\\
 \log|C|=2\sum_i\log L_{ii}.
 \end{gathered}
-</annotation></semantics></math> A single factorisation can serve many queries. In the eigenbasis, a displacement of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> on axis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>/</mi><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">d^2/\lambda_j</annotation></semantics></math>. Tiny estimated variances can dominate. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p\ge n</annotation></semantics></math>, ordinary centred sample covariance has rank at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>. One regularisation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>C</mi><mo>+</mo><mi>s</mi><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ρ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">C_s=(1-s)C+s\operatorname{diag}(C)+\rho I</annotation></semantics></math>. Shrinkage reduces correlations, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> places a floor on variances. A positive ridge has units. Standardise disparate features first or choose a scientifically defensible diagonal target. Ledoit–Wolf shrinkage estimates an intensity for a target proportional to the identity matrix <span class="citation" data-cites="Ledoit2004">(<a href="../references.html#ref-Ledoit2004" role="doc-biblioref">Ledoit and Wolf 2004</a>)</span>. Curupixá currently leaves both controls with the caller.</p>
+</annotation></semantics></math> A single factorisation can serve many queries. In the eigenbasis, a displacement of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> on axis <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>/</mi><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">d^2/\lambda_j</annotation></semantics></math>. Tiny estimated variances can dominate. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p\ge n</annotation></semantics></math>, ordinary centred sample covariance has rank at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>. One regularisation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>C</mi><mo>+</mo><mi>s</mi><mrow><mi mathvariant="normal">diag</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ρ</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">C_s=(1-s)C+s\operatorname{diag}(C)+\rho I</annotation></semantics></math>. Shrinkage reduces correlations, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> places a floor on variances. A positive ridge has units. Standardise disparate features first or choose a scientifically defensible diagonal target. Ledoit–Wolf shrinkage estimates an intensity for a target proportional to the identity matrix <span class="citation" data-cites="Ledoit2004">(<a href="../references.html#ref-Ledoit2004" role="doc-biblioref">Ledoit and Wolf 2004</a>)</span>. Curupixá currently leaves both controls with the caller.</p>
 <p>The minimum covariance determinant (MCD) approach instead seeks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> observations giving the smallest determinant of their covariance, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> chosen to balance robustness and efficiency. In a FAST-MCD concentration step, select the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> observations with the smallest Mahalanobis distances under the current estimates and refit the location and covariance <span class="citation" data-cites="Rousseeuw1999">(<a href="../references.html#ref-Rousseeuw1999" role="doc-biblioref">Rousseeuw and Van Driessen 1999</a>)</span>. Under regular conditions this cannot increase the determinant. Multiple starts, consistency factors, reweighting and singular subsets complicate a complete estimator. This is an extension for contaminated training sets. A smaller ridge cannot by itself correct contamination.</p>
-<p>In principal component analysis (PCA), let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>r</mi></msub><annotation encoding="application/x-tex">V_r</annotation></semantics></math> hold the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> leading principal axes of the centred training data <span class="citation" data-cites="Jolliffe2016">(<a href="../references.html#ref-Jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>. With coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msubsup><mi>V</mi><mi>r</mi><mi>T</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=V_r^T(x-\bar x)</annotation></semantics></math> and variances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda_j=\sigma_j^2/(n-1)</annotation></semantics></math>, use <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msubsup><mi>z</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>λ</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mi>V</mi><mi>r</mi></msub><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>In principal component analysis (PCA), let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>r</mi></msub><annotation encoding="application/x-tex">V_r</annotation></semantics></math> hold the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> leading principal axes of the centred training data <span class="citation" data-cites="Jolliffe2016">(<a href="../references.html#ref-Jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>. With coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msubsup><mi>V</mi><mi>r</mi><mi>T</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=V_r^T(x-\bar x)</annotation></semantics></math> and variances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_j=\sigma_j^2/(n-1)</annotation></semantics></math>, use <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><msubsup><mi>z</mi><mi>j</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>λ</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mi>V</mi><mi>r</mi></msub><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 T^2=\sum_{j=1}^r z_j^2/\lambda_j,\qquad
 Q_\mathrm{res}=\|x-\bar x-V_rz\|^2.
-</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mn>2</mn></msup><annotation encoding="application/x-tex">T^2</annotation></semantics></math> asks how far the observation travels along familiar directions. The residual asks whether it leaves those directions. For a pincer-shaped or curved cluster both can be misleading. With observations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1,0),(2,0),(3,0)</annotation></semantics></math>, the query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,3)</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">T^2=4</annotation></semantics></math> and residual 9. Keeping both numbers makes the interpretation much easier. A large residual can indicate different measurement units, missing preprocessing or a real new combination of states. Cross-validation should choose the dimension with the intended use in mind.</p>
-<p>Gaussian classification follows directly from the same calculations. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>π</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\log\pi_g</annotation></semantics></math> to the log density for each group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> and compare. A common within-class covariance gives linear discriminant analysis because the shared quadratic term cancels. Separate covariances give quadratic discriminant analysis. Diagonal covariances give Gaussian naive Bayes. Estimate a pooled covariance from residuals after centring within each group. Fitting a single covariance to the uncentred mixture includes between-group variation. A softmax across log scores yields relative class probabilities under the model. These probabilities sum to one even when every class assigns negligible density. Retain the log mixture density or a separate novelty measure alongside the predicted class. Curupixá’s Core library supplies the covariance, density and PCA calculations. Class prior estimation, pooling and a policy for abstaining are application choices.</p>
+</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mn>2</mn></msup><annotation encoding="application/x-tex">T^2</annotation></semantics></math> asks how far the observation travels along familiar directions. The residual asks whether it leaves those directions. For a pincer-shaped or curved cluster both can be misleading. With observations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0),(2,0),(3,0)</annotation></semantics></math>, the query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,3)</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">T^2=4</annotation></semantics></math> and residual 9. Keeping both numbers makes the interpretation much easier. A large residual can indicate different measurement units, missing preprocessing or a real new combination of states. Cross-validation should choose the dimension with the intended use in mind.</p>
+<p>Gaussian classification follows directly from the same calculations. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>π</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\log\pi_g</annotation></semantics></math> to the log density for each group <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> and compare. A common within-class covariance gives linear discriminant analysis because the shared quadratic term cancels. Separate covariances give quadratic discriminant analysis. Diagonal covariances give Gaussian naive Bayes. Estimate a pooled covariance from residuals after centring within each group. Fitting a single covariance to the uncentred mixture includes between-group variation. A softmax across log scores yields relative class probabilities under the model. These probabilities sum to one even when every class assigns negligible density. Retain the log mixture density or a separate novelty measure alongside the predicted class. Curupixá’s Core library supplies the covariance, density and PCA calculations. Class prior estimation, pooling and a policy for abstaining are application choices.</p>
 </section>
 <section id="outlier-scores-from-a-cluster-hierarchy" class="level2">
 <h2 class="anchored" data-anchor-id="outlier-scores-from-a-cluster-hierarchy">Outlier scores from a cluster hierarchy</h2>
@@ -675,22 +674,22 @@ G_i=1-\lambda_i/\lambda_\mathrm{peak}.
 </section>
 <section id="isolation-forests-and-their-relatives" class="level2">
 <h2 class="anchored" data-anchor-id="isolation-forests-and-their-relatives">Isolation forests and their relatives</h2>
-<p>The training procedure for one isolation tree draws a subset of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> reference observations, selects a varying coordinate uniformly and a cut uniformly across the observed range <span class="citation" data-cites="Liu2008">(<a href="../references.html#ref-Liu2008" role="doc-biblioref">Liu, Ting, and Zhou 2008</a>)</span>. Recurse on the two sides until the node is pure in all features, has one observation or reaches depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>ψ</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\log_2\psi\rceil</annotation></semantics></math>. The leaf path counts cuts needed to isolate a query. A leaf retaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> rows leaves some isolation unfinished. Add the expected extra length of an unsuccessful search in a random binary search tree. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>m</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">H_m=\sum_{j=1}^m1/j</annotation></semantics></math>, this correction is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>H</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>m</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>m</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>The training procedure for one isolation tree draws a subset of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> reference observations, selects a varying coordinate uniformly and a cut uniformly across the observed range <span class="citation" data-cites="Liu2008">(<a href="../references.html#ref-Liu2008" role="doc-biblioref">Liu et al. 2008</a>)</span>. Recurse on the two sides until the node is pure in all features, has one observation or reaches depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>ψ</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\log_2\psi\rceil</annotation></semantics></math>. The leaf path counts cuts needed to isolate a query. A leaf retaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> rows leaves some isolation unfinished. Add the expected extra length of an unsuccessful search in a random binary search tree. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>m</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">H_m=\sum_{j=1}^m1/j</annotation></semantics></math>, this correction is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><msub><mi>H</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>m</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>m</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 c(m)=2H_{m-1}-2(m-1)/m=2(H_m-1).
-</annotation></semantics></math> One way to obtain this expression is to take a uniform integer split size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">j\in\{1,\ldots,m-1\}</annotation></semantics></math>, weight each daughter by its fraction of rows and add one cut. The recurrence is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><msub><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>m</mi></mrow></msub><mi>j</mi><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">c(m)=1+2\sum_{j&lt;m}jc(j)/[m(m-1)]</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c(1)=0</annotation></semantics></math>. Subtract the equation for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math> to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">c(m)-c(m-1)=2/m</annotation></semantics></math>. Uniform cutting in feature space only approximately has these rank probabilities. The correction supplies a common reference scale for comparing path lengths.</p>
-<p>Average the adjusted depths over trees and return <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>/</mi><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ψ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">2^{-\bar d/c(\psi)}</annotation></semantics></math>. A path half as long as the reference gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt2</annotation></semantics></math>. For a completely constant sample the score is 0.5 for every observation, including queries outside the sample, because the trees learned no cuts. A score of 0.5 is no universal operating threshold. Subsample size decides whether a small remote group appears as isolated points or occupies several leaves. An axis-aligned forest can show artefacts at coordinate boundaries. Extended isolation forests split by random hyperplanes <span class="citation" data-cites="Hariri2021">(<a href="../references.html#ref-Hariri2021" role="doc-biblioref">Hariri, Carrasco Kind, and Brunner 2021</a>)</span>. Projection to a fixed bank of random directions is a cheaper experiment with a different distribution of cuts.</p>
-<p>For a general distance, one possible splitter chooses pivots <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> and cuts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,a)-d(x,b)</annotation></semantics></math>. With squared Euclidean distance the difference cancels the common <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|x\|^2</annotation></semantics></math> term and becomes affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. With path distances on a single tree the difference depends on the attachment point along the path between the pivots. All branches hanging off a given path vertex have the same value. This is useful for separating sides of a tree but can miss an exceptionally long side branch. Other choices include a ball around a pivot or a vector of distances to external landmarks. The present forest trains on coordinates. These split rules are alternatives to evaluate, particularly when a data object has no natural vector representation.</p>
+</annotation></semantics></math> One way to obtain this expression is to take a uniform integer split size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">j\in\{1,\ldots,m-1\}</annotation></semantics></math>, weight each daughter by its fraction of rows and add one cut. The recurrence is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><msub><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>m</mi></mrow></msub><mi>j</mi><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">c(m)=1+2\sum_{j&lt;m}jc(j)/[m(m-1)]</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c(1)=0</annotation></semantics></math>. Subtract the equation for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math> to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">c(m)-c(m-1)=2/m</annotation></semantics></math>. Uniform cutting in feature space only approximately has these rank probabilities. The correction supplies a common reference scale for comparing path lengths.</p>
+<p>Average the adjusted depths over trees and return <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>/</mi><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>ψ</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">2^{-\bar d/c(\psi)}</annotation></semantics></math>. A path half as long as the reference gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt2</annotation></semantics></math>. For a completely constant sample the score is 0.5 for every observation, including queries outside the sample, because the trees learned no cuts. A score of 0.5 is no universal operating threshold. Subsample size decides whether a small remote group appears as isolated points or occupies several leaves. An axis-aligned forest can show artefacts at coordinate boundaries. Extended isolation forests split by random hyperplanes <span class="citation" data-cites="Hariri2021">(<a href="../references.html#ref-Hariri2021" role="doc-biblioref">Hariri et al. 2021</a>)</span>. Projection to a fixed bank of random directions is a cheaper experiment with a different distribution of cuts.</p>
+<p>For a general distance, one possible splitter chooses pivots <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> and cuts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d(x,a)-d(x,b)</annotation></semantics></math>. With squared Euclidean distance the difference cancels the common <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|x\|^2</annotation></semantics></math> term and becomes affine in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. With path distances on a single tree the difference depends on the attachment point along the path between the pivots. All branches hanging off a given path vertex have the same value. This is useful for separating sides of a tree but can miss an exceptionally long side branch. Other choices include a ball around a pivot or a vector of distances to external landmarks. The present forest trains on coordinates. These split rules are alternatives to evaluate, particularly when a data object has no natural vector representation.</p>
 </section>
 <section id="forest-proximity-and-supervised-learning" class="level2">
 <h2 class="anchored" data-anchor-id="forest-proximity-and-supervised-learning">Forest proximity and supervised learning</h2>
-<p>Retain the terminal label <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell_t(i)</annotation></semantics></math> from tree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and define proximity <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>ℓ</mo><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>Retain the terminal label <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell_t(i)</annotation></semantics></math> from tree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and define proximity <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>w</mi><mi>t</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 K(i,j)=\frac{\sum_t w_t\mathbf1\{\ell_t(i)=\ell_t(j)\}}{\sum_t w_t}.
-</annotation></semantics></math> For non-negative weights with positive total, each summand is a Gram matrix of one-hot leaf assignments. Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is positive semidefinite. The squared Euclidean distance between the implied unit vectors is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(1-K)</annotation></semantics></math>. The quantity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">1-K</annotation></semantics></math> is also the fraction of separating partitions, a weighted Hamming dissimilarity. This explains why the <a href="../chapters/clustering.html">co-association calculation</a> is useful for forests. Storing leaf codes takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math> space versus an explicit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> proximity matrix. One can compare a query with selected examples without materialising all pairs.</p>
-<p>A supervised random forest chooses cuts to improve a labelled objective, for example Gini impurity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mo>∑</mo><mi>c</mi></msub><msubsup><mi>p</mi><mi>c</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-\sum_c p_c^2</annotation></semantics></math> or within-node regression sum of squares. Random subsets of candidate features and bootstrap samples decorrelate trees <span class="citation" data-cites="Breiman2001">(<a href="../references.html#ref-Breiman2001" role="doc-biblioref">Breiman 2001</a>)</span>. Extremely Randomised Trees sample cut points and compare them using a supervised criterion <span class="citation" data-cites="Geurts2006">(<a href="../references.html#ref-Geurts2006" role="doc-biblioref">Geurts, Ernst, and Wehenkel 2006</a>)</span>. Isolation trees use path length and random partitions. Traversal, leaf identifiers, batching and proximity calculations are reusable. Efficient training, treatment of missing values, threshold scans and out-of-bag estimates require distinct code. Simply retaining leaf labels does not provide a trained supervised forest.</p>
+</annotation></semantics></math> For non-negative weights with positive total, each summand is a Gram matrix of one-hot leaf assignments. Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is positive semidefinite. The squared Euclidean distance between the implied unit vectors is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(1-K)</annotation></semantics></math>. The quantity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">1-K</annotation></semantics></math> is also the fraction of separating partitions, a weighted Hamming dissimilarity. This explains why the <a href="../chapters/clustering.html">co-association calculation</a> is useful for forests. Storing leaf codes takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nT)</annotation></semantics></math> space versus an explicit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> proximity matrix. One can compare a query with selected examples without materialising all pairs.</p>
+<p>A supervised random forest chooses cuts to improve a labelled objective, for example Gini impurity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mo>∑</mo><mi>c</mi></msub><msubsup><mi>p</mi><mi>c</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-\sum_c p_c^2</annotation></semantics></math> or within-node regression sum of squares. Random subsets of candidate features and bootstrap samples decorrelate trees <span class="citation" data-cites="Breiman2001">(<a href="../references.html#ref-Breiman2001" role="doc-biblioref">Breiman 2001</a>)</span>. Extremely Randomised Trees sample cut points and compare them using a supervised criterion <span class="citation" data-cites="Geurts2006">(<a href="../references.html#ref-Geurts2006" role="doc-biblioref">Geurts et al. 2006</a>)</span>. Isolation trees use path length and random partitions. Traversal, leaf identifiers, batching and proximity calculations are reusable. Efficient training, treatment of missing values, threshold scans and out-of-bag estimates require distinct code. Simply retaining leaf labels does not provide a trained supervised forest.</p>
 <p>An unsupervised random forest experiment creates artificial rows by independently permuting columns and trains a classifier to separate real and artificial observations <span class="citation" data-cites="Shi2006">(<a href="../references.html#ref-Shi2006" role="doc-biblioref">Shi and Horvath 2006</a>)</span>. The artificial distribution approximately preserves the marginals but breaks dependence. A strong classifier then indicates learnable dependence. A rare marginal value alone can occur equally often in either class. This experiment and direct isolation address different definitions of unusual. Out-of-bag proximities that divide each pair by its own number of eligible trees need not retain the Gram matrix argument.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Breiman2001" class="csl-entry" role="listitem">
 Breiman, Leo. 2001. <span>‘Random Forests’</span>. <em>Machine Learning</em> 45 (1): 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a>.
 </div>
@@ -710,13 +709,13 @@ Jolliffe, Ian T., and Jorge Cadima. 2016. <span>‘Principal Component Analysis:
 Ledoit, Olivier, and Michael Wolf. 2004. <span>‘A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices’</span>. <em>Journal of Multivariate Analysis</em> 88 (2): 365–411. <a href="https://doi.org/10.1016/S0047-259X(03)00096-4">https://doi.org/10.1016/S0047-259X(03)00096-4</a>.
 </div>
 <div id="ref-Li2020" class="csl-entry" role="listitem">
-Li, Zheng, Yue Zhao, Nicola Botta, Cezar Ionescu, and Xiyang Hu. 2020. <span>‘<span>COPOD</span>: Copula-Based Outlier Detection’</span>. In <em>2020 IEEE International Conference on Data Mining (ICDM)</em>, 1118–23. <a href="https://doi.org/10.1109/ICDM50108.2020.00135">https://doi.org/10.1109/ICDM50108.2020.00135</a>.
+Li, Zheng, Yue Zhao, Nicola Botta, Cezar Ionescu, and Xiyang Hu. 2020. <span>‘<span>COPOD</span>: Copula-Based Outlier Detection’</span>. <em>2020 IEEE International Conference on Data Mining (ICDM)</em>, 1118–23. <a href="https://doi.org/10.1109/ICDM50108.2020.00135">https://doi.org/10.1109/ICDM50108.2020.00135</a>.
 </div>
 <div id="ref-Li2023" class="csl-entry" role="listitem">
 Li, Zheng, Yue Zhao, Xiyang Hu, Nicola Botta, Cezar Ionescu, and George H. Chen. 2023. <span>‘<span>ECOD</span>: Unsupervised Outlier Detection Using Empirical Cumulative Distribution Functions’</span>. <em>IEEE Transactions on Knowledge and Data Engineering</em> 35 (12): 12181–93. <a href="https://doi.org/10.1109/TKDE.2022.3159580">https://doi.org/10.1109/TKDE.2022.3159580</a>.
 </div>
 <div id="ref-Liu2008" class="csl-entry" role="listitem">
-Liu, Fei Tony, Kai Ming Ting, and Zhi-Hua Zhou. 2008. <span>‘Isolation Forest’</span>. In <em>2008 Eighth IEEE International Conference on Data Mining</em>, 413–22. <a href="https://doi.org/10.1109/ICDM.2008.17">https://doi.org/10.1109/ICDM.2008.17</a>.
+Liu, Fei Tony, Kai Ming Ting, and Zhi-Hua Zhou. 2008. <span>‘Isolation Forest’</span>. <em>2008 Eighth IEEE International Conference on Data Mining</em>, 413–22. <a href="https://doi.org/10.1109/ICDM.2008.17">https://doi.org/10.1109/ICDM.2008.17</a>.
 </div>
 <div id="ref-Pevny2016" class="csl-entry" role="listitem">
 Pevný, Tomáš. 2016. <span>‘Loda: Lightweight on-Line Detector of Anomalies’</span>. <em>Machine Learning</em> 102 (2): 275–304. <a href="https://doi.org/10.1007/s10994-015-5521-0">https://doi.org/10.1007/s10994-015-5521-0</a>.
@@ -731,7 +730,7 @@ Rousseeuw, Peter J., and Katrien Van Driessen. 1999. <span>‘A Fast Algorithm f
 Shi, Tao, and Steve Horvath. 2006. <span>‘Unsupervised Learning with Random Forest Predictors’</span>. <em>Journal of Computational and Graphical Statistics</em> 15 (1): 118–38. <a href="https://doi.org/10.1198/106186006X94072">https://doi.org/10.1198/106186006X94072</a>.
 </div>
 <div id="ref-Tukey1975" class="csl-entry" role="listitem">
-Tukey, John W. 1975. <span>‘Mathematics and the Picturing of Data’</span>. In <em>Proceedings of the International Congress of Mathematicians</em>, 2:523–31.
+Tukey, John W. 1975. <span>‘Mathematics and the Picturing of Data’</span>. <em>Proceedings of the International Congress of Mathematicians</em> 2: 523–31.
 </div>
 <div id="ref-Zuo2003" class="csl-entry" role="listitem">
 Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians’</span>. <em>The Annals of Statistics</em> 31 (5): 1460–90. <a href="https://doi.org/10.1214/aos/1065705115">https://doi.org/10.1214/aos/1065705115</a>.
@@ -776,15 +775,50 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -863,7 +897,8 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -872,8 +907,69 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -887,6 +983,7 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1049,44 +1146,54 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1185,7 +1292,10 @@ Zuo, Y. 2003. <span>‘Projection-Based Depth Functions and Associated Medians�
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/neighbours.html" class="pagination-link" aria-label="Nearest neighbours and unusual observations">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></span>

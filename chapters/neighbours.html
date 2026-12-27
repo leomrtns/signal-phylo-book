@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>15&nbsp; Nearest neighbours and unusual observations – Signal and Noise in Phylogenetics</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,19 +59,19 @@ div.csl-indent {
 <link href="../chapters/rejuvenation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b9c42a4774817a2b9bd8edb526facbf0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e20bfa2c35dc9221782c0e06cb91edd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -99,7 +104,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -122,6 +127,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -151,13 +157,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -252,6 +264,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -261,6 +274,7 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -274,13 +288,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/neighbours.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/neighbours.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,7 +305,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Signal and Noise in Phylogenetics</a> 
@@ -314,7 +328,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -333,13 +347,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Signals on trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -374,13 +385,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimating and sampling trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Estimating and sampling trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
@@ -439,13 +447,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Learning from observations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link active">
@@ -474,13 +479,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diversity and uncertainty</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link">
@@ -503,13 +505,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Separating signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Separating signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
@@ -532,13 +531,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Gene families and computation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
@@ -567,11 +563,14 @@ div.csl-indent {
 </li>
     </ul>
     </div>
-</nav>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<hr>
+<p><a href="https://leomrtns.github.io/"><i class="bi bi-globe" aria-hidden="true"></i> Back to Leo Martins</a></p>
+</div></div></nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -592,10 +591,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/neighbours.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/neighbours.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/neighbours.html">Learning from observations</a></li><li class="breadcrumb-item"><a href="../chapters/neighbours.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Nearest neighbours and unusual observations</span></h1>
 </div>
@@ -622,26 +621,26 @@ div.csl-indent {
 </section>
 <section id="one-search-for-many-questions" class="level2">
 <h2 class="anchored" data-anchor-id="one-search-for-many-questions">One search for many questions</h2>
-<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_k(i)</annotation></semantics></math> contain the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> nearest reference observations to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">d_{ij}</annotation></semantics></math> their dissimilarities and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> the largest retained distance. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>≤</mo><mi>⋯</mi><mo>≤</mo><msub><mi>d</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_{i(1)}\le\cdots\le d_{i(k)}=r_i</annotation></semantics></math> for the sorted distances. In a training row, omit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> by identity. Distinct observations can legitimately have distance zero. New queries may match the reference exactly.</p>
-<p>In Curupixá’s Core library, <code>crpx_knn_training_rows()</code> stores the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> neighbours of each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> references. Reuse the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">k\le K</annotation></semantics></math> entries of each row. A bounded priority queue retains the best candidates, so a distance calculation can stop as soon as its lower bound exceeds the worst retained distance. The worst-case cost is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n(n-1)</annotation></semantics></math> distance evaluations and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2\log(K+1))</annotation></semantics></math> queue operations, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nK)</annotation></semantics></math> output. A spatial index can supply the same rows directly. An approximate index can miss a neighbour, changing both distances and graph connectivity. Measure its recall and the stability of the resulting rankings separately.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_k(i)</annotation></semantics></math> contain the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> nearest reference observations to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">d_{ij}</annotation></semantics></math> their dissimilarities and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> the largest retained distance. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>≤</mo><mi>⋯</mi><mo>≤</mo><msub><mi>d</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_{i(1)}\le\cdots\le d_{i(k)}=r_i</annotation></semantics></math> for the sorted distances. In a training row, omit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> by identity. Distinct observations can legitimately have distance zero. New queries may match the reference exactly.</p>
+<p>In Curupixá’s Core library, <code>crpx_knn_training_rows()</code> stores the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> neighbours of each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> references. Reuse the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">k\le K</annotation></semantics></math> entries of each row. A bounded priority queue retains the best candidates, so a distance calculation can stop as soon as its lower bound exceeds the worst retained distance. The worst-case cost is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n(n-1)</annotation></semantics></math> distance evaluations and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2\log(K+1))</annotation></semantics></math> queue operations, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nK)</annotation></semantics></math> output. A spatial index can supply the same rows directly. An approximate index can miss a neighbour, changing both distances and graph connectivity. Measure its recall and the stability of the resulting rankings separately.</p>
 <p><code>crpx_knn_reference_new()</code> prepares the scales and reverse neighbourhoods at one value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. <code>crpx_knn_query_rows()</code> compares new observations with the references. <code>crpx_knn_score()</code> applies the same formula to either kind of row. In the novelty setting, a query never becomes a neighbour of an existing reference. This is important for reproducibility when query order and batch size change.</p>
 <p>Fixing exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> entries makes storage and incremental scoring simple. Core breaks a tie by reference ID. The original local outlier factor definition includes everyone tied at the boundary, so its neighbourhood may contain more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> points <span class="citation" data-cites="Breunig2000">(<a href="../references.html#ref-Breunig2000" role="doc-biblioref">Breunig et al. 2000</a>)</span>. In datasets with discrete distances or repeated rows, reorder the IDs and inspect the sensitivity of edge-based conclusions. Random tie breaking also requires a documented random stream.</p>
 </section>
 <section id="from-distances-to-density-and-dimension" class="level2">
 <h2 class="anchored" data-anchor-id="from-distances-to-density-and-dimension">From distances to density and dimension</h2>
 <p>Nearest distance is sensitive to duplicates. The median resists one unusually distant neighbour. The mean measures the typical distance to the closest group. The radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> describes the scale required to reach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> neighbours. These simple scores are often the first useful calculations.</p>
-<p>If the reference observations are independent draws from a locally constant density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> on a Euclidean region of dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, a ball of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> has approximate probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>V</mi><mi>m</mi></msub><msup><mi>r</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">f(x)V_mr^m</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>m</mi></msub><mo>=</mo><msup><mi>π</mi><mrow><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mi>Γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_m=\pi^{m/2}/\Gamma(1+m/2)</annotation></semantics></math>. Equating the expected number of observations in the ball with the observed count gives a nearest-neighbour density estimate <span class="citation" data-cites="Loftsgaarden1965">(<a href="../references.html#ref-Loftsgaarden1965" role="doc-biblioref">Loftsgaarden and Quesenberry 1965</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>f</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>k</mi><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><msub><mi>V</mi><mi>m</mi></msub><msub><mi>r</mi><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>If the reference observations are independent draws from a locally constant density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> on a Euclidean region of dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, a ball of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> has approximate probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>V</mi><mi>m</mi></msub><msup><mi>r</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">f(x)V_mr^m</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>m</mi></msub><mo>=</mo><msup><mi>π</mi><mrow><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mi mathvariant="normal">Γ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_m=\pi^{m/2}/\Gamma(1+m/2)</annotation></semantics></math>. Equating the expected number of observations in the ball with the observed count gives a nearest-neighbour density estimate <span class="citation" data-cites="Loftsgaarden1965">(<a href="../references.html#ref-Loftsgaarden1965" role="doc-biblioref">Loftsgaarden and Quesenberry 1965</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>f</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mi>k</mi><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><msub><mi>V</mi><mi>m</mi></msub><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \widehat f(x)=\frac{k}{n_\mathrm{ref}V_m r_k(x)^m}.
 </annotation></semantics></math> Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n_\mathrm{ref}=n-1</annotation></semantics></math> in a training row and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> in a new query. This is an approximation. Under a locally homogeneous Poisson process, the volume up to neighbour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> has a gamma distribution with shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, making <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> a useful bias correction in the numerator when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k&gt;1</annotation></semantics></math>. Boundary truncation, dependence and spatially changing density need separate treatment. For a dissimilarity between arbitrary trees there may be no natural ball volume. The radius still makes sense as a description of the sample.</p>
-<p>A related estimator uses the ratios of distances to infer the effective local dimension. Conditional on the outer radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_k</annotation></semantics></math>, each of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> interior points has approximate radial distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>≤</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>/</mi><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">P(R\le u)=(u/r_k)^m</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">0\le u\le r_k</annotation></semantics></math>. Therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>k</mi></msub><mi>/</mi><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(r_k/R)</annotation></semantics></math> is approximately exponential with rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Maximising the corresponding likelihood gives the Levina–Bickel local estimate <span class="citation" data-cites="Levina2004">(<a href="../references.html#ref-Levina2004" role="doc-biblioref">Levina and Bickel 2004</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mi>/</mi><msub><mi>d</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>A related estimator uses the ratios of distances to infer the effective local dimension. Conditional on the outer radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_k</annotation></semantics></math>, each of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> interior points has approximate radial distribution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>≤</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mi>/</mi><msub><mi>r</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">P(R\le u)=(u/r_k)^m</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">0\le u\le r_k</annotation></semantics></math>. Therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>k</mi></msub><mi>/</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(r_k/R)</annotation></semantics></math> is approximately exponential with rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Maximising the corresponding likelihood gives the Levina–Bickel local estimate <span class="citation" data-cites="Levina2004">(<a href="../references.html#ref-Levina2004" role="doc-biblioref">Levina and Bickel 2004</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>r</mi><mi>i</mi></msub><mi>/</mi><msub><mi>d</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \widehat m_i=\frac{k-1}{\sum_{j=1}^{k-1}\log(r_i/d_{i(j)})}.
 </annotation></semantics></math> This derivation explains why a shell of nearly equidistant observations produces a very large estimate. The denominator approaches zero. Small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> also produces high variance. Under the ideal exponential approximation replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k-2</annotation></semantics></math> corrects the local bias for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k&gt;2</annotation></semantics></math>. Core returns the maximum-likelihood value and marks zero distances and wholly tied shells as undefined. A large local dimension can signal mixed populations, noise or a geometric boundary. It is a different property from isolation.</p>
-<p>Kernel density estimation uses a related choice of scale. A fixed bandwidth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>f</mi><mo accent="true">̂</mo></mover><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mi>h</mi><mi>m</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>j</mi></msub><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat f_h(x)=(nh^m)^{-1}\sum_j K((x-x_j)/h)</annotation></semantics></math>, with a kernel integrating to one. A nearest-neighbour radius adapts bandwidth to the local sample density. Truncating a Gaussian kernel at neighbour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> drops contributions from the remaining observations. Such a calculation needs an error analysis if the intended result is a density. Core provides the Gaussian calculation in <code>crpx_gaussian_kernel_log_density()</code> when all reference distances are available.</p>
+<p>Kernel density estimation uses a related choice of scale. A fixed bandwidth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>f</mi><mo accent="true">̂</mo></mover><mi>h</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><msup><mi>h</mi><mi>m</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>j</mi></msub><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widehat f_h(x)=(nh^m)^{-1}\sum_j K((x-x_j)/h)</annotation></semantics></math>, with a kernel integrating to one. A nearest-neighbour radius adapts bandwidth to the local sample density. Truncating a Gaussian kernel at neighbour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> drops contributions from the remaining observations. Such a calculation needs an error analysis if the intended result is a density. Core provides the Gaussian calculation in <code>crpx_gaussian_kernel_log_density()</code> when all reference distances are available.</p>
 </section>
 <section id="comparing-density-with-the-surrounding-region" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-density-with-the-surrounding-region">Comparing density with the surrounding region</h2>
-<p>A single threshold on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> can flag most members of a dispersed group while missing an unusual observation next to a dense group. Local outlier factor (LOF) compares a point with its neighbours on their respective scales <span class="citation" data-cites="Breunig2000">(<a href="../references.html#ref-Breunig2000" role="doc-biblioref">Breunig et al. 2000</a>)</span>. The choice of neighbourhood and the quantity compared within it distinguish several related scores <span class="citation" data-cites="Schubert2014">(<a href="../references.html#ref-Schubert2014" role="doc-biblioref">Schubert, Zimek, and Kriegel 2014</a>)</span>.</p>
-<p>For each neighbour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, use the reachability distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(d_{ij},r_j)</annotation></semantics></math>. A query near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> then receives at least the radius typical of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>’s surroundings. This reduces fluctuations caused by very close pairs. The result can be asymmetric even if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is symmetric. The mean reachability distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> and local reachability density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\rho_i</annotation></semantics></math> give <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ρ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>a</mi><mi>i</mi></msub></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mfrac><msub><mi>ρ</mi><mi>j</mi></msub><msub><mi>ρ</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><mfrac><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p>A single threshold on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> can flag most members of a dispersed group while missing an unusual observation next to a dense group. Local outlier factor (LOF) compares a point with its neighbours on their respective scales <span class="citation" data-cites="Breunig2000">(<a href="../references.html#ref-Breunig2000" role="doc-biblioref">Breunig et al. 2000</a>)</span>. The choice of neighbourhood and the quantity compared within it distinguish several related scores <span class="citation" data-cites="Schubert2014">(<a href="../references.html#ref-Schubert2014" role="doc-biblioref">Schubert et al. 2014</a>)</span>.</p>
+<p>For each neighbour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, use the reachability distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(d_{ij},r_j)</annotation></semantics></math>. A query near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> then receives at least the radius typical of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>’s surroundings. This reduces fluctuations caused by very close pairs. The result can be asymmetric even if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is symmetric. The mean reachability distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> and local reachability density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\rho_i</annotation></semantics></math> give <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>ρ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>a</mi><mi>i</mi></msub></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mfrac><msub><mi>ρ</mi><mi>j</mi></msub><msub><mi>ρ</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mfrac><msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{gathered}
 a_i=\frac1k\sum_{j\in N_k(i)}\max(d_{ij},r_j),\\
 \rho_i=\frac1{a_i},\\
@@ -698,36 +697,36 @@ a_i=\frac1k\sum_{j\in N_k(i)}\max(d_{ij},r_j),\\
 </tr>
 </tbody>
 </table>
-<p>At 10, LOF is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>1.5</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">8.5(1/1.5+1/2)/2</annotation></semantics></math>. A new query at 0 has neighbours 0 and 1, mean reachability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(2+1)/2</annotation></semantics></math> and LOF 0.875. If many identical observations give both scales zero, Core sets their ratio to one. A positive scale divided by zero gives infinity. This explicit convention avoids adding a numerical constant that would depend on the physical units.</p>
+<p>At 10, LOF is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>1.5</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">8.5(1/1.5+1/2)/2</annotation></semantics></math>. A new query at 0 has neighbours 0 and 1, mean reachability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(2+1)/2</annotation></semantics></math> and LOF 0.875. If many identical observations give both scales zero, Core sets their ratio to one. A positive scale divided by zero gives infinity. This explicit convention avoids adding a numerical constant that would depend on the physical units.</p>
 </section>
 <section id="a-bounded-score-and-two-measures-of-local-geometry" class="level2">
 <h2 class="anchored" data-anchor-id="a-bounded-score-and-two-measures-of-local-geometry">A bounded score and two measures of local geometry</h2>
-<p>Local outlier probabilities (LoOP) use the root mean square <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><msubsup><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R_i=(k^{-1}\sum_{j\in N_k(i)}d_{ij}^2)^{1/2}</annotation></semantics></math>. The probabilistic local outlier factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> compares this radius with the mean radius of the neighbours. The final score uses the root mean square of the training factors to set the scale <span class="citation" data-cites="Kriegel2009">(<a href="../references.html#ref-Kriegel2009" role="doc-biblioref">Kriegel et al. 2009</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mi>i</mi></msub><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>R</mi><mi>j</mi></msub></mrow></mfrac><mo>−</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mi>P</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>P</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>i</mi></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mo>erf</mo><mfrac><msub><mi>P</mi><mi>i</mi></msub><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>λ</mi><msub><mi>σ</mi><mi>P</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p>Local outlier probabilities (LoOP) use the root mean square <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><msubsup><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R_i=(k^{-1}\sum_{j\in N_k(i)}d_{ij}^2)^{1/2}</annotation></semantics></math>. The probabilistic local outlier factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> compares this radius with the mean radius of the neighbours. The final score uses the root mean square of the training factors to set the scale <span class="citation" data-cites="Kriegel2009">(<a href="../references.html#ref-Kriegel2009" role="doc-biblioref">Kriegel et al. 2009</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mi>i</mi></msub><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>R</mi><mi>j</mi></msub></mrow></mfrac><mo>−</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>σ</mi><mi>P</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>P</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>i</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi mathvariant="normal">erf</mi><mfrac><msub><mi>P</mi><mi>i</mi></msub><mrow><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>λ</mi><msub><mi>σ</mi><mi>P</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{gathered}
 P_i=\frac{R_i}{k^{-1}\sum_{j\in N_k(i)}R_j}-1,\\
 \sigma_P=\sqrt{\frac1n\sum_{i=1}^n P_i^2},\\
 \mathrm{LoOP}_i=\max\left(0,\operatorname{erf}\frac{P_i}{\sqrt2\,\lambda\sigma_P}\right).
 \end{gathered}
 </annotation></semantics></math> In the original parametrisation the multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> enters each probabilistic distance and cancels from the first ratio. It remains in the final normalisation. Larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> lowers positive scores. Core returns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> separately and uses the training <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\sigma_P</annotation></semantics></math> for held-out queries. The error function is motivated by a normal approximation. A score of 0.95 by itself gives no guarantee of a 5% false-positive rate. A separate calibration sample can answer a different question about the upper tail among future observations.</p>
-<p>The local distance-based outlier factor (LDOF) compares the query’s distance to its neighbours with their internal spread <span class="citation" data-cites="Zhang2009">(<a href="../references.html#ref-Zhang2009" role="doc-biblioref">Zhang, Hutter, and Jin 2009</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>,</mo><mo>ℓ</mo><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>d</mi><mrow><mi>j</mi><mo>ℓ</mo></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>The local distance-based outlier factor (LDOF) compares the query’s distance to its neighbours with their internal spread <span class="citation" data-cites="Zhang2009">(<a href="../references.html#ref-Zhang2009" role="doc-biblioref">Zhang et al. 2009</a>)</span>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>,</mo><mi>ℓ</mi><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>d</mi><mrow><mi>j</mi><mi>ℓ</mi></mrow></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \mathrm{LDOF}_i =
 \frac{k^{-1}\sum_{j\in N_k(i)} d_{ij}}
 { \binom{k}{2}^{-1}\sum_{\{j,\ell\}\subseteq N_k(i)}d_{j\ell}}.
 </annotation></semantics></math> For position 10 the numerator is 8.5 and the neighbours are one unit apart, giving 8.5. Squaring the distances changes this score considerably. Specify the distance supplied when comparing studies.</p>
-<p>Connectivity-based outlier factor (COF) considers whether short steps connect the neighbourhood <span class="citation" data-cites="Tang2002">(<a href="../references.html#ref-Tang2002" role="doc-biblioref">Tang et al. 2002</a>)</span>. Start with the query and add the closest remaining point to any already included point. This is Prim’s minimum spanning tree algorithm restricted to the neighbourhood. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>t</mi></msub><annotation encoding="application/x-tex">e_t</annotation></semantics></math> for the successive edge lengths in the order of addition. An early expensive connection has more influence than an equally long final edge. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mi>t</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>C</mi><mi>i</mi></msub><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>C</mi><mi>j</mi></msub></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p>Connectivity-based outlier factor (COF) considers whether short steps connect the neighbourhood <span class="citation" data-cites="Tang2002">(<a href="../references.html#ref-Tang2002" role="doc-biblioref">Tang et al. 2002</a>)</span>. Start with the query and add the closest remaining point to any already included point. This is Prim’s minimum spanning tree algorithm restricted to the neighbourhood. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>t</mi></msub><annotation encoding="application/x-tex">e_t</annotation></semantics></math> for the successive edge lengths in the order of addition. An early expensive connection has more influence than an equally long final edge. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>e</mi><mi>t</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">F</mi></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>C</mi><mi>i</mi></msub><mrow><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>C</mi><mi>j</mi></msub></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{gathered}
 C_i=\frac{2}{k(k+1)}\sum_{t=1}^k(k+1-t)e_t,\\
 \mathrm{COF}_i=\frac{C_i}{k^{-1}\sum_{j\in N_k(i)} C_j}.
 \end{gathered}
-</annotation></semantics></math> At position 10, the first edge costs 8 and the second 1, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mn>17</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">C_i=17/3</annotation></semantics></math>. A long, thin group may have a large radius but short steps along its length. COF can distinguish this pattern from a genuinely disconnected observation. Core’s <code>crpx_knn_geometry()</code> computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> and LDOF together. Each step compares the newly added point with every remaining point, visiting each unordered neighbour pair exactly once. The calculation requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math> scratch. <code>crpx_knn_cof()</code> then needs only the stored chaining distances and the neighbour IDs.</p>
+</annotation></semantics></math> At position 10, the first edge costs 8 and the second 1, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><mn>17</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">C_i=17/3</annotation></semantics></math>. A long, thin group may have a large radius but short steps along its length. COF can distinguish this pattern from a genuinely disconnected observation. Core’s <code>crpx_knn_geometry()</code> computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> and LDOF together. Each step compares the newly added point with every remaining point, visiting each unordered neighbour pair exactly once. The calculation requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math> scratch. <code>crpx_knn_cof()</code> then needs only the stored chaining distances and the neighbour IDs.</p>
 </section>
 <section id="outlier-detection-using-indegree-number-odin" class="level2">
 <h2 class="anchored" data-anchor-id="outlier-detection-using-indegree-number-odin">Outlier detection using indegree number (ODIN)</h2>
-<p>ODIN is a non-parametric outlier detection algorithm based on the directed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-nearest-neighbour graph <span class="citation" data-cites="Hautamaki2004">(<a href="../references.html#ref-Hautamaki2004" role="doc-biblioref">Hautamäki, Kärkkäinen, and Fränti 2004</a>)</span>. It can operate on arbitrary dissimilarities, including phylogenetic distances.</p>
+<p>ODIN is a non-parametric outlier detection algorithm based on the directed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-nearest-neighbour graph <span class="citation" data-cites="Hautamaki2004">(<a href="../references.html#ref-Hautamaki2004" role="doc-biblioref">Hautamäki et al. 2004</a>)</span>. It can operate on arbitrary dissimilarities, including phylogenetic distances.</p>
 <section id="counting-incoming-edges" class="level3">
 <h3 class="anchored" data-anchor-id="counting-incoming-edges">Counting incoming edges</h3>
-<p>For each observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>, identify its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> nearest neighbours, denoted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N_k(i)</annotation></semantics></math>. Construct a directed graph where an edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\to j</annotation></semantics></math> exists whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">j\in N_k(i)</annotation></semantics></math>.</p>
-<p>The indegree of observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is the number of other observations that include it among their nearest neighbours. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>i</mi><mo>−</mo></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
+<p>For each observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>, identify its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> nearest neighbours, denoted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_k(i)</annotation></semantics></math>. Construct a directed graph where an edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\to j</annotation></semantics></math> exists whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">j\in N_k(i)</annotation></semantics></math>.</p>
+<p>The indegree of observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is the number of other observations that include it among their nearest neighbours. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>i</mi><mo>−</mo></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><mn mathvariant="bold">𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
 d_i^-=\sum_{j\ne i}\mathbf{1}\{i\in N_k(j)\}
 </annotation></semantics></math> Observations with unusually small indegree are considered potential outliers.</p>
 <p>Since every observation has exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> outgoing edges, the mean indegree is necessarily <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>d</mi><mi>i</mi><mo>−</mo></msubsup><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">
@@ -784,30 +783,30 @@ d_i^-=\sum_{j\ne i}\mathbf{1}\{i\in N_k(j)\}
 </ul>
 <p>ODIN uses only neighbour identities. Consequently, it is invariant under strictly increasing transformations of distances.</p>
 <p>Its main limitation is that a sufficiently large group of isolated observations can provide neighbours for one another and escape detection. The choice of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> therefore determines the scale of isolation being investigated.</p>
-<p>Given an existing nearest-neighbour graph, counting incoming edges requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> additional storage. Retaining the identities of the incoming neighbours as well requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> storage.</p>
+<p>Given an existing nearest-neighbour graph, counting incoming edges requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> time and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> additional storage. Retaining the identities of the incoming neighbours as well requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> storage.</p>
 </section>
 </section>
 <section id="reverse-and-shared-neighbours" class="level2">
 <h2 class="anchored" data-anchor-id="reverse-and-shared-neighbours">Reverse and shared neighbours</h2>
-<p>Reverse neighbours <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>:</mo><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B_i=\{j:i\in N_k(j)\}</annotation></semantics></math> are available through <code>crpx_knn_incoming()</code>. The indegree used in ODIN is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|B_i|</annotation></semantics></math>. A few observations may receive many incoming edges, a phenomenon called hubness. In high dimensions, central observations can become hubs even in a single population <span class="citation" data-cites="Radovanovic2010">(<a href="../references.html#ref-Radovanovic2010" role="doc-biblioref">Radovanović, Nanopoulos, and Ivanović 2010</a>)</span>.</p>
-<p>The mutual count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|B_i\cap N_k(i)|</annotation></semantics></math> describes reciprocity. The influenced outlierness score (INFLO) uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U_i=B_i\cup N_k(i)</annotation></semantics></math> and computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>U</mi><mi>i</mi></msub></mrow></msub><msub><mi>r</mi><mi>i</mi></msub><mi>/</mi><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">|U_i|^{-1}\sum_{j\in U_i} r_i/r_j</annotation></semantics></math> <span class="citation" data-cites="Jin2006">(<a href="../references.html#ref-Jin2006" role="doc-biblioref">Jin et al. 2006</a>)</span>. This includes points that choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> even when they do not appear among its nearest neighbours. <code>crpx_knn_connectivity()</code> returns both summaries. These are properties of the training graph. For a new point, recomputing reverse membership changes the graph and the scientific question.</p>
-<p>Two points with little direct similarity may choose the same neighbours. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">c=|N_k(i)\cap N_k(j)|</annotation></semantics></math>, the Jaccard similarity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c/(2k-c)</annotation></semantics></math> normalises their overlap. <code>crpx_knn_shared()</code> uses the sorted reverse lists to test membership. A possible extension assigns each shared neighbour a weight decreasing with both ranks. A clustering can then be built from edges with sufficient overlap <span class="citation" data-cites="Jarvis1973">(<a href="../references.html#ref-Jarvis1973" role="doc-biblioref">Jarvis and Patrick 1973</a>)</span>. The cutoff and the choice of mutual or directed edges have substantive effects on disconnected groups.</p>
+<p>Reverse neighbours <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>:</mo><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B_i=\{j:i\in N_k(j)\}</annotation></semantics></math> are available through <code>crpx_knn_incoming()</code>. The indegree used in ODIN is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|B_i|</annotation></semantics></math>. A few observations may receive many incoming edges, a phenomenon called hubness. In high dimensions, central observations can become hubs even in a single population <span class="citation" data-cites="Radovanovic2010">(<a href="../references.html#ref-Radovanovic2010" role="doc-biblioref">Radovanović et al. 2010</a>)</span>.</p>
+<p>The mutual count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|B_i\cap N_k(i)|</annotation></semantics></math> describes reciprocity. The influenced outlierness score (INFLO) uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∪</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U_i=B_i\cup N_k(i)</annotation></semantics></math> and computes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>U</mi><mi>i</mi></msub><msup><mo stretchy="false" form="prefix">|</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>U</mi><mi>i</mi></msub></mrow></msub><msub><mi>r</mi><mi>i</mi></msub><mi>/</mi><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">|U_i|^{-1}\sum_{j\in U_i} r_i/r_j</annotation></semantics></math> <span class="citation" data-cites="Jin2006">(<a href="../references.html#ref-Jin2006" role="doc-biblioref">Jin et al. 2006</a>)</span>. This includes points that choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> even when they do not appear among its nearest neighbours. <code>crpx_knn_connectivity()</code> returns both summaries. These are properties of the training graph. For a new point, recomputing reverse membership changes the graph and the scientific question.</p>
+<p>Two points with little direct similarity may choose the same neighbours. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">c=|N_k(i)\cap N_k(j)|</annotation></semantics></math>, the Jaccard similarity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c/(2k-c)</annotation></semantics></math> normalises their overlap. <code>crpx_knn_shared()</code> uses the sorted reverse lists to test membership. A possible extension assigns each shared neighbour a weight decreasing with both ranks. A clustering can then be built from edges with sufficient overlap <span class="citation" data-cites="Jarvis1973">(<a href="../references.html#ref-Jarvis1973" role="doc-biblioref">Jarvis and Patrick 1973</a>)</span>. The cutoff and the choice of mutual or directed edges have substantive effects on disconnected groups.</p>
 </section>
 <section id="prediction-local-fitting-and-graph-diffusion" class="level2">
 <h2 class="anchored" data-anchor-id="prediction-local-fitting-and-graph-diffusion">Prediction, local fitting and graph diffusion</h2>
-<p>With class labels, the fractions of each class among the neighbours give empirical local class proportions. The case <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math> assigns the class of the nearest observation <span class="citation" data-cites="Cover1967">(<a href="../references.html#ref-Cover1967" role="doc-biblioref">Cover and Hart 1967</a>)</span>. <code>crpx_knn_classify()</code> returns counts, the winning class and entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>p</mi><mi>c</mi></msub><mo>log</mo><msub><mi>p</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H=-\sum_c p_c\log p_c</annotation></semantics></math> in nats. High entropy means disagreement. A confidently classified point may still be far outside the reference population if all its distant neighbours belong to the same class. Pair entropy with a distance score. For quantitative observations, <code>crpx_knn_regress()</code> returns the local mean, the minimiser of the sum of squared errors over constant predictions. Consistency of local averaging depends on how the neighbourhood changes as the sample grows <span class="citation" data-cites="Stone1977">(<a href="../references.html#ref-Stone1977" role="doc-biblioref">Stone 1977</a>)</span>.</p>
-<p>A natural extension fits a local slope using the neighbours’ coordinates. For a query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> minimise <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">{</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>β</mi><mn>0</mn></msub><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝖳</mi></msup><mi>β</mi><msup><mo stretchy="false" form="postfix">}</mo><mn>2</mn></msup><mo>+</mo><mi>η</mi><mo stretchy="false" form="postfix">∥</mo><mi>β</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>With class labels, the fractions of each class among the neighbours give empirical local class proportions. The case <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math> assigns the class of the nearest observation <span class="citation" data-cites="Cover1967">(<a href="../references.html#ref-Cover1967" role="doc-biblioref">Cover and Hart 1967</a>)</span>. <code>crpx_knn_classify()</code> returns counts, the winning class and entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>c</mi></msub><msub><mi>p</mi><mi>c</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><msub><mi>p</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">H=-\sum_c p_c\log p_c</annotation></semantics></math> in nats. High entropy means disagreement. A confidently classified point may still be far outside the reference population if all its distant neighbours belong to the same class. Pair entropy with a distance score. For quantitative observations, <code>crpx_knn_regress()</code> returns the local mean, the minimiser of the sum of squared errors over constant predictions. Consistency of local averaging depends on how the neighbourhood changes as the sample grows <span class="citation" data-cites="Stone1977">(<a href="../references.html#ref-Stone1977" role="doc-biblioref">Stone 1977</a>)</span>.</p>
+<p>A natural extension fits a local slope using the neighbours’ coordinates. For a query <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> minimise <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">{</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>β</mi><mn>0</mn></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi mathvariant="sans-serif">𝖳</mi></msup><mi>β</mi><msup><mo stretchy="false" form="postfix">}</mo><mn>2</mn></msup><mo>+</mo><mi>η</mi><mo stretchy="false" form="postfix">∥</mo><mi>β</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \sum_{j\in N_k(x)}w_j\{y_j-\beta_0-(x_j-x)^\mathsf{T}\beta\}^2 + \eta\|\beta\|^2.
 </annotation></semantics></math> The fitted intercept estimates the response at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. Centring on the query makes that interpretation exact. The penalty regularises slopes when local coordinates are nearly collinear. Multiply each design row and response by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>w</mi><mi>j</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{w_j}</annotation></semantics></math> and append rows of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>η</mi></msqrt><mi>I</mi></mrow><annotation encoding="application/x-tex">\sqrt\eta I</annotation></semantics></math> for the slopes to use an ordinary least-squares solver. Choose the neighbourhood size and penalty on independent validation data.</p>
-<p>When only some observations have labels, a graph can transfer information farther than a single neighbourhood. Choose symmetric non-negative similarities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">W_{ij}</annotation></semantics></math>, for instance a Gaussian of distance on mutual edges, and define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D_{ii}=\sum_j W_{ij}</annotation></semantics></math>. Harmonic label propagation minimises <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>F</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12\sum_{ij}W_{ij}\|F_i-F_j\|^2</annotation></semantics></math> subject to the known labels <span class="citation" data-cites="Zhu2003">(<a href="../references.html#ref-Zhu2003" role="doc-biblioref">Zhu, Ghahramani, and Lafferty 2003</a>)</span>. For labelled indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and unlabelled indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, stationarity gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>U</mi><mi>U</mi></mrow></msub><msub><mi>F</mi><mi>U</mi></msub><mo>=</mo><msub><mi>W</mi><mrow><mi>U</mi><mi>L</mi></mrow></msub><msub><mi>F</mi><mi>L</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>When only some observations have labels, a graph can transfer information farther than a single neighbourhood. Choose symmetric non-negative similarities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">W_{ij}</annotation></semantics></math>, for instance a Gaussian of distance on mutual edges, and define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D_{ii}=\sum_j W_{ij}</annotation></semantics></math>. Harmonic label propagation minimises <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>F</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12\sum_{ij}W_{ij}\|F_i-F_j\|^2</annotation></semantics></math> subject to the known labels <span class="citation" data-cites="Zhu2003">(<a href="../references.html#ref-Zhu2003" role="doc-biblioref">Zhu et al. 2003</a>)</span>. For labelled indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and unlabelled indices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, stationarity gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>W</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>U</mi><mi>U</mi></mrow></msub><msub><mi>F</mi><mi>U</mi></msub><mo>=</mo><msub><mi>W</mi><mrow><mi>U</mi><mi>L</mi></mrow></msub><msub><mi>F</mi><mi>L</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 (D-W)_{UU} F_U = W_{UL} F_L.
 </annotation></semantics></math> A connected component without any labelled example has no unique solution. A small regularisation term can impose a prior there, which should be reported. Including unlabelled test observations in the graph during fitting gives a transductive estimate. A later prediction on a completely new query needs its own rule.</p>
-<p>Spectral clustering uses leading eigenvectors of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>W</mi><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D^{-1/2}WD^{-1/2}</annotation></semantics></math>, or the corresponding lowest eigenvectors of its normalised Laplacian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>W</mi><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I-D^{-1/2}WD^{-1/2}</annotation></semantics></math> <span class="citation" data-cites="Luxburg2007">(<a href="../references.html#ref-Luxburg2007" role="doc-biblioref">Luxburg 2007</a>)</span>. Diffusion maps use the transition matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>W</mi></mrow><annotation encoding="application/x-tex">D^{-1}W</annotation></semantics></math> <span class="citation" data-cites="Coifman2006">(<a href="../references.html#ref-Coifman2006" role="doc-biblioref">Coifman and Lafon 2006</a>)</span>. With eigenvalues <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\lambda_j</annotation></semantics></math> and right eigenvectors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\psi_j</annotation></semantics></math>, diffusion coordinates at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>λ</mi><mi>j</mi><mi>t</mi></msubsup><msub><mi>ψ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda_j^t\psi_j(i)</annotation></semantics></math> after excluding the constant mode. These constructions share edges and linear algebra. Their objectives differ. One seeks discrete groups while the other describes how easily a random walk connects regions at different scales. Handle isolated vertices before dividing by degrees.</p>
+<p>Spectral clustering uses leading eigenvectors of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>W</mi><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D^{-1/2}WD^{-1/2}</annotation></semantics></math>, or the corresponding lowest eigenvectors of its normalised Laplacian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>W</mi><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">I-D^{-1/2}WD^{-1/2}</annotation></semantics></math> <span class="citation" data-cites="Luxburg2007">(<a href="../references.html#ref-Luxburg2007" role="doc-biblioref">Luxburg 2007</a>)</span>. Diffusion maps use the transition matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>W</mi></mrow><annotation encoding="application/x-tex">D^{-1}W</annotation></semantics></math> <span class="citation" data-cites="Coifman2006">(<a href="../references.html#ref-Coifman2006" role="doc-biblioref">Coifman and Lafon 2006</a>)</span>. With eigenvalues <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\lambda_j</annotation></semantics></math> and right eigenvectors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\psi_j</annotation></semantics></math>, diffusion coordinates at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>λ</mi><mi>j</mi><mi>t</mi></msubsup><msub><mi>ψ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_j^t\psi_j(i)</annotation></semantics></math> after excluding the constant mode. These constructions share edges and linear algebra. Their objectives differ. One seeks discrete groups while the other describes how easily a random walk connects regions at different scales. Handle isolated vertices before dividing by degrees.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Breunig2000" class="csl-entry" role="listitem">
-Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander. 2000. <span>‘<span>LOF</span>: Identifying Density-Based Local Outliers’</span>. In <em>Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data</em>, 93–104. <a href="https://doi.org/10.1145/342009.335388">https://doi.org/10.1145/342009.335388</a>.
+Breunig, Markus M., Hans-Peter Kriegel, Raymond T. Ng, and Jörg Sander. 2000. <span>‘<span>LOF</span>: Identifying Density-Based Local Outliers’</span>. <em>Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data</em>, 93–104. <a href="https://doi.org/10.1145/342009.335388">https://doi.org/10.1145/342009.335388</a>.
 </div>
 <div id="ref-Coifman2006" class="csl-entry" role="listitem">
 Coifman, Ronald R., and Stéphane Lafon. 2006. <span>‘Diffusion Maps’</span>. <em>Applied and Computational Harmonic Analysis</em> 21 (1): 5–30. <a href="https://doi.org/10.1016/j.acha.2006.04.006">https://doi.org/10.1016/j.acha.2006.04.006</a>.
@@ -816,19 +815,19 @@ Coifman, Ronald R., and Stéphane Lafon. 2006. <span>‘Diffusion Maps’</span>
 Cover, Thomas M., and Peter E. Hart. 1967. <span>‘Nearest Neighbor Pattern Classification’</span>. <em>IEEE Transactions on Information Theory</em> 13 (1): 21–27. <a href="https://doi.org/10.1109/TIT.1967.1053964">https://doi.org/10.1109/TIT.1967.1053964</a>.
 </div>
 <div id="ref-Hautamaki2004" class="csl-entry" role="listitem">
-Hautamäki, Ville, Ismo Kärkkäinen, and Pasi Fränti. 2004. <span>‘Outlier Detection Using k-Nearest Neighbour Graph’</span>. In <em>Proceedings of the 17th International Conference on Pattern Recognition</em>, 3:430–33. <a href="https://doi.org/10.1109/ICPR.2004.1334558">https://doi.org/10.1109/ICPR.2004.1334558</a>.
+Hautamäki, Ville, Ismo Kärkkäinen, and Pasi Fränti. 2004. <span>‘Outlier Detection Using k-Nearest Neighbour Graph’</span>. <em>Proceedings of the 17th International Conference on Pattern Recognition</em> 3: 430–33. <a href="https://doi.org/10.1109/ICPR.2004.1334558">https://doi.org/10.1109/ICPR.2004.1334558</a>.
 </div>
 <div id="ref-Jarvis1973" class="csl-entry" role="listitem">
 Jarvis, R. A., and E. A. Patrick. 1973. <span>‘Clustering Using a Similarity Measure Based on Shared Near Neighbors’</span>. <em>IEEE Transactions on Computers</em> C-22 (11): 1025–34. <a href="https://doi.org/10.1109/T-C.1973.223640">https://doi.org/10.1109/T-C.1973.223640</a>.
 </div>
 <div id="ref-Jin2006" class="csl-entry" role="listitem">
-Jin, Wen, Anthony K. H. Tung, Jiawei Han, and Wei Wang. 2006. <span>‘Ranking Outliers Using Symmetric Neighborhood Relationship’</span>. In <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em>, 3918:577–93. <a href="https://doi.org/10.1007/11731139_68">https://doi.org/10.1007/11731139_68</a>.
+Jin, Wen, Anthony K. H. Tung, Jiawei Han, and Wei Wang. 2006. <span>‘Ranking Outliers Using Symmetric Neighborhood Relationship’</span>. <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em> 3918: 577–93. <a href="https://doi.org/10.1007/11731139_68">https://doi.org/10.1007/11731139_68</a>.
 </div>
 <div id="ref-Kriegel2009" class="csl-entry" role="listitem">
-Kriegel, Hans-Peter, Peer Kröger, Erich Schubert, and Arthur Zimek. 2009. <span>‘<span>LoOP</span>: Local Outlier Probabilities’</span>. In <em>Proceedings of the 18th ACM Conference on Information and Knowledge Management</em>, 1649–52. <a href="https://doi.org/10.1145/1645953.1646195">https://doi.org/10.1145/1645953.1646195</a>.
+Kriegel, Hans-Peter, Peer Kröger, Erich Schubert, and Arthur Zimek. 2009. <span>‘<span>LoOP</span>: Local Outlier Probabilities’</span>. <em>Proceedings of the 18th ACM Conference on Information and Knowledge Management</em>, 1649–52. <a href="https://doi.org/10.1145/1645953.1646195">https://doi.org/10.1145/1645953.1646195</a>.
 </div>
 <div id="ref-Levina2004" class="csl-entry" role="listitem">
-Levina, Elizaveta, and Peter J. Bickel. 2004. <span>‘Maximum Likelihood Estimation of Intrinsic Dimension’</span>. In <em>Advances in Neural Information Processing Systems</em>, 17:777–84.
+Levina, Elizaveta, and Peter J. Bickel. 2004. <span>‘Maximum Likelihood Estimation of Intrinsic Dimension’</span>. <em>Advances in Neural Information Processing Systems</em> 17: 777–84.
 </div>
 <div id="ref-Loftsgaarden1965" class="csl-entry" role="listitem">
 Loftsgaarden, Don O., and Charles P. Quesenberry. 1965. <span>‘A Nonparametric Estimate of a Multivariate Density Function’</span>. <em>Annals of Mathematical Statistics</em> 36 (3): 1049–51. <a href="https://doi.org/10.1214/AOMS/1177700079">https://doi.org/10.1214/AOMS/1177700079</a>.
@@ -837,7 +836,7 @@ Loftsgaarden, Don O., and Charles P. Quesenberry. 1965. <span>‘A Nonparametric
 Luxburg, Ulrike von. 2007. <span>‘A Tutorial on Spectral Clustering’</span>. <em>Statistics and Computing</em> 17 (4): 395–416. <a href="https://doi.org/10.1007/s11222-007-9033-z">https://doi.org/10.1007/s11222-007-9033-z</a>.
 </div>
 <div id="ref-Radovanovic2010" class="csl-entry" role="listitem">
-Radovanović, Miloš, Alexandros Nanopoulos, and Mirjana Ivanović. 2010. <span>‘Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data’</span>. <em>Journal of Machine Learning Research</em> 11: 2487–2531. <a href="https://www.jmlr.org/papers/v11/radovanovic10a.html">https://www.jmlr.org/papers/v11/radovanovic10a.html</a>.
+Radovanović, Miloš, Alexandros Nanopoulos, and Mirjana Ivanović. 2010. <span>‘Hubs in Space: Popular Nearest Neighbors in High-Dimensional Data’</span>. <em>Journal of Machine Learning Research</em> 11: 2487–531. <a href="https://www.jmlr.org/papers/v11/radovanovic10a.html">https://www.jmlr.org/papers/v11/radovanovic10a.html</a>.
 </div>
 <div id="ref-Schubert2014" class="csl-entry" role="listitem">
 Schubert, Erich, Arthur Zimek, and Hans-Peter Kriegel. 2014. <span>‘Local Outlier Detection Reconsidered: A Generalized View on Locality with Applications to Spatial, Video, and Network Outlier Detection’</span>. <em>Data Mining and Knowledge Discovery</em> 28 (1): 190–237. <a href="https://doi.org/10.1007/s10618-012-0300-z">https://doi.org/10.1007/s10618-012-0300-z</a>.
@@ -846,13 +845,13 @@ Schubert, Erich, Arthur Zimek, and Hans-Peter Kriegel. 2014. <span>‘Local Outl
 Stone, C. J. 1977. <span>‘Consistent Nonparametric Regression’</span>. <em>Annals of Statistics</em> 5 (4): 595–620. <a href="https://doi.org/10.1214/aos/1176343886">https://doi.org/10.1214/aos/1176343886</a>.
 </div>
 <div id="ref-Tang2002" class="csl-entry" role="listitem">
-Tang, Jian, Zhixiang Chen, Ada Wai-Chee Fu, and David Wai-Lok Cheung. 2002. <span>‘Enhancing Effectiveness of Outlier Detections for Low Density Patterns’</span>. In <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em>, 535–48. <a href="https://doi.org/10.1007/3-540-47887-6_53">https://doi.org/10.1007/3-540-47887-6_53</a>.
+Tang, Jian, Zhixiang Chen, Ada Wai-Chee Fu, and David Wai-Lok Cheung. 2002. <span>‘Enhancing Effectiveness of Outlier Detections for Low Density Patterns’</span>. <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em>, 535–48. <a href="https://doi.org/10.1007/3-540-47887-6_53">https://doi.org/10.1007/3-540-47887-6_53</a>.
 </div>
 <div id="ref-Zhang2009" class="csl-entry" role="listitem">
-Zhang, Ke, Marcus Hutter, and Huidong Jin. 2009. <span>‘A New Local Distance-Based Outlier Detection Approach for Scattered Real-World Data’</span>. In <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em>, 813–22. <a href="https://doi.org/10.1007/978-3-642-01307-2_84">https://doi.org/10.1007/978-3-642-01307-2_84</a>.
+Zhang, Ke, Marcus Hutter, and Huidong Jin. 2009. <span>‘A New Local Distance-Based Outlier Detection Approach for Scattered Real-World Data’</span>. <em>Advances in Knowledge Discovery and Data Mining (PAKDD)</em>, 813–22. <a href="https://doi.org/10.1007/978-3-642-01307-2_84">https://doi.org/10.1007/978-3-642-01307-2_84</a>.
 </div>
 <div id="ref-Zhu2003" class="csl-entry" role="listitem">
-Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Supervised Learning Using <span>Gaussian</span> Fields and Harmonic Functions’</span>. In <em>Proceedings of the Twentieth International Conference on Machine Learning</em>, 912–19.
+Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Supervised Learning Using <span>Gaussian</span> Fields and Harmonic Functions’</span>. <em>Proceedings of the Twentieth International Conference on Machine Learning</em>, 912–19.
 </div>
 </div>
 </section>
@@ -894,15 +893,50 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -981,7 +1015,8 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -990,8 +1025,69 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1005,6 +1101,7 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1167,44 +1264,54 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1303,7 +1410,10 @@ Zhu, Xiaojin, Zoubin Ghahramani, and John D. Lafferty. 2003. <span>‘Semi-Super
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/rejuvenation.html" class="pagination-link" aria-label="Rejuvenating a sample of trees">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Rejuvenating a sample of trees</span></span>

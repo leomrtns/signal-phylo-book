@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>19&nbsp; Representing a sample with fewer observations – Signal and Noise in Phylogenetics</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,19 +59,19 @@ div.csl-indent {
 <link href="../chapters/clustering.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b9c42a4774817a2b9bd8edb526facbf0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-eda9b20f7abfba8a1f7f6962864a1f1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e20bfa2c35dc9221782c0e06cb91edd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eef73a1260e58b8be9ed4867b59ccded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -99,7 +104,7 @@ div.csl-indent {
 <link rel="stylesheet" href="../book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -122,6 +127,7 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -151,13 +157,19 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -252,6 +264,7 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -261,6 +274,7 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
+      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -274,13 +288,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/selection.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/selection.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -291,7 +305,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Signal and Noise in Phylogenetics</a> 
@@ -314,7 +328,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -333,13 +347,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Signals on trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Signals on trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/signals.html" class="sidebar-item-text sidebar-link">
@@ -374,13 +385,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Estimating and sampling trees</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Estimating and sampling trees</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/tree-distances.html" class="sidebar-item-text sidebar-link">
@@ -439,13 +447,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Learning from observations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Learning from observations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/neighbours.html" class="sidebar-item-text sidebar-link">
@@ -474,13 +479,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Diversity and uncertainty</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diversity and uncertainty</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/selection.html" class="sidebar-item-text sidebar-link active">
@@ -503,13 +505,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Separating signals</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Separating signals</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
@@ -532,13 +531,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Gene families and computation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
@@ -567,11 +563,14 @@ div.csl-indent {
 </li>
     </ul>
     </div>
-</nav>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<hr>
+<p><a href="https://leomrtns.github.io/"><i class="bi bi-globe" aria-hidden="true"></i> Back to Leo Martins</a></p>
+</div></div></nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -584,10 +583,10 @@ div.csl-indent {
 <div class="toc-actions"><ul><li><a href="https://github.com/leomrtns/signal-phylo-book/blob/main/chapters/selection.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/leomrtns/signal-phylo-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/selection.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/selection.html">Diversity and uncertainty</a></li><li class="breadcrumb-item"><a href="../chapters/selection.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Representing a sample with fewer observations</span></h1>
 </div>
@@ -613,7 +612,7 @@ div.csl-indent {
 </section>
 <section id="separation-coverage-and-representation" class="level2">
 <h2 class="anchored" data-anchor-id="separation-coverage-and-representation">Separation, coverage and representation</h2>
-<p>For chosen observations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>min</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a_i(S)=\min_{j\in S}d(i,j)</annotation></semantics></math>. Three distance objectives recur in sampling, experimental design and the selection of reference objects.</p>
+<p>For chosen observations <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a_i(S)=\min_{j\in S}d(i,j)</annotation></semantics></math>. Three distance objectives recur in sampling, experimental design and the selection of reference objects.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -629,74 +628,74 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>max</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max_i a_i(S)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max_i a_i(S)</annotation></semantics></math></td>
 <td>Minimise the covering radius with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> centres</td>
 <td>The worst represented observation</td>
 </tr>
 <tr class="even">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>min</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>S</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></msub><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min_{i,j\in S,\,i\ne j}d(i,j)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>S</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></msub><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\min_{i,j\in S,\,i\ne j}d(i,j)</annotation></semantics></math></td>
 <td>Maximise minimum separation</td>
 <td>The closest pair of selected observations</td>
 </tr>
 <tr class="odd">
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{i&lt;j,\,i,j\in S}d(i,j)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></msub><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{i&lt;j,\,i,j\in S}d(i,j)</annotation></semantics></math></td>
 <td>Maximise total separation</td>
 <td>Large distances, even if other pairs are close</td>
 </tr>
 </tbody>
 </table>
-<p>Farthest-first traversal begins with any observation and repeatedly adds the point maximising <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>. Each new centre updates all minima once. This takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> distance queries and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> auxiliary storage. Under the triangle inequality the greedy covering radius is at most twice the optimum <span class="citation" data-cites="Gonzalez1985">(<a href="../references.html#ref-Gonzalez1985" role="doc-biblioref">Gonzalez 1985</a>)</span>. Append one further farthest point after choosing the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> centres. These <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math> points are pairwise at least the final radius apart. Any optimal covering by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> balls puts two of them in one ball, at distance at most twice its radius. A related argument gives the greedy minimum separation at least half the optimal separation. For total separation, maintain sums and add the observation with largest sum to the current set. The previous packing proof no longer applies.</p>
-<p>In the robust <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-centre problem we allow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> observations outside the covering radius <span class="citation" data-cites="Charikar2001">(<a href="../references.html#ref-Charikar2001" role="doc-biblioref">Charikar et al. 2001</a>)</span>. For a fixed selection, sort all nearest distances, including zeros at centres, and take the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n-z)</annotation></semantics></math>th smallest. Optimising the trimmed objective can recover centres otherwise spent on isolated points. For a trial radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, choose a centre covering as many still-uncovered points as possible within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, then remove the points covered within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">3r</annotation></semantics></math>. Repeat up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> times. The expansion by three has a geometric reason. If the small ball meets a group covered by one optimal radius-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> ball, the expanded ball covers the whole group. If it misses every remaining group, its count is at least that of any remaining group because those centres were candidates. Charging one group per step gives a factor-three approximation for a metric. In Curupixá we search candidate radii in a packed distance matrix. This takes quadratic storage and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2\log n)</annotation></semantics></math> time, a substantial increase over farthest-first traversal.</p>
-<p>With features or similarities, an alternative is facility location. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_{ij}\ge0</annotation></semantics></math> for the similarity of candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_j\ge0</annotation></semantics></math> for the importance of representing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Define <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><munder><mo>max</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>Farthest-first traversal begins with any observation and repeatedly adds the point maximising <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math>. Each new centre updates all minima once. This takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nk)</annotation></semantics></math> distance queries and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> auxiliary storage. Under the triangle inequality the greedy covering radius is at most twice the optimum <span class="citation" data-cites="Gonzalez1985">(<a href="../references.html#ref-Gonzalez1985" role="doc-biblioref">Gonzalez 1985</a>)</span>. Append one further farthest point after choosing the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> centres. These <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math> points are pairwise at least the final radius apart. Any optimal covering by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> balls puts two of them in one ball, at distance at most twice its radius. A related argument gives the greedy minimum separation at least half the optimal separation. For total separation, maintain sums and add the observation with largest sum to the current set. The previous packing proof no longer applies.</p>
+<p>In the robust <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-centre problem we allow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> observations outside the covering radius <span class="citation" data-cites="Charikar2001">(<a href="../references.html#ref-Charikar2001" role="doc-biblioref">Charikar et al. 2001</a>)</span>. For a fixed selection, sort all nearest distances, including zeros at centres, and take the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n-z)</annotation></semantics></math>th smallest. Optimising the trimmed objective can recover centres otherwise spent on isolated points. For a trial radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, choose a centre covering as many still-uncovered points as possible within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, then remove the points covered within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">3r</annotation></semantics></math>. Repeat up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> times. The expansion by three has a geometric reason. If the small ball meets a group covered by one optimal radius-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> ball, the expanded ball covers the whole group. If it misses every remaining group, its count is at least that of any remaining group because those centres were candidates. Charging one group per step gives a factor-three approximation for a metric. In Curupixá we search candidate radii in a packed distance matrix. This takes quadratic storage and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2\log n)</annotation></semantics></math> time, a substantial increase over farthest-first traversal.</p>
+<p>With features or similarities, an alternative is facility location. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_{ij}\ge0</annotation></semantics></math> for the similarity of candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to observation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_j\ge0</annotation></semantics></math> for the importance of representing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Define <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><munder><mi mathvariant="normal">max</mi><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>⌀</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 F(S)=\sum_j w_j\max_{i\in S} A_{ij},\qquad F(\varnothing)=0.
-</annotation></semantics></math> Binary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> gives weighted coverage of distinct features. For a sufficiently large constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>B</mi><mo>−</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_{ij}=B-d(i,j)</annotation></semantics></math>, maximising <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> for a nonempty set minimises the weighted sum of nearest distances. A group of similar observations then matters through its combined weight. Candidate and client populations can differ.</p>
-<p>The gain from adding a candidate is the weighted sum of positive increases above each current maximum. As the selected set grows, these gains can only decrease. This diminishing-returns property is submodularity. For a cardinality budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, exact greedy maximisation of a non-negative monotone submodular function starting from zero reaches at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mo>≥</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">1-(1-1/k)^k\ge1-1/e</annotation></semantics></math> times the optimum <span class="citation" data-cites="Nemhauser1978">(<a href="../references.html#ref-Nemhauser1978" role="doc-biblioref">Nemhauser, Wolsey, and Fisher 1978</a>)</span>. At each round, the best remaining gain is at least one <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>th of the outstanding gap to the optimum. Iterating the residual gap bound gives the result. Lazy greedy retains earlier gains as upper bounds, so it can skip many evaluations without changing the greedy choices <span class="citation" data-cites="Minoux1978">(<a href="../references.html#ref-Minoux1978" role="doc-biblioref">Minoux 1978</a>)</span>. Stochastic greedy samples about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ϵ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n/k)\log(1/\epsilon)</annotation></semantics></math> candidates each round for an expected guarantee of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>e</mi><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">1-1/e-\epsilon</annotation></semantics></math> <span class="citation" data-cites="Mirzasoleiman2015">(<a href="../references.html#ref-Mirzasoleiman2015" role="doc-biblioref">Mirzasoleiman et al. 2015</a>)</span>.</p>
+</annotation></semantics></math> Binary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> gives weighted coverage of distinct features. For a sufficiently large constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>B</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_{ij}=B-d(i,j)</annotation></semantics></math>, maximising <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> for a nonempty set minimises the weighted sum of nearest distances. A group of similar observations then matters through its combined weight. Candidate and client populations can differ.</p>
+<p>The gain from adding a candidate is the weighted sum of positive increases above each current maximum. As the selected set grows, these gains can only decrease. This diminishing-returns property is submodularity. For a cardinality budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, exact greedy maximisation of a non-negative monotone submodular function starting from zero reaches at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>k</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>≥</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">1-(1-1/k)^k\ge1-1/e</annotation></semantics></math> times the optimum <span class="citation" data-cites="Nemhauser1978">(<a href="../references.html#ref-Nemhauser1978" role="doc-biblioref">Nemhauser et al. 1978</a>)</span>. At each round, the best remaining gain is at least one <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>th of the outstanding gap to the optimum. Iterating the residual gap bound gives the result. Lazy greedy retains earlier gains as upper bounds, so it can skip many evaluations without changing the greedy choices <span class="citation" data-cites="Minoux1978">(<a href="../references.html#ref-Minoux1978" role="doc-biblioref">Minoux 1978</a>)</span>. Stochastic greedy samples about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n/k)\log(1/\epsilon)</annotation></semantics></math> candidates each round for an expected guarantee of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>e</mi><mo>−</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">1-1/e-\epsilon</annotation></semantics></math> <span class="citation" data-cites="Mirzasoleiman2015">(<a href="../references.html#ref-Mirzasoleiman2015" role="doc-biblioref">Mirzasoleiman et al. 2015</a>)</span>.</p>
 </section>
 <section id="convex-hulls-random-projections-and-n-findr" class="level2">
 <h2 class="anchored" data-anchor-id="convex-hulls-random-projections-and-n-findr">Convex hulls, random projections and N-FINDR</h2>
-<p>A convex hull contains every convex combination of the observed points. A unique extreme under a linear projection must be a hull vertex. Project the observations onto many independent Gaussian directions and count the appearances of each row at either end. This is the pixel purity index from hyperspectral imaging <span class="citation" data-cites="Boardman1995">(<a href="../references.html#ref-Boardman1995" role="doc-biblioref">Boardman, Kruse, and Green 1995</a>)</span>. The frequency reflects the angular extent of the vertex’s normal cone, the set of directions in which it wins. A sharp local angle at the vertex can give a broad normal cone. A nearly flat boundary vertex may escape detection in a finite run. Duplicated points need a tie convention.</p>
-<p>Computing the entire hull leaves the budget question open. To choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> vertices enclosing a large simplex, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=k-1</annotation></semantics></math> and subtract vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math> from each of the other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> vertices. Stack these difference vectors as rows of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>. Then <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msqrt><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><msup><mi>E</mi><mi>𝖳</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mrow><mi>r</mi><mi>!</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>A convex hull contains every convex combination of the observed points. A unique extreme under a linear projection must be a hull vertex. Project the observations onto many independent Gaussian directions and count the appearances of each row at either end. This is the pixel purity index from hyperspectral imaging <span class="citation" data-cites="Boardman1995">(<a href="../references.html#ref-Boardman1995" role="doc-biblioref">Boardman et al. 1995</a>)</span>. The frequency reflects the angular extent of the vertex’s normal cone, the set of directions in which it wins. A sharp local angle at the vertex can give a broad normal cone. A nearly flat boundary vertex may escape detection in a finite run. Duplicated points need a tie convention.</p>
+<p>Computing the entire hull leaves the budget question open. To choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> vertices enclosing a large simplex, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=k-1</annotation></semantics></math> and subtract vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math> from each of the other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> vertices. Stack these difference vectors as rows of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>. Then <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msqrt><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><msup><mi>E</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mrow><mi>r</mi><mi>!</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 V(S)=\frac{\sqrt{\det(EE^\mathsf{T})}}{r!}.
-</annotation></semantics></math> A segment and a triangle give length and area. A convenient numerical score is the natural log volume. Under translation all differences remain unchanged. For squared Euclidean distances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">D_{ij}</annotation></semantics></math> the entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><msup><mi>E</mi><mi>𝖳</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">(EE^\mathsf{T})_{ij}</annotation></semantics></math> equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>D</mi><mrow><mi>j</mi><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(D_{i0}+D_{j0}-D_{ij})/2</annotation></semantics></math>, allowing a search without the original coordinates.</p>
-<p>N-FINDR improves an initial simplex by exchanging vertices with candidate observations <span class="citation" data-cites="Winter1999">(<a href="../references.html#ref-Winter1999" role="doc-biblioref">Winter 1999</a>)</span>. The face opposite a replaced vertex remains fixed. The change in volume therefore depends only on the perpendicular height over that face. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda_j(z)</annotation></semantics></math> be the barycentric coordinate of the candidate’s projection <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> in the current simplex plane, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>j</mi></msub><annotation encoding="application/x-tex">g_j</annotation></semantics></math> its gradient in that plane. The old height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">1/\|g_j\|</annotation></semantics></math>. For a candidate at perpendicular distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> from the simplex plane, Pythagoras gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mi>V</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>λ</mi><mi>j</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><msub><mi>g</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+</annotation></semantics></math> A segment and a triangle give length and area. A convenient numerical score is the natural log volume. Under translation all differences remain unchanged. For squared Euclidean distances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">D_{ij}</annotation></semantics></math> the entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><msup><mi>E</mi><mi mathvariant="sans-serif">𝖳</mi></msup><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(EE^\mathsf{T})_{ij}</annotation></semantics></math> equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>+</mo><msub><mi>D</mi><mrow><mi>j</mi><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(D_{i0}+D_{j0}-D_{ij})/2</annotation></semantics></math>, allowing a search without the original coordinates.</p>
+<p>N-FINDR improves an initial simplex by exchanging vertices with candidate observations <span class="citation" data-cites="Winter1999">(<a href="../references.html#ref-Winter1999" role="doc-biblioref">Winter 1999</a>)</span>. The face opposite a replaced vertex remains fixed. The change in volume therefore depends only on the perpendicular height over that face. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_j(z)</annotation></semantics></math> be the barycentric coordinate of the candidate’s projection <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> in the current simplex plane, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>j</mi></msub><annotation encoding="application/x-tex">g_j</annotation></semantics></math> its gradient in that plane. The old height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="postfix">∥</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">1/\|g_j\|</annotation></semantics></math>. For a candidate at perpendicular distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> from the simplex plane, Pythagoras gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mi>V</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>λ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><msub><mi>g</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \left(\frac{V_{\mathrm{new}}}{V}\right)^2=\lambda_j(z)^2+h^2\|g_j\|^2.
-</annotation></semantics></math> The final term matters when the ambient dimension exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. A segment from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math> doubles in length when the latter point is replaced by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math>, although its new projected coordinate is zero. Curupixá uses this relationship to examine exchanges from one factorisation and verifies each accepted move by recomputing the volume. The result is locally optimal if no improving exchange remains. Several initial sets can yield different optima. In <a href="https://github.com/leomrtns/itauba/tree/ab1ea6635dbeb2af6b8570a816a7e100060a032a">Itauba</a> we can project the spectra onto the first few principal components before choosing the vertices. Discarding low-variance directions changes the geometry and may hide rare features.</p>
+</annotation></semantics></math> The final term matters when the ambient dimension exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. A segment from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math> doubles in length when the latter point is replaced by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math>, although its new projected coordinate is zero. Curupixá uses this relationship to examine exchanges from one factorisation and verifies each accepted move by recomputing the volume. The result is locally optimal if no improving exchange remains. Several initial sets can yield different optima. In <a href="https://github.com/leomrtns/itauba/tree/ab1ea6635dbeb2af6b8570a816a7e100060a032a">Itauba</a> we can project the spectra onto the first few principal components before choosing the vertices. Discarding low-variance directions changes the geometry and may hide rare features.</p>
 <p>In the <a href="../chapters/unmixing.html#which-variation-do-we-keep">four-specimen example</a> the first component accounts for over 90% of the variation. Both pure specimens project onto the same point. After subtraction of a measured background, the same search selects those two specimens.</p>
 </section>
 <section id="determinants-for-experimental-design-and-sampling" class="level2">
 <h2 class="anchored" data-anchor-id="determinants-for-experimental-design-and-sampling">Determinants for experimental design and sampling</h2>
-<p>For a matrix of candidate rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>X</mi><msup><mi>X</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">L=XX^\mathsf{T}</annotation></semantics></math>. The determinant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><msub><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\det L_{SS}</annotation></semantics></math> is the squared volume spanned by the selected vectors from the chosen origin. Adding row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> multiplies it by the Schur complement <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>S</mi></mrow></msub><msubsup><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>L</mi><mrow><mi>S</mi><mi>i</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>For a matrix of candidate rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>X</mi><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">L=XX^\mathsf{T}</annotation></semantics></math>. The determinant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><msub><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\det L_{SS}</annotation></semantics></math> is the squared volume spanned by the selected vectors from the chosen origin. Adding row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> multiplies it by the Schur complement <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>S</mi></mrow></msub><msubsup><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><msub><mi>L</mi><mrow><mi>S</mi><mi>i</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q_i=L_{ii}-L_{iS}L_{SS}^{-1}L_{Si}.
 </annotation></semantics></math> This is the squared residual after projecting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> onto the span of the selected rows. Maximising it greedily is the orthogonal residual rule used in automatic target generation <span class="citation" data-cites="Ren2003">(<a href="../references.html#ref-Ren2003" role="doc-biblioref">Ren and Chang 2003</a>)</span>. Partial Cholesky updates avoid explicitly forming the inverse. The search can favour a large row norm even when the direction is ordinary. Centring and per-row normalisation are scientific choices.</p>
-<p>In a linear regression with independent equal-variance errors, the parameter covariance is proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>X</mi><mi>S</mi><mi>𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">(X_S^\mathsf{T}X_S)^{-1}</annotation></semantics></math>. D-optimal design maximises the information determinant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>X</mi><mi>S</mi><mi>𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(X_S^\mathsf{T}X_S)</annotation></semantics></math> to minimise the volume of the parameter confidence ellipsoid at fixed scale <span class="citation" data-cites="Pukelsheim2006">(<a href="../references.html#ref-Pukelsheim2006" role="doc-biblioref">Pukelsheim 2006</a>)</span>. When the number selected equals the number of columns the two determinant objectives coincide. If more rows are selected, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>S</mi></msub><msubsup><mi>X</mi><mi>S</mi><mi>𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">X_S X_S^\mathsf{T}</annotation></semantics></math> is singular. A regularised information objective can use the identity <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><msubsup><mi>X</mi><mi>S</mi><mi>𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><msub><mi>X</mi><mi>S</mi></msub><msubsup><mi>X</mi><mi>S</mi><mi>𝖳</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>In a linear regression with independent equal-variance errors, the parameter covariance is proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>X</mi><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(X_S^\mathsf{T}X_S)^{-1}</annotation></semantics></math>. D-optimal design maximises the information determinant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>X</mi><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det(X_S^\mathsf{T}X_S)</annotation></semantics></math> to minimise the volume of the parameter confidence ellipsoid at fixed scale <span class="citation" data-cites="Pukelsheim2006">(<a href="../references.html#ref-Pukelsheim2006" role="doc-biblioref">Pukelsheim 2006</a>)</span>. When the number selected equals the number of columns the two determinant objectives coincide. If more rows are selected, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>S</mi></msub><msubsup><mi>X</mi><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup></mrow><annotation encoding="application/x-tex">X_S X_S^\mathsf{T}</annotation></semantics></math> is singular. A regularised information objective can use the identity <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><msubsup><mi>X</mi><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><msub><mi>X</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><msub><mi>X</mi><mi>S</mi></msub><msubsup><mi>X</mi><mi>S</mi><mi mathvariant="sans-serif">𝖳</mi></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \det(I+X_S^\mathsf{T}X_S)=\det(I+X_S X_S^\mathsf{T}).
-</annotation></semantics></math> Thus a supplied kernel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>X</mi><msup><mi>X</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">I+XX^\mathsf{T}</annotation></semantics></math> connects the subset determinant API to a model with a unit prior precision in the chosen coordinates. A conventional unregularised D-optimal design with arbitrary replication constraints is a distinct optimisation problem.</p>
-<p>For a positive semidefinite kernel with eigenvalues <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mo>ℓ</mo><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\ell_1,\ldots,\ell_r</annotation></semantics></math>, a fixed-size determinantal point process (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-DPP) assigns each subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> the probability <span class="citation" data-cites="Kulesza2012">(<a href="../references.html#ref-Kulesza2012" role="doc-biblioref">Kulesza and Taskar 2012</a>)</span> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>∣</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>det</mo><msub><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><mrow><msub><mi>e</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>ℓ</mo><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mo>ℓ</mo><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+</annotation></semantics></math> Thus a supplied kernel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><mi>X</mi><msup><mi>X</mi><mi mathvariant="sans-serif">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">I+XX^\mathsf{T}</annotation></semantics></math> connects the subset determinant API to a model with a unit prior precision in the chosen coordinates. A conventional unregularised D-optimal design with arbitrary replication constraints is a distinct optimisation problem.</p>
+<p>For a positive semidefinite kernel with eigenvalues <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ℓ</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\ell_1,\ldots,\ell_r</annotation></semantics></math>, a fixed-size determinantal point process (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-DPP) assigns each subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> the probability <span class="citation" data-cites="Kulesza2012">(<a href="../references.html#ref-Kulesza2012" role="doc-biblioref">Kulesza and Taskar 2012</a>)</span> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>∣</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><msub><mi>L</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><mrow><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>ℓ</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P(S\mid |S|=k)=\frac{\det L_{SS}}{e_k(\ell_1,\ldots,\ell_r)}.
-</annotation></semantics></math> The elementary symmetric polynomial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math> sums all products of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> distinct indexed eigenvalues. This normaliser follows by comparing the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mi>k</mi></msup><annotation encoding="application/x-tex">t^k</annotation></semantics></math> in the two expansions of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>t</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\det(I+tL)</annotation></semantics></math>. Compute it by dynamic programming with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mo>ℓ</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ij}=E_{i-1,j}+\ell_i E_{i-1,j-1}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E_{i0}=1</annotation></semantics></math>. Sampling backwards through the table gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> eigenvectors. In their orthonormal basis draw a row proportional to its squared norm, then restrict to the subspace vanishing at that row and repeat. Curupixá prepares the spectrum once and reuses it across draws.</p>
-<p>For rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1,0),(2,0),(0,1)</annotation></semantics></math> the three pair determinants are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,1,4</annotation></semantics></math>. Sampling picks the two nonparallel pairs with probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>. A greedy maximum-volume search picks only the second. Repeated sampling exposes alternatives, subject to the chosen kernel. Multiplying row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> by a quality weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> multiplies each subset determinant containing it by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>q</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">q_i^2</annotation></semantics></math>.</p>
+</annotation></semantics></math> The elementary symmetric polynomial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>k</mi></msub><annotation encoding="application/x-tex">e_k</annotation></semantics></math> sums all products of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> distinct indexed eigenvalues. This normaliser follows by comparing the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mi>k</mi></msup><annotation encoding="application/x-tex">t^k</annotation></semantics></math> in the two expansions of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>t</mi><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det(I+tL)</annotation></semantics></math>. Compute it by dynamic programming with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>ℓ</mi><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ij}=E_{i-1,j}+\ell_i E_{i-1,j-1}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E_{i0}=1</annotation></semantics></math>. Sampling backwards through the table gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> eigenvectors. In their orthonormal basis draw a row proportional to its squared norm, then restrict to the subspace vanishing at that row and repeat. Curupixá prepares the spectrum once and reuses it across draws.</p>
+<p>For rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0),(2,0),(0,1)</annotation></semantics></math> the three pair determinants are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,1,4</annotation></semantics></math>. Sampling picks the two nonparallel pairs with probabilities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>. A greedy maximum-volume search picks only the second. Repeated sampling exposes alternatives, subject to the chosen kernel. Multiplying row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> by a quality weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> multiplies each subset determinant containing it by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>q</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">q_i^2</annotation></semantics></math>.</p>
 </section>
 <section id="from-distances-to-coordinates" class="level2">
 <h2 class="anchored" data-anchor-id="from-distances-to-coordinates">From distances to coordinates</h2>
 <p>Many comparisons start with trees, strings or other objects for which a distance is available, while the intended analysis expects rows of numbers. One option is a matrix of distances to reference objects. Another is to reconstruct coordinates that reproduce as much of the observed geometry as possible. Both require thought about the scale on which distances should be reproduced.</p>
-<p>For classical multidimensional scaling, also called principal coordinates analysis <span class="citation" data-cites="Gower1966">(<a href="../references.html#ref-Gower1966" role="doc-biblioref">Gower 1966</a>)</span>, take the elementwise squares <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">D^{(2)}</annotation></semantics></math> of the distances and define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>I</mi><mo>−</mo><mn>𝟏</mn><msup><mn>𝟏</mn><mi>T</mi></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">H=I-\mathbf1\mathbf1^T/n</annotation></semantics></math>. Centre both rows and columns to obtain <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>H</mi><msup><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p>For classical multidimensional scaling, also called principal coordinates analysis <span class="citation" data-cites="Gower1966">(<a href="../references.html#ref-Gower1966" role="doc-biblioref">Gower 1966</a>)</span>, take the elementwise squares <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">D^{(2)}</annotation></semantics></math> of the distances and define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>I</mi><mo>−</mo><mn mathvariant="bold">𝟏</mn><msup><mn mathvariant="bold">𝟏</mn><mi>T</mi></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">H=I-\mathbf1\mathbf1^T/n</annotation></semantics></math>. Centre both rows and columns to obtain <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>H</mi><msup><mi>D</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 B=-\tfrac12 HD^{(2)}H.
-</annotation></semantics></math> To derive this, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>x</mi><mi>j</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\|x_i-x_j\|^2=x_i^Tx_i+x_j^Tx_j-2x_i^Tx_j</annotation></semantics></math>. Multiplication on both sides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> kills the two additive terms. With centred coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> this leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>X</mi><msup><mi>X</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">B=XX^T</annotation></semantics></math>. If all eigenvalues are non-negative, coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><msubsup><mi>Λ</mi><mi>r</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">U_r\Lambda_r^{1/2}</annotation></semantics></math> recover the distances when all positive directions are retained. Truncation minimises a Gram matrix reconstruction error. Directly minimising the discrepancy of distances themselves leads to a different stress objective.</p>
-<p>Negative eigenvalues mean the supplied distances do not have an exact Euclidean realisation at this scale, apart from numerical error. Inspect their size before throwing them away. Ordinary singular values lose signs, so a generic singular value decomposition alone cannot decide which directions to keep. For an additive tree with non-negative lengths, assign a coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mo>ℓ</mo><mi>e</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{\ell_e}</annotation></semantics></math> to every leaf descending from edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>, zero to the others. Squared Euclidean distance then equals the patristic distance because just the separating edges differ. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>d</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi></mrow></msub></msqrt><annotation encoding="application/x-tex">\sqrt{d_\mathrm{patristic}}</annotation></semantics></math> is an exact Euclidean distance. Squaring the original patristic distances in classical scaling answers a different question. Binary split incidence likewise gives unweighted Robinson–Foulds distance as a squared Euclidean distance within a common split universe. A linear kernel based on these features compares expected edge or split content. Distinct distributions over trees with the same mean split vector can remain indistinguishable.</p>
-<p>For a small number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> of landmarks, construct the centred Gram matrix using their pairwise distances <span class="citation" data-cites="Silva2004">(<a href="../references.html#ref-Silva2004" role="doc-biblioref">Silva and Tenenbaum 2004</a>)</span>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> be the mean squared distance from landmark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to the landmarks and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> the grand mean. Given a new row of squared distances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math> to the landmarks, define <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>δ</mi><mi>i</mi></msub><mo>−</mo><mover><mi>δ</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msubsup><mi>Λ</mi><mi>r</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msubsup><mi>U</mi><mi>r</mi><mi>T</mi></msubsup><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+</annotation></semantics></math> To derive this, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>x</mi><mi>j</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\|x_i-x_j\|^2=x_i^Tx_i+x_j^Tx_j-2x_i^Tx_j</annotation></semantics></math>. Multiplication on both sides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> kills the two additive terms. With centred coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> this leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>X</mi><msup><mi>X</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">B=XX^T</annotation></semantics></math>. If all eigenvalues are non-negative, coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>r</mi></msub><msubsup><mi mathvariant="normal">Λ</mi><mi>r</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">U_r\Lambda_r^{1/2}</annotation></semantics></math> recover the distances when all positive directions are retained. Truncation minimises a Gram matrix reconstruction error. Directly minimising the discrepancy of distances themselves leads to a different stress objective.</p>
+<p>Negative eigenvalues mean the supplied distances do not have an exact Euclidean realisation at this scale, apart from numerical error. Inspect their size before throwing them away. Ordinary singular values lose signs, so a generic singular value decomposition alone cannot decide which directions to keep. For an additive tree with non-negative lengths, assign a coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>ℓ</mi><mi>e</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{\ell_e}</annotation></semantics></math> to every leaf descending from edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>, zero to the others. Squared Euclidean distance then equals the patristic distance because just the separating edges differ. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>d</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi></mrow></msub></msqrt><annotation encoding="application/x-tex">\sqrt{d_\mathrm{patristic}}</annotation></semantics></math> is an exact Euclidean distance. Squaring the original patristic distances in classical scaling answers a different question. Binary split incidence likewise gives unweighted Robinson–Foulds distance as a squared Euclidean distance within a common split universe. A linear kernel based on these features compares expected edge or split content. Distinct distributions over trees with the same mean split vector can remain indistinguishable.</p>
+<p>For a small number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> of landmarks, construct the centred Gram matrix using their pairwise distances <span class="citation" data-cites="Silva2004">(<a href="../references.html#ref-Silva2004" role="doc-biblioref">Silva and Tenenbaum 2004</a>)</span>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>i</mi></msub><annotation encoding="application/x-tex">r_i</annotation></semantics></math> be the mean squared distance from landmark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to the landmarks and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> the grand mean. Given a new row of squared distances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math> to the landmarks, define <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>δ</mi><mi>i</mi></msub><mo>−</mo><mover><mi>δ</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mi>r</mi><mi>i</mi></msub><mo>+</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><msubsup><mi mathvariant="normal">Λ</mi><mi>r</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><msubsup><mi>U</mi><mi>r</mi><mi>T</mi></msubsup><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 b_i=-\tfrac12(\delta_i-\bar\delta-r_i+g),\qquad z=\Lambda_r^{-1/2}U_r^Tb.
 </annotation></semantics></math> This estimates inner products against centred landmarks and projects onto their span. The projection cannot recover directions orthogonal to that span. In exact Euclidean data the unrepresented squared norm can be examined through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>δ</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>g</mi><mi>/</mi><mn>2</mn><mi>−</mi><mo stretchy="false" form="postfix">∥</mo><mi>z</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\bar\delta-g/2-\|z\|^2</annotation></semantics></math>. Large negative values suggest incompatible distances or centring. A tiny positive eigenvalue magnifies noise through its inverse square root.</p>
-<p>Dense classical scaling needs a quadratic distance table and typically cubic diagonalisation. Landmark scaling reduces the eigensystem to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> dimensions. For each query compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> distances and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(mr)</annotation></semantics></math> arithmetic. Landmarks can come from a separate reference collection, as in the gene-family examples. In-sample farthest-first covers remote observations, squared-distance sampling favours poorly covered regions without deterministically choosing the most extreme, and uniform sampling reflects abundance. Check distance distortion on held-out pairs, stratifying by rare groups. A simpler row of raw distances is often useful directly for search or classification. It can overweight regions with many correlated landmarks.</p>
-<p>A canopy procedure uses a cheap dissimilarity and two thresholds, with a larger inclusion radius and a smaller removal radius <span class="citation" data-cites="McCallum2000">(<a href="../references.html#ref-McCallum2000" role="doc-biblioref">McCallum, Nigam, and Ungar 2000</a>)</span>. Select a centre, include all nearby points within the loose radius in its canopy, and remove only those within the tight radius from the set of future centres. Overlapping canopies can restrict more expensive comparisons. Unless a bound relates the two distances, some true neighbours can be missed. A self-organising map instead places prototypes on a grid <span class="citation" data-cites="Kohonen1982">(<a href="../references.html#ref-Kohonen1982" role="doc-biblioref">Kohonen 1982</a>)</span>. Given an observation, find the closest prototype and update it and its grid neighbours towards that observation, decreasing both learning rate and neighbourhood radius. This requires meaningful updates in a vector space. Distance-to-landmark coordinates supply one, although the final map may distort the original geometry.</p>
+<p>Dense classical scaling needs a quadratic distance table and typically cubic diagonalisation. Landmark scaling reduces the eigensystem to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> dimensions. For each query compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> distances and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(mr)</annotation></semantics></math> arithmetic. Landmarks can come from a separate reference collection, as in the gene-family examples. In-sample farthest-first covers remote observations, squared-distance sampling favours poorly covered regions without deterministically choosing the most extreme, and uniform sampling reflects abundance. Check distance distortion on held-out pairs, stratifying by rare groups. A simpler row of raw distances is often useful directly for search or classification. It can overweight regions with many correlated landmarks.</p>
+<p>A canopy procedure uses a cheap dissimilarity and two thresholds, with a larger inclusion radius and a smaller removal radius <span class="citation" data-cites="McCallum2000">(<a href="../references.html#ref-McCallum2000" role="doc-biblioref">McCallum et al. 2000</a>)</span>. Select a centre, include all nearby points within the loose radius in its canopy, and remove only those within the tight radius from the set of future centres. Overlapping canopies can restrict more expensive comparisons. Unless a bound relates the two distances, some true neighbours can be missed. A self-organising map instead places prototypes on a grid <span class="citation" data-cites="Kohonen1982">(<a href="../references.html#ref-Kohonen1982" role="doc-biblioref">Kohonen 1982</a>)</span>. Given an observation, find the closest prototype and update it and its grid neighbours towards that observation, decreasing both learning rate and neighbourhood radius. This requires meaningful updates in a vector space. Distance-to-landmark coordinates supply one, although the final map may distort the original geometry.</p>
 <p>For a computational comparison of selection rules, the <a href="https://github.com/leomrtns/curupixa/blob/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd/benchmarks/diversity.tsv">Curupixá measurements</a> include the sample size and the number of observations retained. We can use the selected rows as landmarks. Fitting a principal component analysis to their original features and extending a configuration estimated from their distances require different inputs.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Boardman1995" class="csl-entry" role="listitem">
-Boardman, Joseph W., Fred A. Kruse, and Robert O. Green. 1995. <span>‘Mapping Target Signatures via Partial Unmixing of <span>AVIRIS</span> Data’</span>. In <em>Summaries of the Fifth Annual JPL Airborne Earth Science Workshop</em>, 95:23–26. JPL Publication 1.
+Boardman, Joseph W., Fred A. Kruse, and Robert O. Green. 1995. <span>‘Mapping Target Signatures via Partial Unmixing of <span>AVIRIS</span> Data’</span>. <em>Summaries of the Fifth Annual JPL Airborne Earth Science Workshop</em>, JPL publication, vol. 95: 23–26.
 </div>
 <div id="ref-Charikar2001" class="csl-entry" role="listitem">
-Charikar, Moses, Samir Khuller, David M. Mount, and Giri Narasimhan. 2001. <span>‘Algorithms for Facility Location Problems with Outliers’</span>. In <em>Proceedings of the Twelfth Annual ACM-SIAM Symposium on Discrete Algorithms</em>, 642–51.
+Charikar, Moses, Samir Khuller, David M. Mount, and Giri Narasimhan. 2001. <span>‘Algorithms for Facility Location Problems with Outliers’</span>. <em>Proceedings of the Twelfth Annual ACM-SIAM Symposium on Discrete Algorithms</em>, 642–51.
 </div>
 <div id="ref-Gonzalez1985" class="csl-entry" role="listitem">
 Gonzalez, Teofilo F. 1985. <span>‘Clustering to Minimize the Maximum Intercluster Distance’</span>. <em>Theoretical Computer Science</em> 38: 293–306. <a href="https://doi.org/10.1016/0304-3975(85)90224-5">https://doi.org/10.1016/0304-3975(85)90224-5</a>.
@@ -711,13 +710,13 @@ Kohonen, Teuvo. 1982. <span>‘Self-Organized Formation of Topologically Correct
 Kulesza, Alex, and Ben Taskar. 2012. <span>‘Determinantal Point Processes for Machine Learning’</span>. <em>Foundations and Trends in Machine Learning</em> 5 (2–3): 123–286. <a href="https://doi.org/10.1561/2200000044">https://doi.org/10.1561/2200000044</a>.
 </div>
 <div id="ref-McCallum2000" class="csl-entry" role="listitem">
-McCallum, Andrew, Kamal Nigam, and Lyle H. Ungar. 2000. <span>‘Efficient Clustering of High-Dimensional Data Sets with Application to Reference Matching’</span>. In <em>Proceedings of the Sixth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, 169–78. <a href="https://doi.org/10.1145/347090.347123">https://doi.org/10.1145/347090.347123</a>.
+McCallum, Andrew, Kamal Nigam, and Lyle H. Ungar. 2000. <span>‘Efficient Clustering of High-Dimensional Data Sets with Application to Reference Matching’</span>. <em>Proceedings of the Sixth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, 169–78. <a href="https://doi.org/10.1145/347090.347123">https://doi.org/10.1145/347090.347123</a>.
 </div>
 <div id="ref-Minoux1978" class="csl-entry" role="listitem">
-Minoux, Michel. 1978. <span>‘Accelerated Greedy Algorithms for Maximizing Submodular Set Functions’</span>. In <em>Optimization Techniques</em>, 7:234–43. Lecture Notes in Control and Information Sciences. Springer. <a href="https://doi.org/10.1007/BFb0006528">https://doi.org/10.1007/BFb0006528</a>.
+Minoux, Michel. 1978. <span>‘Accelerated Greedy Algorithms for Maximizing Submodular Set Functions’</span>. In <em>Optimization Techniques</em>, vol. 7. Lecture Notes in Control and Information Sciences. Springer. <a href="https://doi.org/10.1007/BFb0006528">https://doi.org/10.1007/BFb0006528</a>.
 </div>
 <div id="ref-Mirzasoleiman2015" class="csl-entry" role="listitem">
-Mirzasoleiman, Baharan, Ashwinkumar Badanidiyuru, Amin Karbasi, Jan Vondrák, and Andreas Krause. 2015. <span>‘Lazier Than Lazy Greedy’</span>. In <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 29:1812–18. 1. <a href="https://doi.org/10.1609/aaai.v29i1.9486">https://doi.org/10.1609/aaai.v29i1.9486</a>.
+Mirzasoleiman, Baharan, Ashwinkumar Badanidiyuru, Amin Karbasi, Jan Vondrák, and Andreas Krause. 2015. <span>‘Lazier Than Lazy Greedy’</span>. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 29: 1812–18. <a href="https://doi.org/10.1609/aaai.v29i1.9486">https://doi.org/10.1609/aaai.v29i1.9486</a>.
 </div>
 <div id="ref-Nemhauser1978" class="csl-entry" role="listitem">
 Nemhauser, George L., Laurence A. Wolsey, and Marshall L. Fisher. 1978. <span>‘An Analysis of Approximations for Maximizing Submodular Set Functions—i’</span>. <em>Mathematical Programming</em> 14 (1): 265–94. <a href="https://doi.org/10.1007/BF01588971">https://doi.org/10.1007/BF01588971</a>.
@@ -729,10 +728,10 @@ Pukelsheim, Friedrich. 2006. <em>Optimal Design of Experiments</em>. Society for
 Ren, Hsuan, and Chein-I Chang. 2003. <span>‘Automatic Spectral Target Recognition in Hyperspectral Imagery’</span>. <em>IEEE Transactions on Aerospace and Electronic Systems</em> 39 (4): 1232–49. <a href="https://doi.org/10.1109/TAES.2003.1261124">https://doi.org/10.1109/TAES.2003.1261124</a>.
 </div>
 <div id="ref-Silva2004" class="csl-entry" role="listitem">
-Silva, Vin de, and Joshua B. Tenenbaum. 2004. <span>‘Sparse Multidimensional Scaling Using Landmark Points’</span>. Stanford University. <a href="http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf">http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf</a>.
+Silva, Vin de, and Joshua B. Tenenbaum. 2004. <em>Sparse Multidimensional Scaling Using Landmark Points</em>. Stanford University. <a href="http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf">http://graphics.stanford.edu/courses/cs468-05-winter/Papers/Landmarks/Silva_landmarks5.pdf</a>.
 </div>
 <div id="ref-Winter1999" class="csl-entry" role="listitem">
-Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Autonomous Spectral End-Member Determination in Hyperspectral Data’</span>. In <em>Imaging Spectrometry v</em>, 3753:266–75. <a href="https://doi.org/10.1117/12.366289">https://doi.org/10.1117/12.366289</a>.
+Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Autonomous Spectral End-Member Determination in Hyperspectral Data’</span>. <em>Imaging Spectrometry v</em> 3753: 266–75. <a href="https://doi.org/10.1117/12.366289">https://doi.org/10.1117/12.366289</a>.
 </div>
 </div>
 </section>
@@ -774,15 +773,50 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -861,7 +895,8 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -870,8 +905,69 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -885,6 +981,7 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1047,44 +1144,54 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1183,7 +1290,10 @@ Winter, Michael E. 1999. <span>‘<span>N-FINDR</span>: An Algorithm for Fast Au
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../chapters/clustering.html" class="pagination-link" aria-label="Assessing and comparing partitions">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Assessing and comparing partitions</span></span>
