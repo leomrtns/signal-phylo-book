@@ -542,7 +542,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
+ <span class="menu-text">Separating signals</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -550,20 +550,49 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">How much of a peak is signal?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/unmixing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Which sources make up a mixture?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/mixture-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Uncertainty in a mixture</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gene families and computation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/species.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/computation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
   </div>
 </li>
       </ul>
@@ -627,6 +656,7 @@ div.csl-indent {
 
 <p>Seven sites give a posterior probability of 0.961 that the tree changes somewhere along the alignment. At every possible boundary the probability of a change is less than one half. How can we be so confident of a change and so uncertain about where it occurred?</p>
 <p>Recombination can give neighbouring regions of a sequence different genealogies. Consider the part of that history visible as a change of unrooted topology <span class="citation" data-cites="martins2008 martins2010">(<a href="../references.html#ref-martins2008" role="doc-biblioref">Oliveira Martins, Leal, and Kishino 2008</a>; <a href="../references.html#ref-martins2010" role="doc-biblioref">Oliveira Martins and Kishino 2010</a>)</span>. An exchange between close relatives may leave the topology unchanged. Conversely, a misspecified substitution model can favour different topologies in different regions. Even an accurately located change need not identify which sequence received genetic material.</p>
+<p>If our only question is about the proportions of sites generated on two specified trees, we can start with a <a href="../chapters/unmixing.html#what-proportion-of-sites-came-from-each-tree">mixture of pattern frequencies</a>. To locate a change we need to retain the order of the sites.</p>
 <section id="a-mosaic-we-can-enumerate" class="level2">
 <h2 class="anchored" data-anchor-id="a-mosaic-we-can-enumerate">A mosaic we can enumerate</h2>
 <p>Return to the <a href="../chapters/bayesian.html">binary quartet</a>. Read the following columns from left to right, each with states in taxon order A, B, C, D.</p>

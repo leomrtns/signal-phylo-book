@@ -487,7 +487,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Gene families and computation</span></a>
+ <span class="menu-text">Separating signals</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -495,20 +495,49 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./chapters/spectral-signals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">How much of a peak is signal?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/unmixing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Which sources make up a mixture?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/mixture-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Uncertainty in a mixture</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gene families and computation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./chapters/reconciliation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Reconciling gene and species histories</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/species.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Species relationships from gene families</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/computation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The cost of repeated calculations</span></span></a>
   </div>
 </li>
       </ul>
@@ -592,12 +621,13 @@ Figure&nbsp;1: A difference between two pairs of related species, with a smaller
 <p>How often should an algorithm revisit a tree it has already sampled? We can calculate the <a href="./chapters/bayesian.html">posterior probability of a quartet</a> exactly, then try to recover it by proposing several trees at a time. With seven such characters we can be fairly certain that the <a href="./chapters/mosaics.html">genealogy changes</a> somewhere in the alignment while being quite unsure where to place a breakpoint.</p>
 <p>What would happen if we added a species with a completely missing sequence? The chapter on <a href="./chapters/sequential.html">sequential Monte Carlo</a> follows the change in the distribution of branch lengths. When many copies of a tree survive resampling, we can compare <a href="./chapters/rejuvenation.html">several ways to move them</a> on a problem small enough to calculate the error exactly.</p>
 <p>Other chapters begin with a table of measurements or a collection of distances. We can ask which observations have <a href="./chapters/neighbours.html">unusual neighbours</a>, how well a <a href="./chapters/clustering.html">classification agrees with the distances</a>, or which observations we would keep if we could afford to study <a href="./chapters/selection.html">only a few</a>. On a phylogeny these questions lead to different ways of <a href="./chapters/taxa.html">assigning importance to individual taxa</a>.</p>
+<p>If a measurement combines several signals, how much comes from each source? We can <a href="./chapters/spectral-signals.html">measure a peak</a> three ways, <a href="./chapters/unmixing.html#what-proportion-of-sites-came-from-each-tree">recover a mixture of two quartet trees</a> from site counts or ask why entering a reference twice in a library changes our <a href="./chapters/mixture-uncertainty.html">estimate of the total amount</a>.</p>
 <p>One gene family may contain several copies in a species and none in another. We can try to <a href="./chapters/reconciliation.html">explain the history of the copies</a> or ask which <a href="./chapters/species.html">relationships between species</a> we can infer from them. With a distribution of possible trees, even the choice of <a href="./chapters/tree-distributions.html">how to summarise them</a> depends on which disagreements matter.</p>
 </section>
 <section id="conventions" class="level2">
 <h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
 <p>Unless stated otherwise, logarithms are natural. In a transition matrix the row gives the starting state. A clade consists of the descendants of a node on a rooted tree. An unrooted split divides the tips into two sets and we can exchange the two sides. A branch length may represent elapsed time, an expected number of changes, or a different quantity defined by the model.</p>
-<p>The mixed model examples use the <a href="https://github.com/leomrtns/curupixa/tree/03ef66d8e01193cf3e7d9062f7f224a3dd3ee076">regression update</a>. The original software examples refer to <a href="https://github.com/leomrtns/curupixa/tree/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd">Curupixá</a> and the <a href="https://github.com/leomrtns/curupixa-apps/tree/b2ff49b367e867a34ed3e04bc82a05bb6c6dc543/apps/discrete-branches">tree search experiment</a>. The chapters on <a href="./chapters/species.html">species relationships</a> and <a href="./chapters/mosaics.html">changing genealogies</a> also follow the sampling strategies of <a href="https://github.com/leomrtns/guenomu/tree/033bd1c94db14ef17e547c5f4d2ddc9305e919ac">guenomu</a> and <a href="https://github.com/leomrtns/recomb-biomc2/tree/1858e01db5ecd37523437c442518a6f243be9051">recomb-biomc2</a>. Timings refer to the particular experiments described in the text. A method discussed alongside an implementation may require additional work to use it in that software.</p>
+<p>The examples on separating signals use <a href="https://github.com/leomrtns/itauba/tree/1d8dcf25f5f0efdef21df4bcf94bee766b6ae16b">Itauba</a>. The mixed model examples use the <a href="https://github.com/leomrtns/curupixa/tree/03ef66d8e01193cf3e7d9062f7f224a3dd3ee076">regression update</a>. The original software examples refer to <a href="https://github.com/leomrtns/curupixa/tree/db1f98e53e8ab3397f483c4f7fecaf92eb5fc9fd">Curupixá</a> and the <a href="https://github.com/leomrtns/curupixa-apps/tree/b2ff49b367e867a34ed3e04bc82a05bb6c6dc543/apps/discrete-branches">tree search experiment</a>. The chapters on <a href="./chapters/species.html">species relationships</a> and <a href="./chapters/mosaics.html">changing genealogies</a> also follow the sampling strategies of <a href="https://github.com/leomrtns/guenomu/tree/033bd1c94db14ef17e547c5f4d2ddc9305e919ac">guenomu</a> and <a href="https://github.com/leomrtns/recomb-biomc2/tree/1858e01db5ecd37523437c442518a6f243be9051">recomb-biomc2</a>. Timings refer to the particular experiments described in the text. A method discussed alongside an implementation may require additional work to use it in that software.</p>
 
 
 </section>
