@@ -59,6 +59,8 @@ The two pairs have zero covariance conditional on the root. The variance of the 
 
 Here the symmetry of the tree gives us the same basis for two different calculations. An arbitrary tree, heterogeneous variances or a different choice of graph need not give that coincidence. In comparative analysis we often want to divide out the covariance expected from shared ancestry [@felsenstein1985]. In smoothing we deliberately reduce some contrasts more than others. The distinction becomes important when we use the transformed observations in a regression.
 
+If the four numbers were averages of duplicate measurements, the differences within species would give us another set of contrasts. We use both sets to [estimate the variance components](mixed-models.md#fitting-the-eight-measurements-by-contrasts) and calculate how much to shrink each difference.
+
 ## From four species to many
 
 For unequal group sizes $m,n$, a unit contrast constant within each daughter group has entries $-\sqrt{n/[m(m+n)]}$ and $\sqrt{m/[n(m+n)]}$ respectively. The coefficient is $\sqrt{mn/(m+n)}$ times the difference of the two means. Its entries sum to zero, so it is orthogonal to any contrast constant over the combined group. On a rooted binary tree, one such contrast per internal node and a constant vector give a full orthonormal basis. Subtree sizes and sums suffice to compute the coefficients in one postorder traversal, without storing a dense matrix.

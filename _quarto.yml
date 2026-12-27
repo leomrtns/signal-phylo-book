@@ -22,6 +22,7 @@ book:
         - chapters/characters.md
         - chapters/likelihood.md
         - chapters/traits.md
+        - chapters/mixed-models.md
     - part: "Estimating and sampling trees"
       chapters:
         - chapters/tree-distances.md
