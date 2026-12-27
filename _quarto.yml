@@ -45,6 +45,11 @@ book:
         - chapters/selection.md
         - chapters/taxa.md
         - chapters/tree-distributions.md
+    - part: "Separating signals"
+      chapters:
+        - chapters/spectral-signals.md
+        - chapters/unmixing.md
+        - chapters/mixture-uncertainty.md
     - part: "Gene families and computation"
       chapters:
         - chapters/reconciliation.md
@@ -83,8 +88,8 @@ format:
     include-in-header:
       text: |
         \emergencystretch=3em
-        \RedeclareSectionCommand[tocbeforeskip=0.32em,tocindent=1.3em,tocnumwidth=2.1em,tocpagenumberwidth=2em]{chapter}
-        \RedeclareSectionCommand[tocbeforeskip=1.05em,tocnumwidth=2em,tocpagenumberwidth=2em]{part}
+        \RedeclareSectionCommand[tocbeforeskip=0.14em,tocindent=1.3em,tocnumwidth=2.1em,tocpagenumberwidth=2em]{chapter}
+        \RedeclareSectionCommand[tocbeforeskip=0.78em,tocnumwidth=2em,tocpagenumberwidth=2em]{part}
   epub:
     toc-depth: 2
     html-math-method: mathml

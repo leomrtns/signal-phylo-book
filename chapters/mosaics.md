@@ -4,6 +4,8 @@ Seven sites give a posterior probability of 0.961 that the tree changes somewher
 
 Recombination can give neighbouring regions of a sequence different genealogies. Consider the part of that history visible as a change of unrooted topology [@martins2008; @martins2010]. An exchange between close relatives may leave the topology unchanged. Conversely, a misspecified substitution model can favour different topologies in different regions. Even an accurately located change need not identify which sequence received genetic material.
 
+If our only question is about the proportions of sites generated on two specified trees, we can start with a [mixture of pattern frequencies](unmixing.md#what-proportion-of-sites-came-from-each-tree). To locate a change we need to retain the order of the sites.
+
 ## A mosaic we can enumerate
 
 Return to the [binary quartet](bayesian.md). Read the following columns from left to right, each with states in taxon order A, B, C, D.

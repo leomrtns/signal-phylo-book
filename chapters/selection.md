@@ -44,6 +44,8 @@ $$
 $$
 The final term matters when the ambient dimension exceeds $r$. A segment from $(0,0)$ to $(1,0)$ doubles in length when the latter point is replaced by $(0,2)$, although its new projected coordinate is zero. Curupixá uses this relationship to examine exchanges from one factorisation and verifies each accepted move by recomputing the volume. The result is locally optimal if no improving exchange remains. Several initial sets can yield different optima. In [Itauba](https://github.com/leomrtns/itauba/tree/ab1ea6635dbeb2af6b8570a816a7e100060a032a) we can project the spectra onto the first few principal components before choosing the vertices. Discarding low-variance directions changes the geometry and may hide rare features.
 
+In the [four-specimen example](unmixing.md#which-variation-do-we-keep) the first component accounts for over 90% of the variation. Both pure specimens project onto the same point. After subtraction of a measured background, the same search selects those two specimens.
+
 ## Determinants for experimental design and sampling
 
 For a matrix of candidate rows $X$, let $L=XX^\mathsf{T}$. The determinant $\det L_{SS}$ is the squared volume spanned by the selected vectors from the chosen origin. Adding row $i$ multiplies it by the Schur complement

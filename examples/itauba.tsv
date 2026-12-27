@@ -1,0 +1,38 @@
+experiment	method	values
+height,area	Blank	4,8
+height,area	AsLS	4.400786206,7.263455279
+height,area	Lower hull	7,17
+visits 1,2,3	smoothed mean	3,5,7
+visits 1,2,3	smoothed variance	0.4285714286,0.8571428571,0.7142857143
+measured	PCA variance fractions	0.9166666667,0.08333333333
+measured	nfindr	L,H
+measured	atgp	H,U
+measured	ppi	H,L
+measured	PPI counts U,V,L,H	337,331,474,858
+measured	fippi	H,U,L
+measured	vcalow	H,L
+measured	vcahigh	U,V
+corrected	PCA variance fractions	1,0
+corrected	nfindr	U,V
+corrected	atgp	U,V
+corrected	ppi	U,V
+corrected	PPI counts U,V,L,H	1000,1000,0,0
+corrected	fippi	U,V
+corrected	vcalow	U,V
+corrected	vcahigh	U,V
+new rows	PLS1	0.75,1
+two coefficient pairs	ucls	2,1,-0.5,0.75
+two coefficient pairs	nnls	2,1,0,0.75
+two coefficient pairs	fcls	0.4,0.6,0.1,0.9
+amplitude	huber_mcr	2.500000001
+amplitude	poisson_nmf	2.862907815
+peak/left, RSS	mcr	3,2.060899115e-29
+peak/left, RSS	ridge_mcr	3,0.06250038671
+peak/left, RSS	smooth_mcr	2.463393905,1.327201313
+quartet 321	FCLS, ML	0.75,0.75
+quartet 341	FCLS, ML	0.75,0.7308429119
+Pr(t>1) k=1 lambda=0	exact, simulation, MCSE	0.3173105079,0.31615,0.002331616391
+Pr(t>1) k=2 lambda=0	exact, simulation, MCSE	0.6065306597,0.60555,0.002443694232
+Pr(t>1) k=2 lambda=1	exact, simulation, MCSE	0.6456789824,0.645775,0.002697140833
+selection frequencies A,B,C	atgp	1,0.5,0.5
+selection frequencies A,B,C	nfindr	1,1,0
