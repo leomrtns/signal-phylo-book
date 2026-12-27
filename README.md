@@ -24,13 +24,14 @@ quarto render
 Commit the Markdown, configuration, bibliography and figures to `main`. 
 After checking the complete render, run `quarto publish gh-pages --no-render` from the same checkout to publish those files. 
 GitHub Pages serves the root of `gh-pages`. 
-A push to `main` only changes the repo, but without the `quarto publish gh-pages` the new site will not be deployed.  
+A push to `main` only changes the repo, which is independent from the deployment of pages. 
+That is, without the `quarto publish gh-pages` the new site will not be deployed.  
 The [Pages deployment](https://github.com/leomrtns/signal-phylo-book/actions) starts when the rendered branch changes.
 
 So to make sure your changes go live:
 ```
-quarto publish gh-pages
-git add .; git commit -m "updating book"; git push
+git add .; git commit -m "updating book"; git push origin main # this is the usual push (explicitly to main branch, here)
+quarto publish gh-pages # pushes to gh-pages branch
 ```
 
 ### Reading themes and figures

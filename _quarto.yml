@@ -14,6 +14,10 @@ book:
   downloads: [pdf, epub]
   sidebar:
     collapse-level: 2
+    footer: |
+      ---
+
+      [<i class="bi bi-globe" aria-hidden="true"></i> Back to Leo Martins](https://leomrtns.github.io/)
   chapters:
     - index.md
     - part: "Signals on trees"
@@ -56,8 +60,6 @@ book:
         - chapters/species.md
         - chapters/computation.md
     - references.md
-    - text: '<i class="bi bi-globe" aria-hidden="true"></i> back to Leo Martins'
-      href: https://leomrtns.github.io/
 
 lang: en-GB
 bibliography: references.bib
